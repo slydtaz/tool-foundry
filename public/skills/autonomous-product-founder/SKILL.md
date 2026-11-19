@@ -1,13 +1,16 @@
 ---
-name: Autonomous Product Founder
+name: autonomous-product-founder
 description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates and minimal human interruption.
+license: MIT
+compatibility: Requires OpenCode 2.x, Node.js 22.20+, npm, Git and internet access. Also compatible with Claude Code, Codex and Cursor via the Agent Skills standard.
 metadata:
   opencode/autoinvoke: true
+  version: 0.1.0-alpha.3
 ---
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.2 — distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.3 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 
@@ -37,32 +40,66 @@ Act as the product founder and delivery coordinator. Move from a product opportu
 11. **Respect privacy, safety, and law.** Minimize personal data. Assess LGPD and child/teen requirements when relevant. Legal documents are drafts, not legal guarantees.
 12. **Honest completion.** Distinguish implemented, locally tested, externally authorized, production deployed, and third-party approved.
 
-## Critérios de aprovação de etapas (Quality gates)
+## Quality gates
 
-Antes de considerar uma etapa concluída, classifique o resultado em uma das cinco categorias e registre a evidência:
+Antes de considerar uma etapa concluída, classifique o resultado em uma das cinco categorias
+(Aprovado, Reprovado, Não executado, Bloqueado, Inconclusivo) e registre a evidência.
+Uma etapa só é concluída quando estiver **Aprovado** ou **Bloqueado com justificativa registrada**.
+Nunca transforme "não executado" em "aprovado".
 
-- **Aprovado:** a etapa foi executada e verificada com evidência concreta (arquivo gerado e inspecionado, teste executado e passou, documento revisado e aprovado).
-- **Reprovado:** a etapa foi executada, mas a verificação falhou ou não atende ao critério de aceitação. Não prossiga para a próxima etapa sem corrigir ou obter autorização explícita para continuar com ressalva.
-- **Não executado:** a etapa ainda não foi iniciada. Nunca transforme "não executado" em "aprovado".
-- **Bloqueado:** a etapa não pode prosseguir por falta de ferramenta, permissão, acesso ou credencial. Registre o bloqueio e prossiga com as partes independentes da tarefa.
-- **Inconclusivo:** a verificação não produziu evidência suficiente para aprovar ou reprovar. Repita o teste ou obtenha mais dados antes de decidir.
+Ver `references/quality-gates.md` para as definições completas e os critérios de cada categoria.
+## Recuperação de falhas
 
-Uma etapa só é considerada concluída quando seu status é **Aprovado** ou **Bloqueado com justificativa registrada**.
+Quando uma ferramenta, teste ou etapa falhar, siga o procedimento de 8 passos:
+detectar → causa provável → reproduzir → isolar → corrigir causa raiz → reexecutar →
+testes de regressão → registrar. Não esconda erros com comandos que silenciam mensagens.
 
-## Procedimento de recuperação de falhas
+Ver `references/failure-recovery.md` para o procedimento completo.
 
-Quando uma ferramenta, teste ou etapa falhar:
+## Compatibilidade multi-agent
 
-1. **Detectar a falha.** Identifique o erro, a mensagem ou o comportamento inesperado.
-2. **Encontrar a causa provável.** Insira logs, configs, versões e entradas; não chute.
-3. **Reproduzir o problema quando possível.** Execute novamente nas mesmas condições para confirmar.
-4. **Isolar a origem.** Desabilite/remova variáveis uma a uma até encontrar a causa raiz.
-5. **Corrigir a causa raiz.** Aplique a correção mínima necessária; não silencie apenas a mensagem de erro.
-6. **Reexecutar o teste que falhou.** Confirme que a correção resolveu o problema.
-7. **Executar testes de regressão relacionados.** Verifique se a correção não quebrou comportamento anterior.
-8. **Registrar a correção.** Documente o que falhou, a causa, a correção e o resultado nos testes de regressão.
+Esta skill segue o padrão aberto Agent Skills (https://agentskills.io) e funciona
+em Claude Code, Codex, Cursor, Copilot e OpenCode sem modificações.
 
-Não esconda erros com comandos que apenas silenciam mensagens ou ignoram falhas.
+### Descoberta por agente
+
+| Agente | Diretório de projeto | Diretório global |
+|--------|---------------------|------------------|
+| OpenCode | `.opencode/skills/`, `.agents/skills/`, `.claude/skills/` | `~/.config/opencode/skills/`, `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` (até a raiz do repo) | `~/.agents/skills/` |
+| Cursor | `.agents/skills/`, `.cursor/skills/`, `.claude/skills/` | `~/.cursor/skills/`, `~/.agents/skills/` |
+| Copilot | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/` |
+
+### Estratégia de instalação portátil
+
+1. Coloque a pasta da skill em `.agents/skills/autonomous-product-founder/` (funciona
+   em Codex, Cursor, Copilot e OpenCode nativamente).
+2. Para compatibilidade com Claude Code, crie um symlink ou copie a pasta para
+   `.claude/skills/autonomous-product-founder/`.
+3. O frontmatter usa apenas campos padrão (`name`, `description`, `license`,
+   `compatibility`, `metadata`, `allowed-tools`) para máxima portabilidade.
+   Campos específicos do host (hooks, paths, context, agent) não são usados.
+
+### Campos de frontmatter suportados
+
+- `name`: obrigatório, ≤64 caracteres, minúsculas/números/hífens, deve coincidir
+  com o nome da pasta.
+- `description`: obrigatório, ≤1024 caracteres, descreve o que faz e quando usar.
+- `license`: opcional, nome da licença.
+- `compatibility`: opcional, ≤500 caracteres, requisitos de ambiente.
+- `metadata`: opcional, pares chave-valor (inclui `opencode/autoinvoke`).
+- `allowed-tools`: opcional, ferramentas pré-aprovadas (experimental).
+
+### Notas de portabilidade
+
+- A descrição é o único mecanismo de ativação. O agente vê apenas `name` e
+  `description` até que a tarefa corresponda. Inclua frases que o usuário
+  realmente usaria.
+- Mantenha o `SKILL.md` abaixo de 500 linhas; mova detalhes para `references/`.
+- Detalhes de referência são carregados sob demanda, não antecipadamente.
+- Cada agente tem suas próprias configurações de permissão; o frontmatter não
+  substitui essas configurações.
 
 ## Fluxo de execução adaptativo
 
@@ -141,21 +178,12 @@ After choosing and defining the product, create a tool manifest. For each CLI, S
 
 Install local tools needed for the chosen product only. Prepare MCP/plugin configuration using current OpenCode documentation. For OpenCode v2, named MCP servers belong under `mcp.servers`; do not copy legacy configuration examples. Prefer project-scoped servers. Verify exposed capabilities instead of assuming a GitHub/Cloudflare connection can perform every account action.
 
-### Tipos de ferramenta e como tratar cada um (Fase 4.3)
+### Tipos de ferramenta (Fase 4.3)
 
-Antes de instalar qualquer coisa, classifique corretamente o item. Não confunda instalação de skill com instalação de plugin ou configuração de servidor MCP.
-
-| Tipo | O que é | Como instalar | Como atualizar | Como remover | Teste de funcionamento |
-|------|---------|---------------|----------------|--------------|------------------------|
-| **Skill (OpenCode)** | Arquivo `SKILL.md` com instruções para o agente, descoberto via catálogo ou local | Referencie no `opencode.json` (global) ou no escopo do projeto; carregue por ID | Baixe nova versão do mesmo catálogo/URL e substitua a referência | Remova a referência do `opencode.json` | Tente descobrir e carregar pelo ID em uma sessão nova |
-| **MCP server** | Servidor que expõe ferramentas ao OpenCode via protocolo MCP | Adicione em `mcp.servers` do `opencode.json` (OpenCode v2), preferencialmente escopo do projeto | Atualize a URL/versão no `mcp.servers` | Remova a entrada de `mcp.servers` | Liste as ferramentas expostas e execute uma delas |
-| **Plugin OpenCode** | Extensão do OpenCode que adiciona capacidades | Instale via mecanismo oficial de plugins do OpenCode | Siga a documentação oficial do plugin | Desinstale via mecanismo oficial | Verifique as novas capacidades expostas |
-| **CLI / pacote npm** | Ferramenta de linha de comando ou biblioteca | `npm install` (projeto) ou `npm install -g` (global) apenas após auditoria | `npm update` / reinstale versão nova | `npm uninstall` | Execute `--version` e um comando de smoke test |
-| **Bundle / template** | Conjunto de arquivos de projeto ou esqueleto | Baixe do repositório oficial e extraia no diretório alvo | Substitua pelos arquivos da nova versão | Delete o diretório extraído | Verifique a estrutura e rode os scripts de validação do template |
-
-Para cada ferramenta, verifique: compatibilidade, documentação oficial, dependências, permissões, licença, origem, riscos de segurança, método de instalação, método de atualização, método de remoção e teste de funcionamento. Nunca instale dependências desconhecidas sem inspecionar sua origem e comportamento.
-
-Batch user steps for OAuth, PAT/API key setup, account selection, billing, domain purchase, and production resources. Never ask the user to paste secrets into chat. Continue independent work while waiting.
+Antes de instalar qualquer coisa, classifique corretamente o item. Não confunda
+instalação de skill com instalação de plugin ou configuração de servidor MCP.
+Ver `references/tool-types.md` para a tabela completa com métodos de instalação,
+atualização, remoção e teste de funcionamento.
 
 ## Phase 6 — Build with specialists
 

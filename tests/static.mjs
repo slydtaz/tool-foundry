@@ -19,6 +19,9 @@ for (const file of [
   'catalog/tools.json',
   'skills/index.json',
   'skills/autonomous-product-founder/SKILL.md',
+  'skills/autonomous-product-founder/references/quality-gates.md',
+  'skills/autonomous-product-founder/references/failure-recovery.md',
+  'skills/autonomous-product-founder/references/tool-types.md',
   'schemas/tool-entry.schema.json',
   'prompts/tool-builder-lifecycle.md',
   'templates/repository-layout.md',
@@ -46,7 +49,7 @@ const closing = lines.indexOf('---', 1);
 if (closing > 0) pass('SKILL.md frontmatter closes');
 else fail('SKILL.md frontmatter closes');
 const frontmatter = lines.slice(1, closing).join('\n');
-if (/^name:\s*Autonomous Product Founder/m.test(frontmatter)) pass('SKILL.md frontmatter has name');
+if (/^name:\s*autonomous-product-founder/m.test(frontmatter)) pass('SKILL.md frontmatter has name');
 else fail('SKILL.md frontmatter has name');
 if (/^description:\s*\S/m.test(frontmatter)) pass('SKILL.md frontmatter has description');
 else fail('SKILL.md frontmatter has description');
@@ -62,7 +65,7 @@ const version = tool?.version;
 version === entry?.version
   ? pass('catalog and index versions agree', version)
   : fail('catalog and index versions agree', `${version} != ${entry?.version}`);
-skill.includes(`0.1.0-alpha.2`)
+skill.includes(`0.1.0-alpha.3`)
   ? pass('SKILL.md declares current version')
   : warn('SKILL.md declares current version');
 
