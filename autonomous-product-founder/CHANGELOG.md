@@ -1,15 +1,28 @@
 # Changelog — autonomous-product-founder
 
-Todas as mudanças descritas abaixo são **locais**. A distribuição pública no AppDeploy
-(`https://autonomous-product-founder-w456q5.v2.appdeploy.ai/skills/`) **não foi atualizada**
-(e exige autorização específica antes de qualquer publicação).
+A distribuição oficial passou a ser o catálogo do Tool Foundry na Vercel:
+`https://tool-foundry-seven.vercel.app/skills/`.
 
-## 0.1.0-alpha.1 (local) — 2026-11-19
+## 0.1.0-alpha.2 — 2026-11-19
+
+Preparação da distribuição oficial na Vercel.
+
+### Corrigido
+- Removido o cabeçalho de captura que antecedia o frontmatter. O `SKILL.md` agora começa diretamente em `---`, permitindo que o OpenCode leia `name`, `description` e `metadata.opencode/autoinvoke`.
+- Substituída a origem AppDeploy pela URL oficial da Vercel.
+- Versão do catálogo incrementada em `index.json` e `tools.json` para forçar a atualização do cache do OpenCode.
+
+### Distribuição
+- Catálogo: `https://tool-foundry-seven.vercel.app/skills/`
+- Skill: `https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md`
+- Metadados: `https://tool-foundry-seven.vercel.app/catalog/tools.json`
+
+## 0.1.0-alpha.1 — 2026-11-19
 
 Versão base capturada do catálogo remoto. Melhorias aplicadas na cópia local:
 
 ### Adicionado
-- Declaração de versão dentro do SKILL.md: `Versão: 0.1.0-alpha.1 (local)` com origem do catálogo remoto.
+- Declaração de versão dentro do SKILL.md.
 - Seção "Quando usar e quando NÃO usar esta skill" (contra-indicações).
 - Seção "Critérios de aprovação de etapas (Quality gates)" com 5 categorias: Aprovado, Reprovado, Não executado, Bloqueado, Inconclusivo. Uma etapa só é concluída quando está Aprovada ou Bloqueada com justificativa registrada. Nunca transforma "não executado" em "aprovado".
 - Seção "Procedimento de recuperação de falhas" com 8 passos: detectar → causa → reproduzir → isolar → corrigir → reexecutar → regressão → registrar. Proíbe silenciar erros.
@@ -24,5 +37,4 @@ Versão base capturada do catálogo remoto. Melhorias aplicadas na cópia local:
 - Regras não negociáveis (12) e conteúdo original do SKILL.md remoto preservado integralmente.
 
 ### Observação
-- A cópia local melhorada está em `./skills/autonomous-product-founder/SKILL.md` e é a versão ativa (precedência mais alta no `opencode.json`).
-- Uma cópia de referência permanece em `autonomous-product-founder/SKILL.md`.
+- Cópias sincronizadas: `autonomous-product-founder/SKILL.md` (fonte de trabalho), `skills/autonomous-product-founder/SKILL.md` (skill local) e `public/skills/autonomous-product-founder/SKILL.md` (distribuição).

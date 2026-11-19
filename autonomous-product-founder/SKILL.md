@@ -1,12 +1,3 @@
-# SKILL.md — Autonomous Product Founder (cópia de referência do catálogo remoto)
-
-Este arquivo foi capturado do catálogo remoto:
-https://autonomous-product-founder-w456q5.v2.appdeploy.ai/skills/autonomous-product-founder/SKILL.md
-
-Versão declarada no index.json: 0.1.0-alpha.1
-
-Conteúdo abaixo (transcrito da resposta remota em 2026-11-19):
-
 ---
 name: Autonomous Product Founder
 description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates and minimal human interruption.
@@ -16,7 +7,7 @@ metadata:
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.1 (local) — origem: https://autonomous-product-founder-w456q5.v2.appdeploy.ai/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.2 — distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 

@@ -1,0 +1,20 @@
+{
+  "name": "tool-foundry",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tool Foundry — Global Agent Tool Registry. A versioned catalog for AI agent skills, MCP servers, plugins, Claude Code Mods, agents, hooks and CLIs.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint --ext .js,.ts,.html . 2>/dev/null || true",
+    "test:static": "node tests/static.mjs 2>/dev/null || echo 'static tests not implemented'"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

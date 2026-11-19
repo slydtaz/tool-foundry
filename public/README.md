@@ -1,0 +1,38 @@
+# Tool Foundry catalog data
+
+This is the canonical registry data for Tool Foundry. Each entry records an
+artifact's type, ecosystem, versions, source, install/update/remove commands,
+dependencies, license, permissions, auth, security review, tests and known
+limitations.
+
+## Autonomous Product Founder
+
+- **Type:** Skill (OpenCode)
+- **ID:** `autonomous-product-founder`
+- **Name:** Autonomous Product Founder
+- **Version:** 0.1.0-alpha.2
+- **Ecosystem:** OpenCode
+- **Status:** alpha
+- **Source:** `skills/autonomous-product-founder/SKILL.md`
+- **Catalog:** `https://tool-foundry-seven.vercel.app/skills/`
+- **Description:** Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates and minimal human interruption.
+
+## Install
+
+Add this URL to the `skills` array in `opencode.json` or `opencode.jsonc` (merge, do not replace):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://tool-foundry-seven.vercel.app/skills/"]
+}
+```
+
+Then restart OpenCode and invoke `@autonomous-product-founder`.
+
+## Version history
+
+| Version | Date | Change |
+|---------|------|--------|
+| 0.1.0-alpha.2 | 2026-11-19 | Cleaned distribution: removed the capture preamble so SKILL.md starts with valid YAML frontmatter, replaced the AppDeploy origin with the Vercel catalog URL, and bumped the catalog version to force an OpenCode cache refresh. |
+| 0.1.0-alpha.1 | 2026-11-19 | Initial release based on the original remote catalog; improved with quality gates, failure recovery, tool-type table and a "when not to use" section. |

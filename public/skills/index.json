@@ -1,0 +1,10 @@
+{
+  "$schema": "https://tool-foundry-seven.vercel.app/schemas/tool-entry.schema.json",
+  "skills": [
+    {
+      "name": "autonomous-product-founder",
+      "version": "0.1.0-alpha.2",
+      "files": ["SKILL.md"]
+    }
+  ]
+}

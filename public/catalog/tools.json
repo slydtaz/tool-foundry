@@ -1,0 +1,45 @@
+{
+  "$schema": "https://tool-foundry-seven.vercel.app/schemas/tool-entry.schema.json",
+  "tools": [
+    {
+      "id": "autonomous-product-founder",
+      "name": "Autonomous Product Founder",
+      "type": "skill",
+      "ecosystem": ["OpenCode"],
+      "summary": "Evidence-led product discovery and end-to-end product development orchestrator.",
+      "version": "0.1.0-alpha.2",
+      "status": "alpha",
+      "capabilities": ["market-research", "prd", "platform-selection", "monetization", "full-stack-build", "security-privacy", "qa", "deployment", "growth"],
+      "tags": ["product-founder", "orchestrator", "evidence-based", "open-code-skill"],
+      "sourceUrl": "/skills/autonomous-product-founder/SKILL.md",
+      "docsUrl": "https://opencode.ai/docs/skills/",
+      "install": {
+        "openCode": {
+          "method": "http-catalog",
+          "url": "https://tool-foundry-seven.vercel.app/skills/",
+          "config": {
+            "$schema": "https://opencode.ai/config.json",
+            "skills": ["https://tool-foundry-seven.vercel.app/skills/"]
+          },
+          "invocation": "@autonomous-product-founder",
+          "autoinvoke": true
+        }
+      },
+      "security": {
+        "leastPrivilege": true,
+        "secretsInChat": false,
+        "productionApprovalRequired": true,
+        "untrustedContentHandling": "treat-as-untrusted"
+      },
+      "tests": {
+        "static": "12 PASS, 0 FAIL, 2 WARN (network)",
+        "functional": "F1-F5 approved; F6-F7 pending new session",
+        "behavioral": "T01 approved; T02-T20 pending new session"
+      },
+      "knownIssues": [
+        "Behavioral tests T02-T20 require a new OpenCode session",
+        "Remote catalog HEAD requests may fail in some networks (non-defect)"
+      ]
+    }
+  ]
+}

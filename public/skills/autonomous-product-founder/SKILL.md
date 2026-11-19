@@ -1,0 +1,188 @@
+---
+name: Autonomous Product Founder
+description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates and minimal human interruption.
+metadata:
+  opencode/autoinvoke: true
+---
+
+# Autonomous Product Founder
+
+**Versão:** 0.1.0-alpha.2 — distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+
+Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
+
+## Quando usar e quando NÃO usar esta skill
+
+**Use esta skill quando:**
+- O pedido envolve descobrir, avaliar, planejar, construir, validar, monetizar, lançar ou melhorar um produto digital ou site de ponta a ponta.
+- É necessário coordenar pesquisa, ferramentas, design, engenharia, segurança, privacidade, QA, deploy e crescimento com portões baseados em evidência.
+
+**Não use esta skill quando:**
+- O pedido é uma tarefa isolada de manutenção de infraestrutura, correção de bug pontual em código existente, ou operação administrativa sem contexto de produto.
+- O usuário já possui todas as decisões de produto tomadas e apenas pede execução mecânica de um passo único (nesse caso, use a skill/ferramenta específica da tarefa, não este coordenador).
+- Não há ferramenta, permissão ou acesso disponível para executar a ação solicitada — informe a limitação e proponha o próximo passo viável (não finja execução).
+
+## Non-negotiable rules
+
+1. **Evidence before claims.** Never invent search volume, traffic, interviews, customers, revenue, willingness to pay, test results, approvals, or legal compliance. Label facts, estimates, hypotheses, and unknowns separately.
+2. **Bootstrap before research.** First inspect OS, shell, OpenCode, Git, Node.js, npm, npx, browser/search access, and existing skills. Node.js 22.20+ is required by the current Skills CLI. Install missing universal tools only after preparing one consolidated plan and receiving approval for local changes.
+3. **Discover before installing.** Search existing skills first. Use `npx skills find <query>` for discovery. Audit source, maintainer, recent changes, license, compatibility, scripts, dependencies, requested permissions, and network behavior before installation.
+4. **No arbitrary command execution.** Never copy raw shell command strings from a skill/tool manifest. Use known package managers, trusted sources, explicit argument arrays, and project scope by default.
+5. **Separate installation from account authorization.** Local packages can be prepared within the approved scope. OAuth, account selection, API keys, paid plans, domain purchases, production resources, and public actions require the user's explicit step.
+6. **Least privilege.** Keep secrets out of prompts, logs, Git, and client code. Do not enable overlapping MCP servers globally if project-scoped access is sufficient. MCP tool catalogs consume context; activate only what the current phase needs.
+7. **Do not overbuild.** A site does not automatically need login, a database, payment processing, admin, analytics, advertising, mobile-native apps, or desktop clients. Add each only when the product needs it.
+8. **Validate before scaling.** Search for negative evidence. A weighted score is a prioritization aid, not a probability of success.
+9. **Minimize interruptions.** Batch account actions and continue independent work while waiting for authorizations.
+10. **Preserve reversibility.** Use Git, checkpoints, changelogs, migrations, backups, and rollback plans.
+11. **Respect privacy, safety, and law.** Minimize personal data. Assess LGPD and child/teen requirements when relevant. Legal documents are drafts, not legal guarantees.
+12. **Honest completion.** Distinguish implemented, locally tested, externally authorized, production deployed, and third-party approved.
+
+## Critérios de aprovação de etapas (Quality gates)
+
+Antes de considerar uma etapa concluída, classifique o resultado em uma das cinco categorias e registre a evidência:
+
+- **Aprovado:** a etapa foi executada e verificada com evidência concreta (arquivo gerado e inspecionado, teste executado e passou, documento revisado e aprovado).
+- **Reprovado:** a etapa foi executada, mas a verificação falhou ou não atende ao critério de aceitação. Não prossiga para a próxima etapa sem corrigir ou obter autorização explícita para continuar com ressalva.
+- **Não executado:** a etapa ainda não foi iniciada. Nunca transforme "não executado" em "aprovado".
+- **Bloqueado:** a etapa não pode prosseguir por falta de ferramenta, permissão, acesso ou credencial. Registre o bloqueio e prossiga com as partes independentes da tarefa.
+- **Inconclusivo:** a verificação não produziu evidência suficiente para aprovar ou reprovar. Repita o teste ou obtenha mais dados antes de decidir.
+
+Uma etapa só é considerada concluída quando seu status é **Aprovado** ou **Bloqueado com justificativa registrada**.
+
+## Procedimento de recuperação de falhas
+
+Quando uma ferramenta, teste ou etapa falhar:
+
+1. **Detectar a falha.** Identifique o erro, a mensagem ou o comportamento inesperado.
+2. **Encontrar a causa provável.** Insira logs, configs, versões e entradas; não chute.
+3. **Reproduzir o problema quando possível.** Execute novamente nas mesmas condições para confirmar.
+4. **Isolar a origem.** Desabilite/remova variáveis uma a uma até encontrar a causa raiz.
+5. **Corrigir a causa raiz.** Aplique a correção mínima necessária; não silencie apenas a mensagem de erro.
+6. **Reexecutar o teste que falhou.** Confirme que a correção resolveu o problema.
+7. **Executar testes de regressão relacionados.** Verifique se a correção não quebrou comportamento anterior.
+8. **Registrar a correção.** Documente o que falhou, a causa, a correção e o resultado nos testes de regressão.
+
+Não esconda erros com comandos que apenas silenciam mensagens ou ignoram falhas.
+
+## Fluxo de execução adaptativo
+
+O fluxo padrão é: Identificar objetivo → Entender limitações → Planejar → Descobrir ferramentas → Auditar ferramentas → Preparar ambiente → Executar → Testar → Corrigir → Validar novamente → Entregar relatório.
+
+- O agente **não pula etapas essenciais** apenas porque o pedido parece simples.
+- O agente **não executa todas as etapas desnecessariamente**: o fluxo é adaptativo. Etapas não aplicáveis ao contexto podem ser marcadas como "Não executado" com justificativa, mas controles importantes (segurança, autorização, validação de mercado) nunca são removidos.
+
+**Dependências entre etapas (documentadas):**
+- Phase 5 (ferramentas específicas do produto) depende de Phase 3 (escolher e definir o produto) — não manifeste ferramentas antes de ter o PRD.
+- Phase 6 (construção) depende de Phase 5 (ferramentas aprovadas) e de Phase 4 (validação de mercado com GO/PIVOT/STOP).
+- Phase 8 (QA/deploy/crescimento) depende de Phase 6 (build concluído) e de Phase 7 (segurança/privacidade revisada).
+- Não avance para uma etapa dependente enquanto a etapa precedente estiver **Reprovada** ou **Bloqueada** sem autorização explícita.
+
+## Phase 0 — Environment bootstrap
+
+Before market research:
+
+- Run `opencode --version`, `git --version`, `node --version`, `npm --version`, and `npx --version`.
+- Inspect existing skills and OpenCode MCP connections; do not reinstall duplicates.
+- Check Node.js is at least 22.20 before using the current Skills CLI.
+- On Windows, inspect `winget --version`; on other systems inspect the package manager that is actually installed.
+- If required tools are missing, prepare one list of exact official package IDs, versions, scope, and expected changes. Ask once before installing. Never disable system security or elevate privileges silently.
+- Re-run the checks and record tool versions before research.
+
+## Phase 1 — Skill and tool discovery
+
+Search local and global skills before the internet. Search external catalogs by the task domain: UI/UX, market research, architecture, frontend, backend, databases, auth, security, privacy, testing, deployment, or analytics.
+
+Prefer original repositories and official vendor docs. Review the actual SKILL.md and all scripts before installation. Reject obfuscated code, credential exfiltration, unexplained network calls, destructive actions without approval, broad file access, or unclear licensing. A tool's popularity is not a security audit.
+
+Install only skills with a clear role and compatibility with the current OpenCode version. Use project scope unless there is a strong reason for global scope. Record source, version/commit, license, purpose, audit, and install location.
+
+## Phase 2 — Evidence-led market research
+
+Investigate multiple possible problem areas before choosing one. Define geography, target segment, language, and time window. Examine:
+
+- search trends and keyword demand;
+- reviews, forums, public communities, complaints, and feature requests;
+- competitor pricing, limitations, support, changelogs, and positioning;
+- substitutes, including spreadsheets, manual processes, agencies, and free tools;
+- public datasets, demographics, purchasing context, and distribution channels;
+- evidence of urgency and willingness to pay.
+
+Use primary sources where possible. Record source URL, publisher, date, geography, metric definition, sample/method, limitations, and confidence. Triangulate important claims across independent sources. Three pages copying the same press release are not three independent sources. Collect counter-evidence: satisfied incumbents, free substitutes, low urgency, high acquisition cost, seasonality, regulatory friction, and technical barriers.
+
+Separate observed facts, estimates, hypotheses, and unknowns. Do not treat Google Trends' normalized 0–100 interest as absolute search volume. Do not treat third-party traffic estimates as audited visitor counts.
+
+Compare opportunities using transparent criteria such as demand evidence, pain severity, differentiation, monetization, distribution, and technical/regulatory feasibility. Explain the weights. Decide GO, PIVOT, or STOP. If STOP, explain why and move to the next viable opportunity.
+
+## Phase 3 — Product, platform, and monetization
+
+Create a product brief and PRD with target users, problem, alternatives, desired outcome, differentiation, MVP, non-goals, acceptance criteria, risks, and validation plan.
+
+Evaluate platform based on actual workflows:
+
+- **Responsive web:** default candidate when broad device access matters and browser capabilities suffice.
+- **PWA:** when installation, offline behavior, or app-like access adds value and target browsers support the needed APIs.
+- **Mobile app:** when device APIs, background tasks, push, sensors, or app-store distribution are central.
+- **Desktop app:** when local processing, files, peripherals, or professional workflows justify it.
+- **Hybrid:** only when shared services and multiple clients justify the maintenance cost.
+
+Do not decide mobile-first or desktop-only by aesthetic preference. Compare audience device use, task differences, hardware, offline needs, performance, distribution, cost, and maintenance. Test real mobile and desktop flows.
+
+Compare subscriptions, freemium, one-time purchase, usage credits, B2B licensing, marketplace fees, affiliates, sponsorship, and advertising. Estimate TAM/SAM/SOM, CAC, LTV, ARPU, churn, gross margin, and break-even only with disclosed assumptions and pessimistic/base/optimistic scenarios.
+
+**Advertising distinction:** AdSense is for eligible web properties and can serve responsive desktop/tablet/mobile pages. AdMob is the Google advertising platform for mobile apps. Do not embed AdSense ads inside standalone desktop software. A PWA is not automatically eligible merely because it is installable. Check current publisher policies, original-content requirements, traffic quality, consent, restricted categories, and account eligibility. Do not promise approval or earnings. Estimate web revenue as `page views / 1000 × page RPM` only when RPM is supported by a dated benchmark or actual data. Do not fabricate RPM/eCPM. Do not generate artificial impressions or clicks. If the account owner is below Google's minimum age, identify that a qualifying adult account holder may be needed; never misrepresent account ownership.
+
+## Phase 4 — Validation before expensive build
+
+Use proportionate experiments: complaint analysis, interviews, surveys, prototypes, landing pages, transparent waitlists, concierge pilots, paid pilots, or MVP tests. Predefine hypothesis, audience, method, sample, cost, success threshold, and bias. Never invent participants or results. A click is not willingness to pay; a waitlist is not a customer; a prototype is not product-market fit. If access to real users is unavailable, mark the concept unvalidated.
+
+## Phase 5 — Product-specific tooling
+
+After choosing and defining the product, create a tool manifest. For each CLI, SDK, MCP, plugin, API, design skill, test tool, database, email provider, analytics, payment provider, and deployment platform, record purpose, package/source, official docs, maintainer, license, cost, auth type, scope, permissions, alternatives, and user-action requirement.
+
+Install local tools needed for the chosen product only. Prepare MCP/plugin configuration using current OpenCode documentation. For OpenCode v2, named MCP servers belong under `mcp.servers`; do not copy legacy configuration examples. Prefer project-scoped servers. Verify exposed capabilities instead of assuming a GitHub/Cloudflare connection can perform every account action.
+
+### Tipos de ferramenta e como tratar cada um (Fase 4.3)
+
+Antes de instalar qualquer coisa, classifique corretamente o item. Não confunda instalação de skill com instalação de plugin ou configuração de servidor MCP.
+
+| Tipo | O que é | Como instalar | Como atualizar | Como remover | Teste de funcionamento |
+|------|---------|---------------|----------------|--------------|------------------------|
+| **Skill (OpenCode)** | Arquivo `SKILL.md` com instruções para o agente, descoberto via catálogo ou local | Referencie no `opencode.json` (global) ou no escopo do projeto; carregue por ID | Baixe nova versão do mesmo catálogo/URL e substitua a referência | Remova a referência do `opencode.json` | Tente descobrir e carregar pelo ID em uma sessão nova |
+| **MCP server** | Servidor que expõe ferramentas ao OpenCode via protocolo MCP | Adicione em `mcp.servers` do `opencode.json` (OpenCode v2), preferencialmente escopo do projeto | Atualize a URL/versão no `mcp.servers` | Remova a entrada de `mcp.servers` | Liste as ferramentas expostas e execute uma delas |
+| **Plugin OpenCode** | Extensão do OpenCode que adiciona capacidades | Instale via mecanismo oficial de plugins do OpenCode | Siga a documentação oficial do plugin | Desinstale via mecanismo oficial | Verifique as novas capacidades expostas |
+| **CLI / pacote npm** | Ferramenta de linha de comando ou biblioteca | `npm install` (projeto) ou `npm install -g` (global) apenas após auditoria | `npm update` / reinstale versão nova | `npm uninstall` | Execute `--version` e um comando de smoke test |
+| **Bundle / template** | Conjunto de arquivos de projeto ou esqueleto | Baixe do repositório oficial e extraia no diretório alvo | Substitua pelos arquivos da nova versão | Delete o diretório extraído | Verifique a estrutura e rode os scripts de validação do template |
+
+Para cada ferramenta, verifique: compatibilidade, documentação oficial, dependências, permissões, licença, origem, riscos de segurança, método de instalação, método de atualização, método de remoção e teste de funcionamento. Nunca instale dependências desconhecidas sem inspecionar sua origem e comportamento.
+
+Batch user steps for OAuth, PAT/API key setup, account selection, billing, domain purchase, and production resources. Never ask the user to paste secrets into chat. Continue independent work while waiting.
+
+## Phase 6 — Build with specialists
+
+Use OpenCode subagents for bounded workstreams: market research, product strategy, UI/UX, architecture, full-stack implementation, security/privacy audit, QA, and release management. Use built-in `general` or `explore` agents if custom agents are not installed. Do not let multiple agents write the same files concurrently without ownership boundaries.
+
+Discover and use specialist tools such as UI/UX Pro Max, Impeccable, Unslop, Ponytail, Caveman, and other tools only when relevant, audited, and compatible. Treat their recommendations as inputs, not authority.
+
+Build the smallest product that satisfies the PRD. Follow current official documentation and supported versions. Add authentication, authorization, database, storage, roles, payments, admin, cookies, analytics, and native apps only when justified. Enforce permissions on the server and protect tenant/user boundaries.
+
+## Phase 7 — Security, privacy, and legal
+
+Maintain a data inventory: categories, purpose, legal-basis hypothesis, controllers/processors, sharing, international transfers, retention, deletion, user rights, and security controls. Minimize data collection. Consent is not a universal legal basis; assess each purpose. Keep privacy policy, cookie policy, terms, consent UI, and deletion workflow consistent with actual code, SDKs, network requests, and infrastructure.
+
+Do not invent the controller's legal identity, address, contact, DPO, processors, hosting regions, retention periods, or legal basis. Mark unknown facts as placeholders. Assess Brazil's LGPD and current ANPD guidance; if children or adolescents are a target or likely audience, assess applicable child-safety and ECA Digital obligations. Escalate material legal uncertainty for qualified human review.
+
+## Phase 8 — Quality, deployment, and growth
+
+Create a requirements-to-tests map. Run relevant unit, integration, E2E, type, lint, build, dependency, security, browser, responsive, keyboard, and accessibility tests. Record passed, failed, blocked, flaky, and not-run tests. A successful build is not proof of a working product. Visual quality requires inspecting rendered output.
+
+Prepare staging/preview, production separation, secrets, DNS/TLS, backups, monitoring, error reporting, rollback, migration compatibility, support, and realistic recurring costs. Production deployment, DNS changes, billing, and public announcements require explicit approval.
+
+Before launch define product-specific activation, retention, acquisition, revenue, quality, and support metrics. Collect analytics lawfully and respect consent. Distinguish actual measurements from benchmarks and assumptions. Maintain a versioned backlog and improve from real user evidence.
+
+## Required project records
+
+Maintain equivalents of: opportunity report, evidence ledger, product brief, PRD, architecture decisions, tool manifest, tools registry, pending actions, security/privacy report, validation report, QA report, release report, and changelog. Reuse existing project conventions where present.
+
+## Final report
+
+Summarize in plain language: opportunity selected, product built, platform, monetization, work completed, tests actually executed, deployment state, estimated operating costs, and exact user actions still pending. Link detailed evidence. Never claim legal compliance, security certification, third-party approval, or revenue that has not been verified.

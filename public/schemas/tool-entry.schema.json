@@ -1,0 +1,97 @@
+{
+  "$schema": "https://tool-foundry-seven.vercel.app/schemas/tool-entry.schema.json",
+  "$id": "https://tool-foundry-seven.vercel.app/schemas/tool-entry.schema.json",
+  "title": "Tool Foundry Tool Entry",
+  "type": "object",
+  "required": ["id", "name", "type", "version", "sourceUrl"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Unique lowercase kebab-case skill/tool ID"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the artifact"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["skill", "mcp", "opencode-plugin", "claude-plugin", "claude-mod", "agent", "hook", "cli", "bundle"],
+      "description": "Artifact type"
+    },
+    "ecosystem": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": ["OpenCode", "Claude Code", "npm", "other"]
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-line summary"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["alpha", "beta", "released", "deprecated"],
+      "description": "Release status"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sourceUrl": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "Path or URL to the canonical source (SKILL.md, manifest, etc.)"
+    },
+    "docsUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Official documentation URL"
+    },
+    "install": {
+      "type": "object",
+      "properties": {
+        "openCode": {
+          "type": "object",
+          "properties": {
+            "method": { "type": "string" },
+            "url": { "type": "string", "format": "uri" },
+            "config": { "type": "object" },
+            "invocation": { "type": "string" },
+            "autoinvoke": { "type": "boolean" }
+          },
+          "required": ["method", "url", "invocation"]
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "leastPrivilege": { "type": "boolean" },
+        "secretsInChat": { "type": "boolean" },
+        "productionApprovalRequired": { "type": "boolean" },
+        "untrustedContentHandling": { "type": "string" }
+      }
+    },
+    "tests": {
+      "type": "object",
+      "properties": {
+        "static": { "type": "string" },
+        "functional": { "type": "string" },
+        "behavioral": { "type": "string" }
+      }
+    },
+    "knownIssues": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

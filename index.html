@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A global, versioned registry for AI agent skills, MCP servers, plugins, Claude Code Mods, agents, hooks and CLIs.">
+  <meta name="theme-color" content="#08111f">
+  <title>Tool Foundry | Global Agent Tool Registry</title>
+  <style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--bg:#080f1b;--panel:#101b2b;--panel-2:#132238;--line:#263a54;--text:#edf4ff;--muted:#9aabc2;--blue:#8bb6ff;--mint:#7ce0bf;--amber:#e8c27d;--red:#f29a9a;--radius:18px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{color:var(--text);background:radial-gradient(at 82% 0,#173655 0,#0000 32rem),radial-gradient(at 5% 35%,#14233c 0,#0000 28rem),linear-gradient(150deg,#080f1b,#0b1525 58%,#08111e);margin:0;font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1160px,100% - 36px);margin:0 auto}.topbar{border-bottom:1px solid var(--line);background:#080f1bd9}.topbar-inner{justify-content:space-between;align-items:center;gap:18px;min-height:72px;display:flex}.brand{letter-spacing:.02em;color:var(--text);align-items:center;gap:11px;font-weight:800;display:flex}.brand-mark{width:34px;height:34px;color:var(--mint);background:linear-gradient(145deg,#1b3450,#102033);border:1px solid #50749b;border-radius:11px;place-items:center;display:grid}.brand small{color:var(--muted);letter-spacing:.13em;font-size:.68rem;font-weight:650;display:block}.nav{color:var(--muted);flex-wrap:wrap;align-items:center;gap:19px;font-size:.88rem;display:flex}.nav a{color:var(--muted)}.hero{grid-template-columns:minmax(0,1.25fr) minmax(275px,.75fr);align-items:center;gap:42px;padding:74px 0 46px;display:grid}.eyebrow{color:var(--mint);text-transform:uppercase;letter-spacing:.16em;font-size:.73rem;font-weight:800}h1{letter-spacing:-.06em;max-width:760px;margin:15px 0 19px;font-size:max(2.65rem,min(6.4vw,5.1rem));line-height:1.02}.lead{color:#b9c8db;max-width:690px;margin:0;font-size:1.12rem}.actions{flex-wrap:wrap;gap:11px;margin:26px 0 0;display:flex}.btn{border:1px solid #3d5b7f;border-radius:11px;justify-content:center;align-items:center;padding:11px 16px;font-weight:750;display:inline-flex}.btn-primary{color:#102039;background:#dceaff;border-color:#dceaff}.btn-secondary{color:var(--text);background:#122139}.btn-quiet{color:var(--blue);background:#0b1626}.hero-panel{background:linear-gradient(155deg,#152b44,#0e1a2b);border:1px solid #365170;border-radius:24px;padding:20px;box-shadow:0 22px 70px #0005}.registry-core{text-align:center;background:#132943;border:1px solid #4a7095;border-radius:16px;padding:19px}.registry-core strong{font-size:1.12rem;display:block}.registry-core span{color:var(--muted);font-size:.82rem}.orbit-items{grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px;display:grid}.orbit-items span{border:1px solid var(--line);color:#c3d3e7;background:#0d1929;border-radius:11px;padding:11px;font-size:.84rem}.stats{grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:16px;display:grid}.stat{border:1px solid var(--line);background:#0e1a2b;border-radius:14px;padding:14px 16px}.stat strong{letter-spacing:-.04em;font-size:1.45rem;display:block}.stat span{color:var(--muted);font-size:.8rem}.section{padding:42px 0}.section-head{justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px;display:flex}h2{letter-spacing:-.04em;margin:0 0 8px;font-size:max(1.55rem,min(3vw,2rem));line-height:1.15}h3{margin:0 0 7px;font-size:1.05rem}.sub{color:var(--muted);max-width:790px;margin:0}.catalog-toolbar{grid-template-columns:minmax(220px,1fr) auto;gap:12px;margin:20px 0 14px;display:grid}.search{width:100%;color:var(--text);background:#0b1625;border:1px solid #344a66;border-radius:11px;outline:none;padding:12px 14px}.search:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #75a7ff20}.filter-row{flex-wrap:wrap;gap:7px;display:flex}.filter{color:#bdcce0;background:#101d2e;border:1px solid #314762;border-radius:999px;padding:7px 12px;font-size:.81rem}.filter[aria-pressed=true]{color:#eaf3ff;background:#1a3452;border-color:#6d91be}.tool-grid{grid-template-columns:repeat(3,1fr);gap:13px;display:grid}.tool-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,#121f32,#0d1726);flex-direction:column;min-height:245px;padding:18px;display:flex}.tool-card:hover{border-color:#49698f;transition:all .18s;transform:translateY(-2px)}.card-top{justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;display:flex}.type-pill,.status-pill,.tag{color:#c7d7eb;background:#122239;border:1px solid #344d6a;border-radius:999px;align-items:center;width:-moz-fit-content;width:fit-content;padding:4px 9px;font-size:.72rem;display:inline-flex}.status-alpha{color:#f0d69d;background:#2a2418;border-color:#695532}.status-released{color:#9ee5ca;background:#12271f;border-color:#386b5a}.card-summary{color:#afbed2;margin:0 0 15px;font-size:.9rem}.meta{color:var(--muted);font-size:.78rem}.tags{flex-wrap:wrap;gap:5px;margin:0 0 14px;display:flex}.tag{color:#9fb2ca;padding:3px 8px;font-size:.68rem}.card-links{gap:14px;margin-top:auto;padding-top:8px;font-size:.87rem;display:flex}.empty{text-align:center;color:var(--muted);border:1px dashed #334b66;border-radius:14px;padding:25px;display:none}.taxonomy{grid-template-columns:repeat(3,1fr);gap:12px;display:grid}.taxonomy-card{border:1px solid var(--line);background:#101b2b;border-radius:15px;padding:17px}.taxonomy-card p{color:var(--muted);margin:0;font-size:.88rem}.tax-kind{color:var(--mint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;font-size:.72rem;font-weight:800;display:block}.callout{color:#ead7ab;background:#241e13;border:1px solid #685735;border-radius:15px;margin-top:16px;padding:16px 18px}.two-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;display:grid}.panel{border:1px solid var(--line);background:#101b2b;border-radius:17px;padding:19px}.panel p{color:var(--muted);margin:0 0 12px;font-size:.9rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d2e0f2;margin:0;font:.82rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.code-panel{background:#08111e;border:1px solid #314760;border-radius:12px;padding:15px;overflow:auto}.prompt-box{gap:12px;display:grid}label{color:#c4d3e6;margin-bottom:6px;font-size:.84rem;font-weight:650;display:block}textarea{resize:vertical;width:100%;min-height:120px;color:var(--text);background:#091422;border:1px solid #344c69;border-radius:11px;padding:12px}#generated-prompt{min-height:320px;font:.83rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.prompt-actions{flex-wrap:wrap;gap:9px;display:flex}.small-note{color:var(--muted);font-size:.78rem}.flow{grid-template-columns:repeat(4,1fr);gap:9px;display:grid}.flow-step{border:1px solid var(--line);background:#0f1b2c;border-radius:12px;padding:12px}.flow-step strong{font-size:.84rem;display:block}.flow-step span{color:var(--muted);font-size:.76rem}.reference-list{grid-template-columns:repeat(2,1fr);gap:9px;display:grid}.reference{border:1px solid var(--line);background:#0e1929;border-radius:11px;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;display:flex}.reference span{color:var(--muted);font-size:.78rem}.footer{border-top:1px solid var(--line);color:var(--muted);margin-top:34px;padding:26px 0 42px;font-size:.82rem}.footer-inner{flex-wrap:wrap;justify-content:space-between;gap:12px;display:flex}@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:50px}.hero-panel{max-width:580px}.tool-grid,.taxonomy,.flow{grid-template-columns:repeat(2,1fr)}}@media (max-width:620px){.topbar-inner{flex-direction:column;align-items:flex-start;padding:14px 0}.nav{gap:13px;font-size:.82rem}.hero{gap:27px;padding-top:42px}h1{font-size:2.75rem}.stats{grid-template-columns:repeat(2,1fr)}.catalog-toolbar,.tool-grid,.taxonomy,.two-col,.reference-list{grid-template-columns:1fr}.section{padding:32px 0}.section-head{display:block}.flow{grid-template-columns:1fr 1fr}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">TF</span>
+        <span>TOOL FOUNDRY<small>GLOBAL AGENT TOOL REGISTRY</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#registry">Registry</a>
+        <a href="#types">Tool types</a>
+        <a href="/install.html">Install guide</a>
+        <a href="#organization">Organization</a>
+        <a href="#builder">Builder prompt</a>
+        <a href="#references">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">One home for every tool you create</div>
+        <h1>Build once.<br>Organize everything.</h1>
+        <p class="lead">A global library for the skills, MCP servers, plugins, Claude Code Mods, agents, hooks and command-line tools we create. Every artifact gets a clear home, install path, compatibility record, security notes and release history.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#registry">Explore the registry</a>
+          <a class="btn btn-secondary" href="/install.html">Installation guide</a>
+          <a class="btn btn-quiet" href="#builder">Get the build prompt</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="registry-core">
+          <div class="eyebrow">Central registry</div>
+          <strong>Tool Foundry</strong>
+          <span>Request -> Classify -> Build -> Verify -> Release</span>
+        </div>
+        <div class="orbit-items">
+          <span>Skills & agents</span>
+          <span>MCP & APIs</span>
+          <span>Plugins & Mods</span>
+          <span>Hooks & CLIs</span>
+          <span>Install & update</span>
+          <span>Test & publish</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="Registry statistics">
+      <div class="stat"><strong id="stat-tools">-</strong><span>Registered tools</span></div>
+      <div class="stat"><strong id="stat-types">-</strong><span>Tool categories</span></div>
+      <div class="stat"><strong id="stat-released">-</strong><span>Released</span></div>
+      <div class="stat"><strong id="stat-alpha">-</strong><span>Experimental</span></div>
+    </section>
+
+    <section id="registry" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Global tool registry</h2>
+          <p class="sub">This is the canonical directory. Future tools are added here as structured records, not scattered links. Search by name, capability, host, type or tag.</p>
+        </div>
+        <a href="/catalog/tools.json">View registry data -></a>
+      </div>
+      <div class="catalog-toolbar">
+        <input class="search" id="tool-search" type="search" placeholder="Search tools, agents, integrations..." aria-label="Search registry">
+        <div class="filter-row" id="filters" aria-label="Filter by type">
+          <button class="filter" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="skill" aria-pressed="false">Skills</button>
+          <button class="filter" data-filter="mcp" aria-pressed="false">MCPs</button>
+          <button class="filter" data-filter="opencode-plugin" aria-pressed="false">OpenCode plugins</button>
+          <button class="filter" data-filter="claude-plugin" aria-pressed="false">Claude plugins</button>
+          <button class="filter" data-filter="claude-mod" aria-pressed="false">Claude Mods</button>
+          <button class="filter" data-filter="agent" aria-pressed="false">Agents</button>
+          <button class="filter" data-filter="hook" aria-pressed="false">Hooks</button>
+          <button class="filter" data-filter="cli" aria-pressed="false">CLIs</button>
+          <button class="filter" data-filter="bundle" aria-pressed="false">Bundles</button>
+        </div>
+      </div>
+      <div class="tool-grid" id="tool-grid" aria-live="polite">
+        <article class="tool-card">
+          <span class="type-pill">Skill</span><h3>Autonomous Product Founder</h3>
+          <p class="card-summary">Evidence-led product discovery and end-to-end product development orchestrator.</p>
+          <span class="meta">OpenCode &middot; v0.1.0-alpha.2 &middot; Alpha</span>
+          <p><a href="/skills/autonomous-product-founder/SKILL.md">Open skill source -></a></p>
+        </article>
+      </div>
+      <div class="empty" id="empty-state">No tools match these filters. New artifacts will appear here after their source and registry entry are verified.</div>
+      <p class="small-note" id="registry-status">Loading canonical registry...</p>
+    </section>
+
+    <section id="types" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Tool types are not interchangeable</h2>
+          <p class="sub">The builder must classify the request before choosing a package format. A plugin can bundle several components, but each component still has its own runtime and security model.</p>
+        </div>
+      </div>
+      <div class="taxonomy">
+        <article class="taxonomy-card"><span class="tax-kind">01 / Instructions</span><h3>Skills</h3><p>Reusable workflows and knowledge in a SKILL.md file, optionally accompanied by scripts and references. They guide the agent but do not grant new tools or permissions.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">02 / Tool protocol</span><h3>MCP servers</h3><p>Local or remote servers exposing tools, resources and prompts. Track transport, auth, tool schemas, scopes, timeout, network access and server lifecycle.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">03 / OpenCode runtime</span><h3>OpenCode plugins</h3><p>Host-specific packages that can add server behavior, tools, hooks, integrations, commands, agents, TUI, GUI or RPC parts. Published package plugins can be installed from npm.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">04 / Claude Code bundle</span><h3>Claude Code plugins</h3><p>Installable bundles that can include skills, agents, hooks, MCP configuration and Mods. Keep the plugin manifest, marketplace metadata and host compatibility together.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">05 / Claude Code extension</span><h3>Claude Code Mods</h3><p>TypeScript functions that intercept or wrap Claude Code events and can alter prompts, tools or UI. A Mod ships inside a Claude Code plugin and runs with Claude Code's machine privileges.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">06 / Delegation</span><h3>Agents & subagents</h3><p>Specialized roles with clear responsibilities, model expectations, allowed tools, permissions, handoff contracts and review criteria.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">07 / Lifecycle</span><h3>Hooks & automation</h3><p>Deterministic event handlers with explicit triggers, inputs, outputs, timeouts, failure policy, idempotency and rollback.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">08 / Distribution</span><h3>CLIs & npm packages</h3><p>Runnable commands with a package bin entry, argument parsing, help/version output, exit codes, clean-install tests and release automation.</p></article>
+        <article class="taxonomy-card"><span class="tax-kind">09 / Compositions</span><h3>Bundles & templates</h3><p>Coordinated packages combining compatible tools. Each part keeps its own host, permissions, version and update strategy.</p></article>
+      </div>
+      <div class="callout"><strong>Claude Mods safety note:</strong> Mods are shipped inside plugins and are not sandboxed from the Claude Code process. Treat them as privileged executable code: inspect source, permissions, dependencies and network behavior before installation.</div>
+    </section>
+
+    <section id="organization" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Reusable organization templates</h2>
+          <p class="sub">Every tool gets a predictable repository shape and an integration brief. Only create folders for components that actually exist.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>Repository blueprint</h3>
+          <p>Single artifact or multi-package workspace. Separate each runtime, keep docs and tests close, and version each independently where required.</p>
+          <div class="code-panel"><pre>tool-name/
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+├── package.json        # if package-managed
+├── src/
+├── skills/
+├── agents/
+├── mcp/
+├── hooks/
+├── mods/               # inside Claude plugin
+├── plugins/
+├── docs/
+├── examples/
+├── tests/
+└── .github/workflows/</pre></div>
+          <p style="margin-top:12px"><a href="/templates/repository-layout.md">Open full organization template -></a></p>
+        </article>
+        <article class="panel">
+          <h3>Integration blueprint</h3>
+          <p>For requests like "connect this service to that agent inside this app", define the source, target, events, auth, data flow, failure behavior and end-to-end tests before coding.</p>
+          <div class="code-panel"><pre>Source app / API
+      ↓ events or API calls
+Integration / MCP / plugin
+      ↓ validated data
+Target agent / application
+      ↓ observable result
+User workflow
+
+Auth → scopes → tests → rollback</pre></div>
+          <p style="margin-top:12px"><a href="/templates/integration-request.md">Open integration request template -></a></p>
+        </article>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Registry metadata standard</h3>
+        <p>Every published artifact records its type, ecosystem, versions, source, install/update/remove commands, dependencies, license, permissions, auth, security review, tests and known limitations.</p>
+        <a href="/schemas/tool-entry.schema.json">View JSON Schema -></a>
+      </div>
+    </section>
+
+    <section id="builder" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Universal build & release prompt</h2>
+          <p class="sub">Give your coding agent one prompt. It must inspect the existing project, identify the correct artifact type, find relevant tools, implement, test, detect and fix errors, install, update, package and prepare the correct release.</p>
+        </div>
+      </div>
+      <div class="panel prompt-box">
+        <div>
+          <label for="user-request">What should the agent build or integrate?</label>
+          <textarea id="user-request" placeholder="Example: Create a plugin that connects service X to agent Y inside app Z. Include required permissions, tests, installation and release."></textarea>
+        </div>
+        <div class="prompt-actions">
+          <button class="btn btn-primary" id="generate-prompt" type="button">Generate complete prompt</button>
+          <button class="btn btn-secondary" id="copy-prompt" type="button">Copy prompt</button>
+          <a class="btn btn-quiet" href="/prompts/tool-builder-lifecycle.md">Open raw prompt -></a>
+        </div>
+        <div>
+          <label for="generated-prompt">Prompt for your agent</label>
+          <textarea id="generated-prompt" spellcheck="false"></textarea>
+          <p class="small-note" id="prompt-status">Loading prompt template...</p>
+        </div>
+        <div class="callout"><strong>Publishing distinction:</strong> npm is the package registry. <code>npm publish</code> publishes a package; <code>npx</code> runs its binary. The prompt requires a public-release confirmation for the exact package and version, then tests the published package from a clean directory. No credentials are pasted into chat.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>One release pipeline for every tool</h2>
+          <p class="sub">The exact checks vary by artifact type, but the lifecycle and evidence requirements stay consistent.</p>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><strong>01 · Inspect</strong><span>Repo, host, versions, state, existing tools</span></div>
+        <div class="flow-step"><strong>02 · Classify</strong><span>Skill, MCP, plugin, Mod, agent, hook or CLI</span></div>
+        <div class="flow-step"><strong>03 · Discover</strong><span>Official docs, specialist tools, dependencies</span></div>
+        <div class="flow-step"><strong>04 · Design</strong><span>Integration brief, permissions, acceptance tests</span></div>
+        <div class="flow-step"><strong>05 · Implement</strong><span>Small slices, tests, safe defaults</span></div>
+        <div class="flow-step"><strong>06 · Verify</strong><span>Build, types, tests, security and clean install</span></div>
+        <div class="flow-step"><strong>07 · Release</strong><span>Package, semver, registry, install and update tests</span></div>
+        <div class="flow-step"><strong>08 · Register</strong><span>Catalog entry, docs, changelog and maintenance</span></div>
+      </div>
+      <div class="callout">Public npm publishing, GitHub releases, OAuth scopes, paid services and production changes require the relevant user authorization. The agent should continue independent work while waiting.</div>
+    </section>
+
+    <section id="references" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Official technical references</h2>
+          <p class="sub">The builder prompt tells agents to re-check the current host documentation before implementation instead of trusting stale examples.</p>
+        </div>
+      </div>
+      <div class="reference-list">
+        <a class="reference" href="https://opencode.ai/docs/skills/" target="_blank" rel="noopener"><span>OpenCode Skills<br>Discovery and file structure</span><b>→</b></a>
+        <a class="reference" href="https://opencode.ai/docs/mcp-servers/" target="_blank" rel="noopener"><span>OpenCode MCP servers<br>Transports, config and auth</span><b>→</b></a>
+        <a class="reference" href="https://opencode.ai/docs/build/plugins" target="_blank" rel="noopener"><span>OpenCode plugin building<br>Runtime parts and npm publish</span><b>→</b></a>
+        <a class="reference" href="https://opencode.ai/docs/agents/" target="_blank" rel="noopener"><span>OpenCode Agents<br>Definition and usage</span><b>→</b></a>
+        <a class="reference" href="https://code.claude.com/docs/en/discover-plugins" target="_blank" rel="noopener"><span>Claude Code Plugins<br>Discovery and marketplace</span><b>→</b></a>
+        <a class="reference" href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener"><span>Claude Code Skills<br>File structure and discovery</span><b>→</b></a>
+        <a class="reference" href="https://code.claude.com/docs/en/plugins/mods/overview" target="_blank" rel="noopener"><span>Claude Code Mods<br>Events, capability and trust model</span><b>→</b></a>
+        <a class="reference" href="https://docs.npmjs.com/cli/v12/commands/npm-publish/" target="_blank" rel="noopener"><span>npm publish<br>Publish to the package registry</span><b>→</b></a>
+        <a class="reference" href="https://docs.npmjs.com/cli/v11/commands/npx/" target="_blank" rel="noopener"><span>npm npx<br>Run a package binary</span><b>→</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>Tool Foundry · Global Agent Tool Registry</span>
+      <span><a href="/catalog/tools.json">Catalog data</a> · <a href="/README.md">README</a> · <a href="/skills/autonomous-product-founder/SKILL.md">Autonomous Product Founder</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const registryUrl = '/catalog/tools.json';
+    const promptUrl = '/prompts/tool-builder-lifecycle.md';
+    const labels = {
+      skill: 'Skill',
+      mcp: 'MCP server',
+      'opencode-plugin': 'OpenCode plugin',
+      'claude-plugin': 'Claude Code plugin',
+      'claude-mod': 'Claude Code Mod',
+      agent: 'Agent',
+      hook: 'Hook',
+      cli: 'CLI / npm',
+      bundle: 'Bundle'
+    };
+    const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    const toolGrid = document.getElementById('tool-grid');
+    const searchInput = document.getElementById('tool-search');
+    const emptyState = document.getElementById('empty-state');
+    let allTools = [];
+    let selectedType = 'all';
+
+    function renderTools() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = allTools.filter((tool) => {
+        const haystack = [
+          tool.name, tool.summary, tool.type, ...(tool.ecosystem || []),
+          ...(tool.capabilities || []), ...(tool.tags || [])
+        ].join(' ').toLowerCase();
+        return (selectedType === 'all' || tool.type === selectedType) && haystack.includes(query);
+      });
+      toolGrid.innerHTML = filtered.map((tool) => {
+        const statusClass = tool.status === 'released' ? 'status-released' : 'status-alpha';
+        const tags = (tool.tags || []).slice(0, 4).map((tag) => '<span class="tag">' + safe(tag) + '</span>').join('');
+        const source = tool.sourceUrl || '#';
+        const docs = tool.docsUrl ? '<a href="' + safe(tool.docsUrl) + '">Docs -></a>' : '';
+        return '<article class="tool-card"><div class="card-top"><span class="type-pill">' + safe(labels[tool.type] || tool.type) + '</span><span class="status-pill ' + statusClass + '">' + safe(tool.status) + '</span></div><h3>' + safe(tool.name) + '</h3><p class="card-summary">' + safe(tool.summary) + '</p><div class="meta">' + safe((tool.ecosystem || []).join(' · ')) + ' · v' + safe(tool.version) + '</div><div class="tags">' + tags + '</div><div class="card-links"><a href="' + safe(source) + '">Source -></a>' + docs + '</div></article>';
+      }).join('');
+      emptyState.style.display = filtered.length ? 'none' : 'block';
+      document.getElementById('stat-tools').textContent = allTools.length;
+      document.getElementById('stat-types').textContent = new Set(allTools.map((tool) => tool.type)).size;
+      document.getElementById('stat-released').textContent = allTools.filter((tool) => tool.status === 'released').length;
+      document.getElementById('stat-alpha').textContent = allTools.filter((tool) => ['alpha', 'beta', 'building'].includes(tool.status)).length;
+      document.getElementById('registry-status').textContent = 'Registry loaded · ' + allTools.length + ' registered artifact' + (allTools.length === 1 ? '' : 's') + '.';
+    }
+
+    document.getElementById('filters').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-filter]');
+      if (!button) return;
+      selectedType = button.dataset.filter;
+      document.querySelectorAll('.filter').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      renderTools();
+    });
+    searchInput.addEventListener('input', renderTools);
+
+    fetch(registryUrl).then((response) => {
+      if (!response.ok) throw new Error('Registry request failed: ' + response.status);
+      return response.json();
+    }).then((data) => {
+      if (!data || !Array.isArray(data.tools)) throw new Error('Invalid registry schema');
+      allTools = data.tools;
+      renderTools();
+    }).catch((error) => {
+      document.getElementById('registry-status').textContent = 'Could not load registry: ' + error.message;
+    });
+
+    let promptTemplate = '';
+    const promptBox = document.getElementById('generated-prompt');
+    fetch(promptUrl).then((response) => {
+      if (!response.ok) throw new Error('Prompt template request failed: ' + response.status);
+      return response.text();
+    }).then((text) => {
+      promptTemplate = text;
+      document.getElementById('prompt-status').textContent = 'Prompt template loaded. Describe the request and generate a ready-to-send version.';
+      promptBox.value = promptTemplate.replace('{{USER_REQUEST}}', '[INSERT THE EXACT TOOL OR INTEGRATION REQUEST HERE]');
+    }).catch((error) => {
+      document.getElementById('prompt-status').textContent = 'Could not load prompt template: ' + error.message + '. Use the raw prompt link above.';
+    });
+
+    document.getElementById('generate-prompt').addEventListener('click', () => {
+      if (!promptTemplate) {
+        document.getElementById('prompt-status').textContent = 'Prompt template is not loaded yet.';
+        return;
+      }
+      const request = document.getElementById('user-request').value.trim();
+      if (!request) {
+        document.getElementById('prompt-status').textContent = 'Describe the artifact or integration first.';
+        return;
+      }
+      promptBox.value = promptTemplate.replace('{{USER_REQUEST}}', request);
+      document.getElementById('prompt-status').textContent = 'Complete prompt generated. Review it, then copy it to your coding agent.';
+    });
+    document.getElementById('copy-prompt').addEventListener('click', async () => {
+      if (!promptBox.value.trim()) return;
+      const status = document.getElementById('prompt-status');
+      try {
+        await navigator.clipboard.writeText(promptBox.value);
+        status.textContent = 'Complete prompt copied.';
+      } catch {
+        promptBox.focus();
+        promptBox.select();
+        status.textContent = 'Clipboard unavailable. The prompt is selected for manual copying.';
+      }
+    });
+  </script>
+</body>
+</html>
