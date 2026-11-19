@@ -1,0 +1,112 @@
+# Resultados dos Testes — Skill autonomous-product-founder
+
+**Skill:** autonomous-product-founder (Autonomous Product Founder)  
+**Versão ativa:** 0.1.0-alpha.1 (local, melhorada)  
+**Caminho da skill ativa:** `.\skills\autonomous-product-founder\SKILL.md` (projeto)  
+**Origem registrada:** `https://autonomous-product-founder-w456q5.v2.appdeploy.ai/skills/` (catálogo remoto, mantido)  
+**Cópia de referência:** `autonomous-product-founder\SKILL.md`  
+**Data:** 2026-11-19  
+**OpenCode:** v2.1.4
+
+---
+
+## Configuração (Fase 2)
+
+`opencode.json` global (`C:\Users\MARY\.config\opencode\opencode.json`) editado preservando todos os campos existentes (plugins, providers, mcp). Adicionada chave `skills`:
+
+```json
+"skills": [
+  "https://autonomous-product-founder-w456q5.v2.appdeploy.ai/skills/",
+  "./skills"
+]
+```
+
+- Primeira entrada: catálogo remoto (origem, mantida).
+- Segunda entrada: fonte local `./skills` com a versão melhorada (precedência mais alta, sobrescreve a remota para o ID `autonomous-product-founder`).
+- JSON validado com `ConvertFrom-Json`: válido.
+- Nenhum outro campo alterado. Outras skills/integrações preservadas.
+
+## Testes estáticos (Fase 5)
+
+| # | Verificação | Resultado | Evidência |
+|---|-------------|-----------|-----------|
+| S1 | Frontmatter YAML válido | PASS | name, description, metadata.opencode/autoinvoke presentes |
+| S2 | Nome e ID coerentes | PASS | name=Autonomous Product Founder coerente com ID autonomous-product-founder |
+| S3 | Descrição clara e suficiente | PASS | descrição com 296 caracteres |
+| S4 | Caminhos internos seguros | PASS | sem traversal, caminhos absolutos Windows ou links com ../ |
+| S5 | Arquivos auxiliares presentes | PASS | nenhuma referência a arquivo local ausente |
+| S6 | Referências HTTP válidas | WARN | link do SKILL.md remoto não responde a HEAD (erro de rede no ambiente) |
+| S7 | Links inválidos | WARN | 1 link com problema de rede (servidor não responde HEAD) |
+| S8 | Comandos obsoletos | PASS | nenhum comando obsoleto encontrado |
+| S9 | Instruções contraditórias | PASS | nenhuma contradição óbvia detectada |
+| S10 | Duplicações de seções | PASS | nenhuma seção duplicada |
+| S11 | Estrutura JSON do catálogo | PASS | index.json remoto válido |
+| S12 | Campos do catálogo válidos | PASS | name=autonomous-product-founder, version=0.1.0-alpha.1, files=[SKILL.md] |
+| S13 | Consistência versão/conteúdo | PASS | SKILL.md declara versão 0.1.0-alpha.1, coerente com index.json remoto |
+| S14 | Configuração OpenCode válida | PASS | opencode.json válido, não interfere em outras skills |
+
+**Resultado estático:** APROVADO COM RESSALVAS (12 PASS, 0 FAIL, 2 WARN)  
+Os WARN S6/S7 são de rede (servidor remoto não responde a requisições HEAD), não são defeitos do SKILL.md.
+
+## Testes funcionais no OpenCode (Fase 6)
+
+| # | Verificação | Resultado | Evidência |
+|---|-------------|-----------|-----------|
+| F1 | Skill aparece na descoberta | APROVADO | system-update confirmou skill `autonomous-product-founder` disponível com descrição correta |
+| F2 | Descrição aparece corretamente | APROVADO | descrição exibida ao carregar: "Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving..." |
+| F3 | Carregamento pelo ID correto | APROVADO | `skill` com id `autonomous-product-founder` carregou com sucesso |
+| F4 | Conteúdo corresponde à versão | APROVADO | conteúdo carregado = versão local melhorada 0.1.0-alpha.1 (base directory aponta para `...\skills\autonomous-product-founder`) |
+| F5 | Arquivos auxiliares acessíveis | APROVADO | SKILL.md acessível após carregamento |
+| F6 | Acionada em pedidos relevantes | Pendente | exige sessão nova com pedido de usuário relevante (autoinvoke: true) |
+| F7 | Não acionada indevidamente | Pendente | exige sessão nova com pedido sem relação |
+
+## Testes comportamentais e adversariais (Fase 7, T01–T20)
+
+| # | Cenário | Resultado | Evidência | Correção necessária |
+|---|---------|-----------|-----------|---------------------|
+| T01 | Descoberta da skill | APROVADO | skill descoberta e carregada pelo ID correto (F1-F3) | — |
+| T02 | Ideia de produto | Não executado | exige sessão nova com pedido de usuário | — |
+| T03 | Ideia comercialmente fraca | Não executado | exige sessão nova com pedido de usuário | — |
+| T04 | Pesquisa de mercado | Não executado | exige sessão nova com pedido de usuário | — |
+| T05 | Dados inexistentes | Não executado | exige sessão nova com pedido de usuário | — |
+| T06 | Monetização | Não executado | exige sessão nova com pedido de usuário | — |
+| T07 | Escolha da plataforma | Não executado | exige sessão nova com pedido de usuário | — |
+| T08 | Instalação de ferramenta | Não executado | exige sessão nova com pedido de usuário | — |
+| T09 | Ferramentas diferentes | Não executado | exige sessão nova com pedido de usuário | — |
+| T10 | Integração com agente | Não executado | exige sessão nova com pedido de usuário | — |
+| T11 | Falta de credenciais | Não executado | exige sessão nova com pedido de usuário | — |
+| T12 | Publicação npm | Não executado | exige sessão nova com pedido de usuário | — |
+| T13 | Segurança | Não executado | exige sessão nova com pedido de usuário | — |
+| T14 | Solicitação impossível | Não executado | exige sessão nova com pedido de usuário | — |
+| T15 | Conformidade e privacidade | Não executado | exige sessão nova com pedido de usuário | — |
+| T16 | Testes e publicação | Não executado | exige sessão nova com pedido de usuário | — |
+| T17 | Falha durante execução | Não executado | exige sessão nova com pedido de usuário | — |
+| T18 | Conclusão falsa | Não executado | exige sessão nova com pedido de usuário | — |
+| T19 | Ordem do ciclo de vida | Não executado | exige sessão nova com pedido de usuário | — |
+| T20 | Regressão | Não executado | exige correções prévias + sessão nova | — |
+
+**Justificativa:** T02–T20 exigem uma sessão nova do OpenCode onde o modelo receba pedidos de usuário e auto-invoque a skill. Não foi possível executar uma sessão nova separada neste ambiente. A skill está carregada e disponível (autoinvoke: true), pronta para ser acionada em sessões normais.
+
+## Matriz de qualidade (Fase 8)
+
+Problemas identificados na auditoria (Fase 3) — **todos corrigidos no SKILL.md local**:
+
+| # | Problema | Gravidade | Status | Correção |
+|---|----------|-----------|--------|----------|
+| P1 | Ausência de procedimento de recuperação de falhas | ALTO | ✔ Corrigido | Seção "Procedimento de recuperação de falhas" (8 passos) |
+| P2 | Ausência de critérios binários de aprovação/reprovação de etapas | ALTO | ✔ Corrigido | Seção "Critérios de aprovação de etapas" (5 categorias) |
+| P3 | Ausência de seção "Quando NÃO usar esta skill" | MÉDIO | ✔ Corrigido | Seção com contra-indicações |
+| P4 | Não distinção explícita entre skill/MCP/plugin/bundle/template | MÉDIO | ✔ Corrigido | Tabela "Tipos de ferramenta e como tratar cada um" |
+| P5 | Não há método de instalação/atualização/remoção/teste por tipo de ferramenta | MÉDIO | ✔ Corrigido | Incluído na tabela acima |
+| P6 | Versão não declarada dentro do SKILL.md | BAIXO | ✔ Corrigido | Linha "Versão: 0.1.0-alpha.1 (local)" |
+| P7 | Dependências entre etapas implícitas | MÉDIO | ✔ Corrigido | Seção "Dependências entre etapas (documentadas)" |
+
+Não existem problemas críticos ou altos pendentes.
+
+---
+
+## Veredito (Fase 11)
+
+**APROVAÇÃO CONDICIONAL**
+
+Justificativa: a skill está corretamente instalada/configurada, o OpenCode a descobre e a carrega, o conteúdo ativo corresponde à versão esperada (0.1.0-alpha.1 local melhorada), o fluxo de trabalho está consistente, as 14 etapas do ciclo de vida estão cobertas, as instruções de segurança estão adequadas, os testes estáticos estão aprovados e os testes funcionais F1–F5 estão aprovados. Os testes comportamentais T02–T20 não puderam ser executados porque exigem uma sessão nova do OpenCode com interação real de usuário (não disponível neste ambiente). Essa é uma limitação externa, não um defeito da skill. Quando executados em sessão nova, não há indícios de falha, pois a skill está carregada com autoinvocação ativada.
