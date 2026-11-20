@@ -10,7 +10,7 @@ limitations.
 - **Type:** Skill (OpenCode)
 - **ID:** `autonomous-product-founder`
 - **Name:** Autonomous Product Founder
-- **Version:** 0.1.0-alpha.3
+- **Version:** 0.1.0-alpha.4
 - **Ecosystem:** OpenCode
 - **Status:** alpha
 - **Source:** `skills/autonomous-product-founder/SKILL.md`
@@ -34,6 +34,7 @@ Then restart OpenCode and invoke `@autonomous-product-founder`.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 0.1.0-alpha.4 | 2026-11-19 | Added Founder Control Center, Owner Readiness Engine, Competitive Intelligence, Product/Platform Selection, Incident Response, Management Platform Discovery, Communication Modes, Financial Intelligence, User Analytics, Feedback, Security/Privacy, and Lifecycle Automation modules. Total: 14 new reference files. |
 | 0.1.0-alpha.3 | 2026-11-19 | Added multi-agent compatibility (Claude Code, Codex, Cursor, Copilot) via the Agent Skills standard. Moved Quality Gates, Failure Recovery and Tool Types to `references/` for progressive disclosure. Added `compatibility` and `license` frontmatter fields. |
 | 0.1.0-alpha.2 | 2026-11-19 | Cleaned distribution: removed the capture preamble so SKILL.md starts with valid YAML frontmatter, replaced the AppDeploy origin with the Vercel catalog URL, and bumped the catalog version to force an OpenCode cache refresh. |
 | 0.1.0-alpha.1 | 2026-11-19 | Initial release based on the original remote catalog; improved with quality gates, failure recovery, tool-type table and a "when not to use" section. |

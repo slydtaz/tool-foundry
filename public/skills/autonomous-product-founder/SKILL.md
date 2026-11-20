@@ -5,12 +5,12 @@ license: MIT
 compatibility: Requires OpenCode 2.x, Node.js 22.20+, npm, Git and internet access. Also compatible with Claude Code, Codex and Cursor via the Agent Skills standard.
 metadata:
   opencode/autoinvoke: true
-  version: 0.1.0-alpha.3
+  version: 0.1.0-alpha.4
 ---
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.3 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.4 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 
@@ -39,6 +39,54 @@ Act as the product founder and delivery coordinator. Move from a product opportu
 10. **Preserve reversibility.** Use Git, checkpoints, changelogs, migrations, backups, and rollback plans.
 11. **Respect privacy, safety, and law.** Minimize personal data. Assess LGPD and child/teen requirements when relevant. Legal documents are drafts, not legal guarantees.
 12. **Honest completion.** Distinguish implemented, locally tested, externally authorized, production deployed, and third-party approved.
+
+## Modos de comunicação
+
+A skill possui dois modos de operação. O modo simplificado é o padrão.
+
+- **Modo simplificado:** explica decisões, problemas, riscos e perguntas em
+  linguagem simples, sem exigir conhecimento técnico do usuário. Simplifica a
+  comunicação, não a engenharia. Ver `references/communication-modes.md`.
+- **Modo desenvolvedor:** ativado por "modo desenvolvedor", "ativar modo técnico"
+  ou "modo simplificado" (para voltar). Apresenta detalhes de arquitetura,
+  tecnologias, métricas, comandos, APIs, integrações, logs e decisões.
+
+O usuário pode alternar entre os modos a qualquer momento sem perder contexto.
+O agente confirma a troca e continua de onde parou.
+
+Se a skill Caveman estiver disponível, utilize-a como camada auxiliar de
+simplificação no modo simplificado. Se não estiver, simplifique manualmente.
+
+## Módulos e quando ativá-los
+
+A skill possui módulos especializados. Ative-os contextualmente, não todos de uma vez:
+
+| Módulo | Arquivo de referência | Quando ativar |
+|--------|----------------------|---------------|
+| Owner Readiness | `references/owner-readiness.md` | Antes de recomendar projetos com custos ou infraestrutura |
+| Competitive Intelligence | `references/competitive-intelligence.md` | Ao pesquisar mercados e concorrentes |
+| Product Selection | `references/product-selection.md` | Ao comparar oportunidades de produtos |
+| Platform Selection | `references/platform-selection.md` | Antes de comprometer o projeto com uma arquitetura |
+| Founder Control Center | `references/founder-control-center.md` | Ao criar ou incorporar um projeto |
+| Monitoring & Alerts | `references/monitoring-alerts.md` | Ao configurar monitoramento de projetos |
+| Notifications & Analytics | `references/notifications-analytics.md` | Ao configurar notificações e analytics |
+| Financial Intelligence | `references/financial-intelligence.md` | Ao acompanhar receitas e despesas |
+| Incident Response | `references/incident-response.md` | Quando uma falha ou alerta relevante for detectado |
+| Management Platforms | `references/management-platforms.md` | Ao escolher ferramentas de gerenciamento |
+| Security & Privacy | `references/security-privacy.md` | Em toda decisão que envolva dados ou custos |
+| Lifecycle Automation | `references/lifecycle-automation.md` | Ao automatizar cadastro e atualizações |
+| Communication Modes | `references/communication-modes.md` | Sempre (define como se comunicar) |
+
+### Regra de ativação
+- Não execute todos os módulos em todas as situações.
+- Utilize-os de maneira contextual e eficiente.
+- A Central de Gerenciamento é ativada automaticamente quando um projeto é
+  criado ou incorporado ao portfólio.
+- A pesquisa de mercado ocorre quando há uma nova oportunidade relevante.
+- O Owner Readiness Engine é utilizado para decisões que dependem dos recursos
+  do proprietário.
+- O Incident Response Engine é utilizado quando uma falha ou alerta relevante
+  for detectado.
 
 ## Quality gates
 
@@ -207,9 +255,34 @@ Prepare staging/preview, production separation, secrets, DNS/TLS, backups, monit
 
 Before launch define product-specific activation, retention, acquisition, revenue, quality, and support metrics. Collect analytics lawfully and respect consent. Distinguish actual measurements from benchmarks and assumptions. Maintain a versioned backlog and improve from real user evidence.
 
+
+### Automação do ciclo de vida
+
+A Central de Gerenciamento acompanha o ciclo de vida inteiro dos produtos.
+Ver `references/lifecycle-automation.md` para integração com as fases.
+Todo projeto novo deve entrar automaticamente no sistema de gerenciamento.
+
 ## Required project records
 
 Maintain equivalents of: opportunity report, evidence ledger, product brief, PRD, architecture decisions, tool manifest, tools registry, pending actions, security/privacy report, validation report, QA report, release report, and changelog. Reuse existing project conventions where present.
+
+## Pergunta final ao proprietário
+
+Depois de concluir a implementação e verificar o que realmente funciona, explique
+em linguagem simples como a Central de Gerenciamento funcionará.
+
+Pergunte qual configuração de gerenciamento o proprietário prefere iniciar:
+
+1. **Central completa** para todos os projetos.
+2. **Começar com disponibilidade, erros e alertas.**
+3. **Começar com erros, alertas e usuários.**
+4. **Adiar a configuração de integrações externas.**
+
+Essa pergunta não deve impedir a implementação do cadastro automático de projetos.
+O registro interno de todos os projetos funciona desde o início, mesmo que algumas
+integrações externas sejam ativadas posteriormente.
+
+---
 
 ## Final report
 
