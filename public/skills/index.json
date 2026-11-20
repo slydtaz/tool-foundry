@@ -4,7 +4,25 @@
     {
       "name": "autonomous-product-founder",
       "version": "0.1.0-alpha.4",
-      "files": ["SKILL.md", "references/quality-gates.md", "references/failure-recovery.md", "references/tool-types.md"]
+      "files": [
+        "SKILL.md",
+        "references/communication-modes.md",
+        "references/competitive-intelligence.md",
+        "references/failure-recovery.md",
+        "references/financial-intelligence.md",
+        "references/founder-control-center.md",
+        "references/incident-response.md",
+        "references/lifecycle-automation.md",
+        "references/management-platforms.md",
+        "references/monitoring-alerts.md",
+        "references/notifications-analytics.md",
+        "references/owner-readiness.md",
+        "references/platform-selection.md",
+        "references/product-selection.md",
+        "references/quality-gates.md",
+        "references/security-privacy.md",
+        "references/tool-types.md"
+      ]
     }
   ]
 }

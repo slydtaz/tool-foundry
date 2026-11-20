@@ -109,7 +109,18 @@ installHtml.includes('https://tool-foundry-seven.vercel.app/skills/')
   ? pass('install guide uses the Vercel catalog URL')
   : fail('install guide uses the Vercel catalog URL');
 
-// 8. Registry script intact
+// 8. References directory
+const refsDir = join(root, 'skills/autonomous-product-founder/references');
+if (existsSync(refsDir)) {
+  const refFiles = readdirSync(refsDir).filter(f => f.endsWith('.md'));
+  refFiles.length >= 16
+    ? pass('references directory has ' + refFiles.length + ' files')
+    : fail('references directory has ' + refFiles.length + ' files (expected >= 16)');
+} else {
+  fail('references directory missing');
+}
+
+// 9. Registry script intact
 const indexHtml = read('index.html');
 indexHtml.includes("fetch(registryUrl)") && indexHtml.includes('/catalog/tools.json')
   ? pass('homepage registry loader intact')
