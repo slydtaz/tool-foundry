@@ -5,12 +5,12 @@ license: MIT
 compatibility: Requires OpenCode 2.x, Node.js 22.20+, npm, Git and internet access. Also compatible with Claude Code, Codex and Cursor via the Agent Skills standard.
 metadata:
   opencode/autoinvoke: true
-  version: 0.1.0-alpha.4
+  version: 0.1.0-alpha.5
 ---
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.4 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.5 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 
@@ -75,6 +75,9 @@ A skill possui módulos especializados. Ative-os contextualmente, não todos de 
 | Management Platforms | `references/management-platforms.md` | Ao escolher ferramentas de gerenciamento |
 | Security & Privacy | `references/security-privacy.md` | Em toda decisão que envolva dados ou custos |
 | Lifecycle Automation | `references/lifecycle-automation.md` | Ao automatizar cadastro e atualizações |
+| Growth & Metrics | `references/growth-metrics.md` | Ao definir métricas de produto e estratégias de crescimento |
+| Resilience & Backup | `references/resilience-backup.md` | Ao planejar backup, recuperação e escalabilidade |
+| Accessibility & SEO | `references/accessibility-seo.md` | Ao garantir qualidade de UX e descoberta |
 | Communication Modes | `references/communication-modes.md` | Sempre (define como se comunicar) |
 
 ### Regra de ativação
@@ -281,6 +284,22 @@ Pergunte qual configuração de gerenciamento o proprietário prefere iniciar:
 Essa pergunta não deve impedir a implementação do cadastro automático de projetos.
 O registro interno de todos os projetos funciona desde o início, mesmo que algumas
 integrações externas sejam ativadas posteriormente.
+
+---
+
+## Decision Log (ADR)
+
+Mantenha um registro de decisões arquiteturais importantes. Para cada decisão:
+
+- **Contexto:** o que motivou a decisão.
+- **Decisão:** o que foi decidido.
+- **Alternativas consideradas:** outras opções avaliadas.
+- **Consequências:** impactos positivos e negativos.
+- **Data:** quando foi tomada.
+- **Status:** ativa, superseded, deprecated.
+
+Armazene em `docs/decisions/` ou equivalente. Numere sequencialmente (ADR-001, ADR-002, ...).
+Revise decisões periodicamente; uma decisão não é permanente.
 
 ---
 

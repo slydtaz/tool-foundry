@@ -3,7 +3,7 @@
   "skills": [
     {
       "name": "autonomous-product-founder",
-      "version": "0.1.0-alpha.4",
+      "version": "0.1.0-alpha.5",
       "files": [
         "SKILL.md",
         "references/communication-modes.md",
@@ -21,7 +21,10 @@
         "references/product-selection.md",
         "references/quality-gates.md",
         "references/security-privacy.md",
-        "references/tool-types.md"
+        "references/tool-types.md",
+        "references/growth-metrics.md",
+        "references/resilience-backup.md",
+        "references/accessibility-seo.md"
       ]
     }
   ]

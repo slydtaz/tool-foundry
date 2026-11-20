@@ -7,7 +7,7 @@
       "type": "skill",
       "ecosystem": ["OpenCode"],
       "summary": "Evidence-led product discovery and end-to-end product development orchestrator.",
-      "version": "0.1.0-alpha.4",
+      "version": "0.1.0-alpha.5",
       "status": "alpha",
       "capabilities": ["market-research", "prd", "platform-selection", "monetization", "full-stack-build", "security-privacy", "qa", "deployment", "growth"],
       "tags": ["product-founder", "orchestrator", "evidence-based", "open-code-skill"],

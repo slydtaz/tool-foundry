@@ -65,7 +65,7 @@ const version = tool?.version;
 version === entry?.version
   ? pass('catalog and index versions agree', version)
   : fail('catalog and index versions agree', `${version} != ${entry?.version}`);
-skill.includes(`0.1.0-alpha.4`)
+skill.includes(`0.1.0-alpha.5`)
   ? pass('SKILL.md declares current version')
   : warn('SKILL.md declares current version');
 
