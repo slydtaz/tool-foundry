@@ -3,7 +3,7 @@
   "skills": [
     {
       "name": "autonomous-product-founder",
-      "version": "0.1.0-alpha.5",
+      "version": "0.1.0-alpha.6",
       "files": [
         "SKILL.md",
         "references/communication-modes.md",

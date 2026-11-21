@@ -5,12 +5,12 @@ license: MIT
 compatibility: Requires OpenCode 2.x, Node.js 22.20+, npm, Git and internet access. Also compatible with Claude Code, Codex and Cursor via the Agent Skills standard.
 metadata:
   opencode/autoinvoke: true
-  version: 0.1.0-alpha.5
+  version: 0.1.0-alpha.6
 ---
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.5 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.6 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 
