@@ -63,7 +63,7 @@ A skill possui módulos especializados. Ative-os contextualmente, não todos de 
 
 | Módulo | Arquivo de referência | Quando ativar |
 |--------|----------------------|---------------|
-| Owner Readiness | `references/owner-readiness.md` | Antes de recomendar projetos com custos ou infraestrutura |
+| Owner Readiness | `references/owner-readiness-guide.md` | Antes de recomendar projetos com custos ou infraestrutura |
 | Competitive Intelligence | `references/competitive-intelligence.md` | Ao pesquisar mercados e concorrentes |
 | Product Selection | `references/product-selection.md` | Ao comparar oportunidades de produtos |
 | Platform Selection | `references/platform-selection.md` | Antes de comprometer o projeto com uma arquitetura |

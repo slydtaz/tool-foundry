@@ -16,7 +16,7 @@
         "references/management-platforms.md",
         "references/monitoring-alerts.md",
         "references/notifications-analytics.md",
-        "references/owner-readiness.md",
+        "references/owner-readiness-guide.md",
         "references/platform-selection.md",
         "references/product-selection.md",
         "references/quality-gates.md",
@@ -25,6 +25,19 @@
         "references/growth-metrics.md",
         "references/resilience-backup.md",
         "references/accessibility-seo.md"
+      ]
+    },
+    {
+      "name": "service-hub-connector",
+      "version": "0.1.0-alpha.1",
+      "files": [
+        "SKILL.md",
+        "scripts/connect-all.ps1",
+        "scripts/discover-services.ps1",
+        "scripts/connect-grafana.ps1",
+        "scripts/connect-uptime-kuma.js",
+        "scripts/connect-directus.ps1",
+        "references/api-documentation.md"
       ]
     }
   ]

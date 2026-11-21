@@ -40,6 +40,47 @@
       "knownIssues": [
         "Behavioral tests T02-T20 require a new OpenCode session"
       ]
+    },
+    {
+      "id": "service-hub-connector",
+      "name": "Service Hub Connector",
+      "type": "skill",
+      "ecosystem": ["OpenCode"],
+      "summary": "Auto-connect any site/app to local service managers (Grafana, Uptime Kuma, Directus) or cloud services (PostHog, Stripe, Better Stack, Appsmith). Discovers installed services from global registry.",
+      "version": "0.1.0-alpha.1",
+      "status": "alpha",
+      "capabilities": ["service-discovery", "auto-connection", "monitoring-setup", "grafana-integration", "uptime-kuma-integration", "directus-integration", "posthog-integration", "stripe-integration", "better-stack-integration", "appsmith-integration"],
+      "tags": ["service-hub", "auto-connection", "monitoring", "observability", "integration", "open-code-skill"],
+      "sourceUrl": "/skills/service-hub-connector/SKILL.md",
+      "docsUrl": "https://opencode.ai/docs/skills/",
+      "install": {
+        "openCode": {
+          "method": "http-catalog",
+          "url": "https://tool-foundry-seven.vercel.app/skills/",
+          "config": {
+            "$schema": "https://opencode.ai/config.json",
+            "skills": ["https://tool-foundry-seven.vercel.app/skills/"]
+          },
+          "invocation": "@service-hub-connector",
+          "autoinvoke": true
+        }
+      },
+      "security": {
+        "leastPrivilege": true,
+        "secretsInChat": false,
+        "productionApprovalRequired": false,
+        "untrustedContentHandling": "treat-as-untrusted"
+      },
+      "tests": {
+        "static": "PASS (discovery script tested locally)",
+        "catalog": "Pending deploy",
+        "functional": "Pending verification",
+        "behavioral": "Pending testing"
+      },
+      "knownIssues": [
+        "Cloud services require user-provided API keys",
+        "Local services must be running for health checks"
+      ]
     }
   ]
 }

@@ -6,7 +6,7 @@ const pass = (name, detail = '') => results.push({ status: 'PASS', name, detail 
 const fail = (name, detail = '') => results.push({ status: 'FAIL', name, detail });
 
 try {
-  const indexResponse = await fetch(new URL('index.json', baseUrl), { cache: 'no-store' });
+  const indexResponse = await fetch(new URL('index.json?cb=' + Date.now(), baseUrl));
   indexResponse.ok ? pass('index.json responds', String(indexResponse.status)) : fail('index.json responds', String(indexResponse.status));
   const index = await indexResponse.json();
   Array.isArray(index.skills) ? pass('index.json has skills array') : fail('index.json has skills array');
@@ -24,7 +24,9 @@ try {
 
     for (const file of skill.files) {
       const url = new URL(`${skill.name}/${file}`, baseUrl);
-      const response = await fetch(url, { cache: 'no-store' });
+      console.log('DEBUG:', url.href);
+      const response = await fetch(url);
+      console.log('DEBUG status:', response.status, response.statusText);
       if (!response.ok) {
         fail(`file responds: ${skill.name}/${file}`, String(response.status));
         continue;
