@@ -1,7 +1,7 @@
 ---
 name: design-excellence
 description: "Use when designing, building, redesigning, polishing, or auditing a website, app, dashboard, landing page, interface, design system, prototype, interaction, motion, or responsive frontend. Orchestrates available design skills and agents such as UI/UX Pro Max, Impeccable, Frontend Design, Product Design, Figma, and visual QA without assuming they are installed."
-compatibility: "Portable Agent Skills package. Optional integrations require the current host's skill, plugin, browser, Figma, terminal, or MCP capabilities; verify availability before use."
+compatibility: "Portable Agent Skills package. Optional integrations require the current host's skill, plugin, browser, Figma, terminal, or MCP capabilities; verify availability before use."\nlicense: MIT\nallowed-tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch
 metadata:
   display_name: "Design Excellence"
   version: "2.1.0"
@@ -35,6 +35,14 @@ Use for substantial UI/UX and frontend work: product design, web/mobile/desktop 
 
 Do not activate for backend-only work with no interface impact. For a narrowly scoped visual bug or styling adjustment, keep the change narrowly scoped rather than initiating a full redesign.
 
+
+## Quando NÃO usar esta skill
+
+- O trabalho é puramente backend sem impacto na interface.
+- O ajuste é uma correção pontual de estilo (use a ferramenta específica).
+- Não há necessidade de design system ou componentes reutilizáveis.
+- O projeto já possui um design system maduro e a mudança é trivial.
+- O usuário pede apenas análise de código sem aspecto visual.
 ## Workflow
 
 ### 1. Classify the task
@@ -167,6 +175,16 @@ Report:
 - Remaining defects, unsupported checks, and known trade-offs.
 - Any optional integration that is absent and what it would add.
 
+## Compatibilidade multi-agent
+
+Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex, Cursor, Copilot e OpenCode.
+
+- **Descoberta:** `.agents/skills/design-excellence/` (Codex, Cursor, Copilot, OpenCode) ou `.claude/skills/design-excellence/` (Claude Code).
+- **Invocação:** `$design-excellence` (Codex), `/design-excellence` (Claude Code), `@design-excellence` (OpenCode).
+- **Frontmatter:** apenas campos padrão para máxima portabilidade.
+- **Qualidade:** ver `references/quality-gates.md` para critérios de aprovação de etapas.
+- **Comunicação:** ver `references/communication-modes.md` para modos simplificado/desenvolvedor.
+
 ## References
 
 Load only the relevant reference files:
@@ -181,4 +199,8 @@ Load only the relevant reference files:
 - `references/PLATFORM-PATTERNS.md` — web, native, desktop and data visualization.
 - `references/ANTI-SLOP.md` — originality and visual critique.
 - `references/IMPLEMENTATION-AND-QA.md` — implementation and verification.
+- `references/quality-gates.md` — quality gates and approval criteria.
+- `references/communication-modes.md` — simplified and developer communication modes.
+- `references/failure-recovery.md` — failure recovery procedure.
 - `assets/DESIGN-BRIEF-TEMPLATE.md` and `assets/DESIGN-SYSTEM-TEMPLATE.md` — reusable project templates.
+

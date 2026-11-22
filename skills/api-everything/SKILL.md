@@ -1,7 +1,7 @@
 ---
 name: api-everything
 description: "Transforme recursos, dados e funcionalidades reais de apps, bancos e serviços em APIs HTTP seguras. Descubra fontes, modele endpoints REST/JSON, perfis admin/user, autenticação, autorização, OpenAPI, webhooks, uploads e testes. Use quando alguém pedir para tornar uma aplicação, banco, arquivo ou serviço acessível por API; sem perfil especificado, crie somente uma API admin protegida, com leitura e edição autorizadas."
-compatibility: "Projeto ou serviço cuja implementação, interface ou documentação esteja legitimamente acessível; requer identificar runtime, framework, autenticação, fonte de dados e destino de implantação."
+compatibility: "Projeto ou serviço cuja implementação, interface ou documentação esteja legitimamente acessível; requer identificar runtime, framework, autenticação, fonte de dados e destino de implantação."\nlicense: MIT\nallowed-tools: Read, Write, Edit, Bash, Grep, Glob
 metadata:
   display_name: "API Everything"
   version: "2.1.0"
@@ -17,6 +17,14 @@ Transformar capacidades reais e autorizadas de um produto em uma interface HTTP 
 
 “Everything” significa descobrir o conjunto relevante de capacidades do sistema e fornecer uma interface adequada para elas. **Não** significa expor todas as tabelas, todas as colunas, o filesystem, SQL, shell, segredos ou qualquer serviço de rede sem limites. Uma API não cria capacidades que a fonte não possui.
 
+
+## Quando NÃO usar esta skill
+
+- O pedido é uma tarefa isolada de frontend ou design sem envolvimento de API.
+- O usuário já possui uma API funcional e apenas quer corrigir um bug pontual.
+- A fonte de dados não está legitimamente acessível (sem autorização).
+- O objetivo é criar uma API pública para dados sensíveis sem controles de segurança.
+- Não há necessidade de expor dados externamente (a aplicação já atende internamente).
 ## Portabilidade entre agentes e adaptação ao host
 
 Esta skill segue o formato aberto Agent Skills (`SKILL.md`) e deve ser utilizável por qualquer host que implemente esse padrão. **Compatibilidade do arquivo não significa igualdade de ferramentas, permissões ou execução entre hosts.** Antes de executar, identifique o host real (Codex, Claude Code, OpenCode, Copilot/VS Code, Cursor, Gemini CLI, Cline, Roo Code ou outro), versão, sistema operacional e ferramentas efetivamente disponíveis. Consulte `references/AGENT-HOST-COMPATIBILITY.md` para caminhos, invocação e limites específicos.
@@ -165,12 +173,34 @@ Admin API remota deve usar HTTPS, auth, scopes, rate limits e auditoria. Prefira
 
 Informe: fontes e recursos descobertos; perfil criado (`admin` por padrão); escopo de admin; endpoints e operações criados; scopes e regras de objeto/campo; autenticação reutilizada; contrato OpenAPI/versão; arquivos/migrations alterados; testes realmente executados; riscos e variáveis de ambiente necessárias (nomes, nunca valores); estado do deploy. Separe explicitamente **implementado**, **testado**, **implantado** e **pendente**.
 
+## Compatibilidade multi-agent
+
+Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex, Cursor, Copilot e OpenCode.
+
+- **Descoberta:** .agents/skills/api-everything/ (Codex, Cursor, Copilot, OpenCode) ou .claude/skills/api-everything/ (Claude Code).
+- **Invocação:** $api-everything (Codex), /api-everything (Claude Code), @api-everything (OpenCode).
+- **Frontmatter:** apenas campos padrão para máxima portabilidade.
+- **Qualidade:** ver eferences/quality-gates.md para critérios de aprovação de etapas.
+- **Comunicação:** ver eferences/communication-modes.md para modos simplificado/desenvolvedor.
+
+## Compatibilidade multi-agent
+
+Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex, Cursor, Copilot e OpenCode.
+
+- **Descoberta:** .agents/skills/api-everything/ (Codex, Cursor, Copilot, OpenCode) ou .claude/skills/api-everything/ (Claude Code).
+- **Invocação:** $api-everything (Codex), /api-everything (Claude Code), @api-everything (OpenCode).
+- **Frontmatter:** apenas campos padrão para máxima portabilidade.
+- **Qualidade:** ver eferences/quality-gates.md para critérios de aprovação de etapas.
+- **Comunicação:** ver eferences/communication-modes.md para modos simplificado/desenvolvedor.
+
 ## Referências internas
 
 - [Compatibilidade entre agentes e hosts](references/AGENT-HOST-COMPATIBILITY.md)
-
 - [Design e contratos HTTP](references/API-DESIGN.md)
 - [Segurança e permissões](references/SECURITY-AND-PERMISSIONS.md)
 - [Implementação e testes](references/IMPLEMENTATION-AND-TESTING.md)
 - [Adapters para fontes de dados](references/SOURCE-ADAPTERS.md)
 - [Webhooks e operação](references/WEBHOOKS-AND-OPERATIONS.md)
+- [Quality gates](references/quality-gates.md)
+- [Modos de comunicação](references/communication-modes.md)
+- [Recuperação de falhas](references/failure-recovery.md)

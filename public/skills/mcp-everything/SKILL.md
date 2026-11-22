@@ -1,7 +1,7 @@
 ---
 name: mcp-everything
 description: "Transforme aplicações, bancos, arquivos, serviços e APIs em servidores Model Context Protocol seguros para agentes de IA. Descubra e modele tools, resources, prompts, transports, OAuth, permissões, Tasks, schemas e testes. Use quando o objetivo for conectar um host/agente de IA a dados ou ações externas via MCP; sem perfil especificado, crie apenas a superfície admin autenticada, com leitura e edição autorizadas."
-compatibility: "Requer fonte de dados/serviço legitimamente acessível e cliente MCP alvo conhecido ou a confirmar; validar SDK, revisão de protocolo, transporte e extensões suportadas antes de codificar."
+compatibility: "Requer fonte de dados/serviço legitimamente acessível e cliente MCP alvo conhecido ou a confirmar; validar SDK, revisão de protocolo, transporte e extensões suportadas antes de codificar."\nlicense: MIT\nallowed-tools: Read, Write, Edit, Bash, Grep, Glob
 metadata:
   display_name: "MCP Everything"
   version: "2.1.0"
@@ -17,6 +17,14 @@ Transformar capacidades reais e autorizadas de um app, banco, sistema de arquivo
 
 “Everything” significa inventariar as capacidades relevantes e adaptá-las ao protocolo. Não significa fornecer `execute_sql`, `run_shell`, `read_any_file`, `fetch_url` irrestritos nem dar ao modelo um superusuário genérico. MCP não cria capacidades que o serviço de origem não possui.
 
+
+## Quando NÃO usar esta skill
+
+- O objetivo é criar uma API REST/HTTP convencional (use API Everything).
+- O consumidor não é um host/agente de IA.
+- A fonte de dados não está legitimamente acessível.
+- Não há necessidade de descoberta dinâmica de capacidades pelo modelo.
+- O protocolo MCP não é suportado pelo cliente alvo.
 ## Portabilidade da skill versus compatibilidade do servidor MCP
 
 Esta pasta segue o formato aberto Agent Skills (`SKILL.md`) e pode ser carregada por hosts que implementem esse padrão. Isso **não** significa que todos esses hosts sejam clientes MCP equivalentes, aceitem o mesmo arquivo de configuração, suportem todas as extensões MCP ou ofereçam as mesmas permissões de execução. A compatibilidade da skill, a compatibilidade do protocolo MCP e a configuração do host são três coisas distintas.
@@ -136,10 +144,22 @@ Prossiga com decisões reversíveis e documentadas quando houver evidência sufi
 
 Informe: fonte de dados e capacidades; perfil implementado (`admin` por padrão); servidor/linguagem/SDK/revisão MCP; cliente testado; transporte; tools/resources/prompts/extensions; schemas/scopes; auth; configurações de host necessárias; testes executados; riscos/limitações; deploy. Separe **código implementado**, **host configurado**, **testado** e **publicado**.
 
+## Compatibilidade multi-agent
+
+Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex, Cursor, Copilot e OpenCode.
+
+- **Descoberta:** .agents/skills/mcp-everything/ (Codex, Cursor, Copilot, OpenCode) ou .claude/skills/mcp-everything/ (Claude Code).
+- **Invocação:** $mcp-everything (Codex), /mcp-everything (Claude Code), @mcp-everything (OpenCode).
+- **Frontmatter:** apenas campos padrão para máxima portabilidade.
+- **Qualidade:** ver eferences/quality-gates.md para critérios de aprovação de etapas.
+- **Comunicação:** ver eferences/communication-modes.md para modos simplificado/desenvolvedor.
+
 ## Referências internas
 
 - [Compatibilidade entre agentes e hosts](references/AGENT-HOST-COMPATIBILITY.md)
-
 - [Protocolo, primitivas e transportes](references/PROTOCOL-AND-TRANSPORTS.md)
 - [Segurança e testes](references/SECURITY-AND-TESTING.md)
 - [Compatibilidade, versões e depreciações](references/CLIENT-COMPATIBILITY-AND-DEPRECATIONS.md)
+- [Quality gates](references/quality-gates.md)
+- [Modos de comunicação](references/communication-modes.md)
+- [Recuperação de falhas](references/failure-recovery.md)
