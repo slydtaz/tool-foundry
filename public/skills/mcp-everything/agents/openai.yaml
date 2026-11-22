@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCP Everything"
+  short_description: "Transforme apps e serviços em servidores MCP seguros."
+  default_prompt: "Use $mcp-everything para inspecionar este projeto e planejar ou implementar um servidor MCP administrativo seguro e compatível com o host alvo."

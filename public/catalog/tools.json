@@ -5,12 +5,29 @@
       "id": "autonomous-product-founder",
       "name": "Autonomous Product Founder",
       "type": "skill",
-      "ecosystem": ["OpenCode"],
+      "ecosystem": [
+        "OpenCode"
+      ],
       "summary": "Evidence-led product discovery and end-to-end product development orchestrator.",
       "version": "0.1.0-alpha.6",
       "status": "alpha",
-      "capabilities": ["market-research", "prd", "platform-selection", "monetization", "full-stack-build", "security-privacy", "qa", "deployment", "growth"],
-      "tags": ["product-founder", "orchestrator", "evidence-based", "open-code-skill"],
+      "capabilities": [
+        "market-research",
+        "prd",
+        "platform-selection",
+        "monetization",
+        "full-stack-build",
+        "security-privacy",
+        "qa",
+        "deployment",
+        "growth"
+      ],
+      "tags": [
+        "product-founder",
+        "orchestrator",
+        "evidence-based",
+        "open-code-skill"
+      ],
       "sourceUrl": "/skills/autonomous-product-founder/SKILL.md",
       "docsUrl": "https://opencode.ai/docs/skills/",
       "install": {
@@ -19,7 +36,9 @@
           "url": "https://tool-foundry-seven.vercel.app/skills/",
           "config": {
             "$schema": "https://opencode.ai/config.json",
-            "skills": ["https://tool-foundry-seven.vercel.app/skills/"]
+            "skills": [
+              "https://tool-foundry-seven.vercel.app/skills/"
+            ]
           },
           "invocation": "@autonomous-product-founder",
           "autoinvoke": true
@@ -45,12 +64,32 @@
       "id": "service-hub-connector",
       "name": "Service Hub Connector",
       "type": "skill",
-      "ecosystem": ["OpenCode"],
+      "ecosystem": [
+        "OpenCode"
+      ],
       "summary": "Auto-connect any site/app to local service managers (Grafana, Uptime Kuma, Directus) or cloud services (PostHog, Stripe, Better Stack, Appsmith). Discovers installed services from global registry.",
       "version": "0.1.0-alpha.1",
       "status": "alpha",
-      "capabilities": ["service-discovery", "auto-connection", "monitoring-setup", "grafana-integration", "uptime-kuma-integration", "directus-integration", "posthog-integration", "stripe-integration", "better-stack-integration", "appsmith-integration"],
-      "tags": ["service-hub", "auto-connection", "monitoring", "observability", "integration", "open-code-skill"],
+      "capabilities": [
+        "service-discovery",
+        "auto-connection",
+        "monitoring-setup",
+        "grafana-integration",
+        "uptime-kuma-integration",
+        "directus-integration",
+        "posthog-integration",
+        "stripe-integration",
+        "better-stack-integration",
+        "appsmith-integration"
+      ],
+      "tags": [
+        "service-hub",
+        "auto-connection",
+        "monitoring",
+        "observability",
+        "integration",
+        "open-code-skill"
+      ],
       "sourceUrl": "/skills/service-hub-connector/SKILL.md",
       "docsUrl": "https://opencode.ai/docs/skills/",
       "install": {
@@ -59,7 +98,9 @@
           "url": "https://tool-foundry-seven.vercel.app/skills/",
           "config": {
             "$schema": "https://opencode.ai/config.json",
-            "skills": ["https://tool-foundry-seven.vercel.app/skills/"]
+            "skills": [
+              "https://tool-foundry-seven.vercel.app/skills/"
+            ]
           },
           "invocation": "@service-hub-connector",
           "autoinvoke": true
@@ -81,6 +122,175 @@
         "Cloud services require user-provided API keys",
         "Local services must be running for health checks"
       ]
+    },
+    {
+      "id": "api-everything",
+      "name": "API Everything",
+      "type": "skill",
+      "ecosystem": [
+        "OpenCode"
+      ],
+      "summary": "Transform apps, databases and services into secure HTTP APIs. Discover sources, model REST/JSON endpoints, auth, authorization, OpenAPI, webhooks and tests.",
+      "version": "2.1.0",
+      "status": "alpha",
+      "capabilities": [
+        "api-design",
+        "rest",
+        "openapi",
+        "webhooks",
+        "auth",
+        "authorization",
+        "testing"
+      ],
+      "tags": [
+        "api",
+        "rest",
+        "openapi",
+        "webhooks",
+        "backend",
+        "open-code-skill"
+      ],
+      "sourceUrl": "/skills/api-everything/SKILL.md",
+      "docsUrl": "https://opencode.ai/docs/skills/",
+      "install": {
+        "openCode": {
+          "method": "http-catalog",
+          "url": "https://tool-foundry-seven.vercel.app/skills/",
+          "config": {
+            "$schema": "https://opencode.ai/config.json",
+            "skills": [
+              "https://tool-foundry-seven.vercel.app/skills/"
+            ]
+          },
+          "invocation": "@api-everything",
+          "autoinvoke": true
+        }
+      },
+      "security": {
+        "leastPrivilege": true,
+        "secretsInChat": false,
+        "productionApprovalRequired": true,
+        "untrustedContentHandling": "treat-as-untrusted"
+      },
+      "tests": {
+        "static": "Pending",
+        "functional": "Pending",
+        "behavioral": "Pending"
+      },
+      "knownIssues": []
+    },
+    {
+      "id": "mcp-everything",
+      "name": "MCP Everything",
+      "type": "skill",
+      "ecosystem": [
+        "OpenCode"
+      ],
+      "summary": "Transform applications, databases, files, services and APIs into secure Model Context Protocol servers for AI agents. Model tools, resources, prompts, transports, OAuth, permissions and tests.",
+      "version": "2.1.0",
+      "status": "alpha",
+      "capabilities": [
+        "mcp",
+        "tools",
+        "resources",
+        "prompts",
+        "transports",
+        "oauth",
+        "testing"
+      ],
+      "tags": [
+        "mcp",
+        "model-context-protocol",
+        "tools",
+        "resources",
+        "prompts",
+        "open-code-skill"
+      ],
+      "sourceUrl": "/skills/mcp-everything/SKILL.md",
+      "docsUrl": "https://opencode.ai/docs/skills/",
+      "install": {
+        "openCode": {
+          "method": "http-catalog",
+          "url": "https://tool-foundry-seven.vercel.app/skills/",
+          "config": {
+            "$schema": "https://opencode.ai/config.json",
+            "skills": [
+              "https://tool-foundry-seven.vercel.app/skills/"
+            ]
+          },
+          "invocation": "@mcp-everything",
+          "autoinvoke": true
+        }
+      },
+      "security": {
+        "leastPrivilege": true,
+        "secretsInChat": false,
+        "productionApprovalRequired": true,
+        "untrustedContentHandling": "treat-as-untrusted"
+      },
+      "tests": {
+        "static": "Pending",
+        "functional": "Pending",
+        "behavioral": "Pending"
+      },
+      "knownIssues": []
+    },
+    {
+      "id": "design-excellence",
+      "name": "Design Excellence",
+      "type": "skill",
+      "ecosystem": [
+        "OpenCode"
+      ],
+      "summary": "Orchestrates design skills and agents for websites, apps, dashboards, landing pages, interfaces, design systems, prototypes and responsive frontends. Visual QA, accessibility, motion and performance.",
+      "version": "2.1.0",
+      "status": "alpha",
+      "capabilities": [
+        "design",
+        "ui-ux",
+        "accessibility",
+        "visual-qa",
+        "motion",
+        "performance",
+        "responsive"
+      ],
+      "tags": [
+        "design",
+        "ui",
+        "ux",
+        "accessibility",
+        "visual-qa",
+        "frontend",
+        "open-code-skill"
+      ],
+      "sourceUrl": "/skills/design-excellence/SKILL.md",
+      "docsUrl": "https://opencode.ai/docs/skills/",
+      "install": {
+        "openCode": {
+          "method": "http-catalog",
+          "url": "https://tool-foundry-seven.vercel.app/skills/",
+          "config": {
+            "$schema": "https://opencode.ai/config.json",
+            "skills": [
+              "https://tool-foundry-seven.vercel.app/skills/"
+            ]
+          },
+          "invocation": "@design-excellence",
+          "autoinvoke": true
+        }
+      },
+      "security": {
+        "leastPrivilege": true,
+        "secretsInChat": false,
+        "productionApprovalRequired": false,
+        "untrustedContentHandling": "treat-as-untrusted"
+      },
+      "tests": {
+        "static": "Pending",
+        "functional": "Pending",
+        "behavioral": "Pending"
+      },
+      "knownIssues": []
     }
   ]
 }

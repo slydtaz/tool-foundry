@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Everything"
+  short_description: "Transforme apps e serviços em APIs HTTP seguras."
+  default_prompt: "Use $api-everything para inspecionar este projeto e planejar ou implementar uma API administrativa segura, documentada e testada."

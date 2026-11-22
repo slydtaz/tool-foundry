@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Excellence"
+  short_description: "Direção de design, UI/UX, orquestração multiagente e QA visual real"
+  default_prompt: "Use $design-excellence para planejar, implementar ou auditar esta interface. Descubra as skills especialistas realmente disponíveis, preserve o contexto do produto, crie uma direção visual própria e valide estados, responsividade, acessibilidade e funcionamento com evidências."

@@ -39,6 +39,62 @@
         "scripts/connect-directus.ps1",
         "references/api-documentation.md"
       ]
+    },
+    {
+      "name": "api-everything",
+      "version": "2.1.0",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/AGENT-HOST-COMPATIBILITY.md",
+        "references/API-DESIGN.md",
+        "references/IMPLEMENTATION-AND-TESTING.md",
+        "references/SECURITY-AND-PERMISSIONS.md",
+        "references/SOURCE-ADAPTERS.md",
+        "references/WEBHOOKS-AND-OPERATIONS.md"
+      ]
+    },
+    {
+      "name": "mcp-everything",
+      "version": "2.1.0",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/AGENT-HOST-COMPATIBILITY.md",
+        "references/CLIENT-COMPATIBILITY-AND-DEPRECATIONS.md",
+        "references/PROTOCOL-AND-TRANSPORTS.md",
+        "references/SECURITY-AND-TESTING.md"
+      ]
+    },
+    {
+      "name": "design-excellence",
+      "version": "2.1.0",
+      "files": [
+        "SKILL.md",
+        "CHANGELOG.md",
+        "INSTALLATION.md",
+        "README.md",
+        "agents/openai.yaml",
+        "assets/DESIGN-BRIEF-TEMPLATE.md",
+        "assets/DESIGN-SYSTEM-TEMPLATE.md",
+        "references/AGENT-INTEGRATION.md",
+        "references/AGENT-ORCHESTRATION.md",
+        "references/ANTI-SLOP.md",
+        "references/CONTENT-AND-LOCALIZATION.md",
+        "references/DESIGN-SYSTEM.md",
+        "references/IMPLEMENTATION-AND-QA.md",
+        "references/INTEGRATION-CATALOG.md",
+        "references/MOTION-AND-PERFORMANCE.md",
+        "references/PLATFORM-PATTERNS.md",
+        "references/SKILL-ROUTER.md",
+        "references/UPSTREAM-ECOSYSTEM.md",
+        "references/UX-ACCESSIBILITY.md",
+        "references/VISUAL-QA.md",
+        "scripts/discover_design_integrations.py",
+        "scripts/install_skill.py",
+        "scripts/validate_package.py",
+        "tests/test_package.py"
+      ]
     }
   ]
 }
