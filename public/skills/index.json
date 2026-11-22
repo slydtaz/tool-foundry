@@ -95,6 +95,13 @@
         "scripts/validate_package.py",
         "tests/test_package.py"
       ]
+    },
+    {
+      "name": "modern-web-guidance",
+      "version": "2026.11.10",
+      "files": [
+        "SKILL.md"
+      ]
     }
   ]
 }

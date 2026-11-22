@@ -60,6 +60,8 @@ Choose a QA depth proportional to risk and surface area. A typo fix does not req
 
 Read `references/AGENT-INTEGRATION.md`, `references/INTEGRATION-CATALOG.md`, `references/SKILL-ROUTER.md`, and `references/AGENT-ORCHESTRATION.md` when the task needs cross-agent delegation.
 
+**Primary design specialists (install globally):** Modern Web Guidance, UI/UX Pro Max, Impeccable, Frontend Design, Product Design, Figma, visual QA tools.
+
 1. Inspect the active agent/host and its available skills, plugins, MCP servers, subagents, browser, terminal, design tools, and test tools. If local shell access is available, run `python scripts/discover_design_integrations.py --project . --format text` from this skill's directory. The script is read-only and does not execute integrations.
 2. Use the host's real skill invocation mechanism. Do not assume `/command`, `@skill`, `$skill`, or MCP tool names are portable.
 3. For each selected specialist, read its current `SKILL.md` and only the references necessary for this task. Verify version, supported platform, and command list from the installed copy.
@@ -101,7 +103,7 @@ Use visual ideation or multiple concepts when choosing between materially differ
 
 Typical combinations:
 
-- **New product/page:** product brief/research → UI/UX Pro Max for contextual pattern and token research (if installed) → Impeccable `shape` or equivalent (if installed) → Anthropic Frontend Design or another aesthetic lead → implementation specialist → visual/accessibility QA.
+- **New product/page:** product brief/research → Modern Web Guidance FIRST (search modern web best practices) → UI/UX Pro Max for contextual pattern and token research (if installed) → Impeccable `shape` or equivalent (if installed) → Anthropic Frontend Design or another aesthetic lead → implementation specialist → visual/accessibility QA.
 - **Existing interface audit:** capture actual screens and flow → Product Design `audit` or Impeccable `critique`/`audit` → prioritize findings → implement only requested/approved corrections → re-capture.
 - **Figma-first work:** load the exact Figma skill prerequisites; use `figma-use` before `use_figma`; add `figma-generate-library` for design-system work and the motion-specific skill for animation.
 - **Motion-heavy work:** use an installed motion specialist (for example Emil Kowalski or Figma motion) → implement only motion with purpose → inspect reduced-motion behavior and frame performance.
@@ -133,6 +135,7 @@ Include semantic color tokens, typography roles, spacing scale, responsive rules
 - Confirm framework, versions, package manager, component library, CSS strategy, assets, icon set, typography, and commands before choosing dependencies.
 - Reuse project conventions and business logic. Avoid parallel component systems and unnecessary dependencies.
 - Prefer semantic native elements; add ARIA only where semantics do not already exist and the implementation is correct.
+- **Modern Web Guidance:** Execute `npx -y modern-web-guidance@latest search` FIRST for all HTML/CSS/client-side JS tasks. Do NOT skip — web APIs evolve rapidly.
 - Keep state, data, behavior, and presentation coherent with the current architecture.
 - Use real product assets when available; verify license, source, dimensions, alt text, optimization, and fallbacks.
 - Avoid CLS from image/font/content loading; reserve dimensions and use fallbacks.
