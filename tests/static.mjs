@@ -21,7 +21,6 @@ for (const file of [
   'skills/autonomous-product-founder/SKILL.md',
   'skills/autonomous-product-founder/references/quality-gates.md',
   'skills/service-hub-connector/SKILL.md',
-  'skills/modern-web-guidance/SKILL.md',
   'skills/autonomous-product-founder/references/failure-recovery.md',
   'skills/autonomous-product-founder/references/tool-types.md',
   'schemas/tool-entry.schema.json',

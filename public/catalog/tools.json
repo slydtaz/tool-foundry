@@ -291,69 +291,6 @@
         "behavioral": "Pending"
       },
       "knownIssues": []
-    },
-    {
-      "id": "modern-web-guidance",
-      "name": "Modern Web Guidance",
-      "type": "skill",
-      "ecosystem": [
-        "OpenCode",
-        "Claude Code",
-        "Cursor",
-        "Codex"
-      ],
-      "summary": "Search tool for modern web development best practices. MANDATORY for all HTML/CSS and client-side JS tasks. Covers modals, tables, dark mode, forms, accessibility, CWV, security, passkeys, web components, and more.",
-      "version": "2026.11.10",
-      "status": "released",
-      "capabilities": [
-        "web-best-practices",
-        "accessibility",
-        "performance",
-        "security",
-        "forms",
-        "css",
-        "html",
-        "web-components"
-      ],
-      "tags": [
-        "web",
-        "modern",
-        "best-practices",
-        "accessibility",
-        "performance",
-        "chrome",
-        "open-code-skill"
-      ],
-      "sourceUrl": "/skills/modern-web-guidance/SKILL.md",
-      "docsUrl": "https://developer.chrome.com/docs/modern-web-guidance",
-      "install": {
-        "openCode": {
-          "method": "http-catalog",
-          "url": "https://tool-foundry-seven.vercel.app/skills/",
-          "config": {
-            "$schema": "https://opencode.ai/config.json",
-            "skills": [
-              "https://tool-foundry-seven.vercel.app/skills/"
-            ]
-          },
-          "invocation": "@modern-web-guidance",
-          "autoinvoke": true
-        }
-      },
-      "security": {
-        "leastPrivilege": true,
-        "secretsInChat": false,
-        "productionApprovalRequired": false,
-        "untrustedContentHandling": "treat-as-untrusted"
-      },
-      "tests": {
-        "static": "PASS",
-        "functional": "Verified via npx CLI",
-        "behavioral": "N/A (external tool)"
-      },
-      "knownIssues": [
-        "Requires npx and internet access for search/retrieve"
-      ]
     }
   ]
 }
