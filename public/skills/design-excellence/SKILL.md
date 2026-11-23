@@ -1,7 +1,9 @@
 ---
 name: design-excellence
 description: "Use when designing, building, redesigning, polishing, or auditing a website, app, dashboard, landing page, interface, design system, prototype, interaction, motion, or responsive frontend. Orchestrates available design skills and agents such as UI/UX Pro Max, Impeccable, Frontend Design, Product Design, Figma, and visual QA without assuming they are installed."
-compatibility: "Portable Agent Skills package. Optional integrations require the current host's skill, plugin, browser, Figma, terminal, or MCP capabilities; verify availability before use."\nlicense: MIT\nallowed-tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch
+compatibility: "Portable Agent Skills package. Optional integrations require the current host's skill, plugin, browser, Figma, terminal, or MCP capabilities; verify availability before use."
+license: MIT
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch
 metadata:
   display_name: "Design Excellence"
   version: "2.1.0"

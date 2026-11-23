@@ -1,7 +1,9 @@
 ---
 name: api-everything
 description: "Transforme recursos, dados e funcionalidades reais de apps, bancos e serviços em APIs HTTP seguras. Descubra fontes, modele endpoints REST/JSON, perfis admin/user, autenticação, autorização, OpenAPI, webhooks, uploads e testes. Use quando alguém pedir para tornar uma aplicação, banco, arquivo ou serviço acessível por API; sem perfil especificado, crie somente uma API admin protegida, com leitura e edição autorizadas."
-compatibility: "Projeto ou serviço cuja implementação, interface ou documentação esteja legitimamente acessível; requer identificar runtime, framework, autenticação, fonte de dados e destino de implantação."\nlicense: MIT\nallowed-tools: Read, Write, Edit, Bash, Grep, Glob
+compatibility: "Projeto ou serviço cuja implementação, interface ou documentação esteja legitimamente acessível; requer identificar runtime, framework, autenticação, fonte de dados e destino de implantação."
+license: MIT
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 metadata:
   display_name: "API Everything"
   version: "2.1.0"
@@ -180,18 +182,8 @@ Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex,
 - **Descoberta:** .agents/skills/api-everything/ (Codex, Cursor, Copilot, OpenCode) ou .claude/skills/api-everything/ (Claude Code).
 - **Invocação:** $api-everything (Codex), /api-everything (Claude Code), @api-everything (OpenCode).
 - **Frontmatter:** apenas campos padrão para máxima portabilidade.
-- **Qualidade:** ver eferences/quality-gates.md para critérios de aprovação de etapas.
-- **Comunicação:** ver eferences/communication-modes.md para modos simplificado/desenvolvedor.
-
-## Compatibilidade multi-agent
-
-Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex, Cursor, Copilot e OpenCode.
-
-- **Descoberta:** .agents/skills/api-everything/ (Codex, Cursor, Copilot, OpenCode) ou .claude/skills/api-everything/ (Claude Code).
-- **Invocação:** $api-everything (Codex), /api-everything (Claude Code), @api-everything (OpenCode).
-- **Frontmatter:** apenas campos padrão para máxima portabilidade.
-- **Qualidade:** ver eferences/quality-gates.md para critérios de aprovação de etapas.
-- **Comunicação:** ver eferences/communication-modes.md para modos simplificado/desenvolvedor.
+- **Qualidade:** ver `references/quality-gates.md` para critérios de aprovação de etapas.
+- **Comunicação:** ver `references/communication-modes.md` para modos simplificado/desenvolvedor.
 
 ## Referências internas
 

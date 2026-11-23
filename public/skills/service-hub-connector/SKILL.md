@@ -2,6 +2,7 @@
 name: service-hub-connector
 description: Use when connecting any site/app to local service managers (Grafana, Uptime Kuma, Directus) or cloud services (PostHog, Stripe, Better Stack, Appsmith). Discovers installed services from global registry and provides auto-connection workflows.
 license: MIT
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 compatibility: Requires OpenCode 2.x, Node.js 20+, PowerShell 7+. Works on Windows. Compatible with any agent harness supporting skill invocation.
 metadata:
   opencode/autoinvoke: true
@@ -14,6 +15,12 @@ metadata:
 
 Auto-connect any site or application to your installed service managers. This skill discovers services from your global Service Hub registry and provides one-click connection workflows.
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## When to Use
 
 **Use this skill when:**
@@ -28,9 +35,21 @@ Auto-connect any site or application to your installed service managers. This sk
 - User wants to install services from scratch (use installation guides instead)
 - Request is about debugging existing connections (use systematic-debugging first)
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Quick Start
 
-### 1. Discover Installed Services
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## 1. Discover Installed Services
 
 ```powershell
 # Run discovery from Service Hub
@@ -42,7 +61,13 @@ This scans `C:\Users\MARY\service-hub` and returns:
 - Cloud services: PostHog, Stripe, Better Stack, Appsmith (if API keys configured)
 - Status: running/stopped/configured/not-configured
 
-### 2. Connect a New Site (Autonomous)
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## 2. Connect a New Site (Autonomous)
 
 Run the master connector. It discovers services, connects to all available ones,
 validates each connection, and prints a final report with URLs and next steps:
@@ -66,7 +91,13 @@ The script will:
 5. Print a final report on screen: what connected, where to access, what failed, next steps
 6. Save a JSON report to the Service Hub directory
 
-### 3. Connect via Skill Invocation
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## 3. Connect via Skill Invocation
 
 ```
 @service-hub-connector connect https://meu-site.com
@@ -74,6 +105,12 @@ The script will:
 
 The agent will run `connect-all.ps1` autonomously and show you the full report.
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Service Registry
 
 All services are registered in `C:\Users\MARY\service-hub\services.json`:
@@ -151,9 +188,21 @@ All services are registered in `C:\Users\MARY\service-hub\services.json`:
 }
 ```
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Connection Workflows
 
-### Grafana Connection
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Grafana Connection
 
 Auto-creates:
 - Data source for the site
@@ -164,7 +213,13 @@ Auto-creates:
 
 **API:** REST API v13+ at `/api`
 
-### Uptime Kuma Connection  
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Uptime Kuma Connection  
 
 Auto-creates:
 - HTTP monitor for the site
@@ -175,7 +230,13 @@ Auto-creates:
 
 **API:** Socket.io events: `add`, `login`, `getMonitorList`
 
-### Directus Connection
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Directus Connection
 
 Auto-creates:
 - Collection for site data
@@ -186,7 +247,13 @@ Auto-creates:
 
 **API:** REST API at `/`
 
-### PostHog Connection
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## PostHog Connection
 
 Auto-configures:
 - Project for the site
@@ -195,7 +262,13 @@ Auto-configures:
 
 **Required:** PostHog API key and project ID from user
 
-### Stripe Connection
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Stripe Connection
 
 Auto-configures:
 - Webhook endpoint
@@ -204,7 +277,13 @@ Auto-configures:
 
 **Required:** Stripe API key and webhook secret from user
 
-### Better Stack Connection
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Better Stack Connection
 
 Auto-creates:
 - Uptime monitor
@@ -213,7 +292,13 @@ Auto-creates:
 
 **Required:** Better Stack API key from user
 
-### Appsmith Connection
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Appsmith Connection
 
 Auto-creates:
 - Application for site management
@@ -222,6 +307,12 @@ Auto-creates:
 
 **Required:** Appsmith API key from user
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Commands Reference
 
 | Command | Description | Example |
@@ -233,9 +324,21 @@ Auto-creates:
 | `add-service <id>` | Register new service | `@service-hub-connector add-service newrelic` |
 | `test` | Test all connections | `@service-hub-connector test` |
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## PowerShell Scripts
 
-### connect-all.ps1 (Master - Autonomous)
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## connect-all.ps1 (Master - Autonomous)
 
 Orchestrates full connection: discovery → connect → validate → final report.
 Run this for end-to-end auto-connection.
@@ -250,7 +353,13 @@ Run this for end-to-end auto-connection.
 **Output:** Prints a full report on screen (what connected, URLs, failures, next steps)
 and saves a JSON report to the Service Hub directory.
 
-### discover-services.ps1
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## discover-services.ps1
 
 Scans Service Hub directory and returns service registry.
 
@@ -261,7 +370,13 @@ Scans Service Hub directory and returns service registry.
 
 **Output:** JSON with all services and their status
 
-### connect-grafana.ps1
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## connect-grafana.ps1
 
 Creates Grafana data source and dashboard for a site (standalone).
 
@@ -270,7 +385,13 @@ Creates Grafana data source and dashboard for a site (standalone).
 .\scripts\connect-grafana.ps1 -Url "http://myapp.com" -GrafanaUrl "http://localhost:3000" -ApiKey "..."
 ```
 
-### connect-uptime-kuma.js
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## connect-uptime-kuma.js
 
 Creates Uptime Kuma monitor via socket.io (standalone).
 
@@ -279,7 +400,13 @@ Creates Uptime Kuma monitor via socket.io (standalone).
 node .\scripts\connect-uptime-kuma.js --url "http://myapp.com" --kumaUrl "http://localhost:3001" --username admin --password ...
 ```
 
-### connect-directus.ps1
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## connect-directus.ps1
 
 Creates Directus collection for site data (standalone).
 
@@ -288,9 +415,21 @@ Creates Directus collection for site data (standalone).
 .\scripts\connect-directus.ps1 -Url "http://myapp.com" -DirectusUrl "http://localhost:8055" -Token "..."
 ```
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## API Reference
 
-### Service Discovery
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Service Discovery
 
 **Endpoint:** `GET /api/services` (future REST API)
 
@@ -304,7 +443,13 @@ Creates Directus collection for site data (standalone).
 }
 ```
 
-### Connection Status
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Connection Status
 
 **Endpoint:** `GET /api/connections`
 
@@ -322,6 +467,12 @@ Creates Directus collection for site data (standalone).
 }
 ```
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Environment Variables
 
 | Variable | Description | Default |
@@ -331,6 +482,12 @@ Creates Directus collection for site data (standalone).
 | `KUMA_URL` | Uptime Kuma base URL | `http://localhost:3001` |
 | `DIRECTUS_URL` | Directus base URL | `http://localhost:8055` |
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## File Locations
 
 | File | Purpose |
@@ -340,6 +497,12 @@ Creates Directus collection for site data (standalone).
 | `C:\Users\MARY\service-hub\scripts\*.ps1` | Connection scripts |
 | `C:\Users\MARY\.config\opencode\skills\service-hub-connector\` | Skill files |
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Security
 
 **Never expose credentials in chat.** All sensitive data is:
@@ -352,41 +515,89 @@ Creates Directus collection for site data (standalone).
 - Stores cloud API keys
 - Makes unauthorized API calls
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Common Issues
 
-### "Service not found" error
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## "Service not found" error
 
 **Cause:** Service Hub not at expected path
 
 **Fix:** Set `SERVICE_HUB_PATH` environment variable or pass `-Path` parameter
 
-### "Login failed" error
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## "Login failed" error
 
 **Cause:** Incorrect credentials in `CREDENTIALS.txt`
 
 **Fix:** Verify credentials and restart services
 
-### "Connection timeout" error
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## "Connection timeout" error
 
 **Cause:** Service not running
 
 **Fix:** Run `start-all.ps1` and verify with `health-check.ps1`
 
-### "API key required" error
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## "API key required" error
 
 **Cause:** Cloud service not configured
 
 **Fix:** Provide API key when prompted or configure in service settings
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Integration with Other Skills
 
 - **autonomous-product-founder:** Use for end-to-end product development, then invoke this skill for service integration
 - **systematic-debugging:** Use when connections fail to diagnose issues
 - **writing-plans:** Use to plan service architecture before implementation
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Examples
 
-### Example 1: Connect New Website
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Example 1: Connect New Website
 
 ```
 User: I just deployed my website at https://my-website.com. Connect it to all my monitoring services.
@@ -404,7 +615,13 @@ Skill:
    - Directus: http://localhost:8055/collections/my_website
 ```
 
-### Example 2: Check Service Status
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Example 2: Check Service Status
 
 ```
 User: Are my services running?
@@ -419,7 +636,13 @@ Skill:
 - Stripe: not configured
 ```
 
-### Example 3: Connect to Specific Services
+### Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Example 3: Connect to Specific Services
 
 ```
 User: Connect my API to Grafana and Uptime Kuma only.
@@ -433,12 +656,24 @@ Skill:
 4. Returns connection details
 ```
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Version History
 
 | Version | Date | Changes |
 |---|---|---|
 | 0.1.0-alpha.1 | 2026-11-21 | Initial release. Local services discovery and connection. Cloud services placeholder. |
 
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
 ## Future Enhancements
 
 - REST API for remote discovery
@@ -447,3 +682,19 @@ Skill:
 - Multi-user support
 - Cloud sync for service registry
 - Plugin system for custom services
+
+## Quando NÃO usar esta skill
+
+- O serviço já está conectado e funcionando corretamente.
+- O usuário quer apenas verificar o status de um serviço já conectado.
+- Não há serviços instalados no Service Hub registry.
+- O objetivo é criar um novo serviço, não conectar um existente.
+## Compatibilidade multi-agent
+
+Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex, Cursor, Copilot e OpenCode.
+
+- **Descoberta:** .agents/skills/service-hub-connector/ (Codex, Cursor, Copilot, OpenCode) ou .claude/skills/service-hub-connector/ (Claude Code).
+- **Invocação:** $service-hub-connector (Codex), /service-hub-connector (Claude Code), @service-hub-connector (OpenCode).
+- **Frontmatter:** apenas campos padrão para máxima portabilidade.
+- **Qualidade:** ver eferences/quality-gates.md para critérios de aprovação de etapas.
+- **Comunicação:** ver eferences/communication-modes.md para modos simplificado/desenvolvedor.

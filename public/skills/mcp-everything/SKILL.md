@@ -1,7 +1,9 @@
 ---
 name: mcp-everything
 description: "Transforme aplicações, bancos, arquivos, serviços e APIs em servidores Model Context Protocol seguros para agentes de IA. Descubra e modele tools, resources, prompts, transports, OAuth, permissões, Tasks, schemas e testes. Use quando o objetivo for conectar um host/agente de IA a dados ou ações externas via MCP; sem perfil especificado, crie apenas a superfície admin autenticada, com leitura e edição autorizadas."
-compatibility: "Requer fonte de dados/serviço legitimamente acessível e cliente MCP alvo conhecido ou a confirmar; validar SDK, revisão de protocolo, transporte e extensões suportadas antes de codificar."\nlicense: MIT\nallowed-tools: Read, Write, Edit, Bash, Grep, Glob
+compatibility: "Requer fonte de dados/serviço legitimamente acessível e cliente MCP alvo conhecido ou a confirmar; validar SDK, revisão de protocolo, transporte e extensões suportadas antes de codificar."
+license: MIT
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 metadata:
   display_name: "MCP Everything"
   version: "2.1.0"
@@ -151,8 +153,8 @@ Esta skill segue o padrão aberto Agent Skills e funciona em Claude Code, Codex,
 - **Descoberta:** .agents/skills/mcp-everything/ (Codex, Cursor, Copilot, OpenCode) ou .claude/skills/mcp-everything/ (Claude Code).
 - **Invocação:** $mcp-everything (Codex), /mcp-everything (Claude Code), @mcp-everything (OpenCode).
 - **Frontmatter:** apenas campos padrão para máxima portabilidade.
-- **Qualidade:** ver eferences/quality-gates.md para critérios de aprovação de etapas.
-- **Comunicação:** ver eferences/communication-modes.md para modos simplificado/desenvolvedor.
+- **Qualidade:** ver `references/quality-gates.md` para critérios de aprovação de etapas.
+- **Comunicação:** ver `references/communication-modes.md` para modos simplificado/desenvolvedor.
 
 ## Referências internas
 
