@@ -72,8 +72,10 @@ achados tratados nesta rodada.
 | Verificação | Evidência | Resultado |
 |---|---|---|
 | Commit local | `f9b28a2 docs: close review gaps and release 0.1.0-alpha.9` (sem push) | **Aprovado** |
-| Preview Vercel | `dpl_CXuu4YPiS72QXGZrre6ihtW7sNvw`, `https://tool-foundry-mumwu4557-slydtx.vercel.app` | **Aprovado** |
-| Preview — conteúdo | SKILL, índice, catálogo e home em `0.1.0-alpha.9` (HTTP 200, cache-buster); duas referências novas HTTP 200; marcadores do router e da instalação presentes | **Aprovado** |
-| Produção | a registrar após o `vercel promote` | **Pendente** |
+| Preview 1 | `dpl_CXuu4YPiS72QXGZrre6ihtW7sNvw`; conteúdo em alpha.9, mas contagens do router ainda não auditadas | **Aprovado** na versão, substituído pelo preview final |
+| Preview final | `dpl_AuYJv2iTdPHH8RQYuPA8sVXgXHim`, `https://tool-foundry-95y0c6ufh-slydtx.vercel.app` | **Aprovado** |
+| Preview — conteúdo | SKILL, índice, catálogo e home em `0.1.0-alpha.9` (HTTP 200, cache-buster); duas referências novas HTTP 200; marcadores presentes; contagens divergentes removidas | **Aprovado** |
+| Produção | `vercel promote dpl_AuYJv2iTdPHH8RQYuPA8sVXgXHim --yes` → deployment `tool-foundry-3s14ednfk-slydtx.vercel.app`; alias `tool-foundry-seven.vercel.app` verificado | **Aprovado** |
+| Produção — conteúdo | SKILL, índice, catálogo e home em `0.1.0-alpha.9` nos dois domínios (HTTP 200 com cache-buster); duas referências novas HTTP 200; `consulta final` presente e nenhuma contagem obsoleta | **Aprovado** |
 
 Nenhuma conta, domínio ou cobrança foi criada. Nenhum push ao GitHub foi feito.
