@@ -64,14 +64,14 @@ no motor. Marque `Bloqueado` e diga o que falta.
   auditoria permitido pela política. Se a retenção não estiver definida, marque
   como **desconhecido** e escale — nunca invente um prazo.
 
-## Exemplo real deste projeto (2026-11-24)
+## Exemplo preenchido com IDs mascarados (2026-11-24)
 
 | Fonte | Achado | Uso permitido |
 |---|---|---|
-| GA4 `565763914` | 3 usuários em tempo real; `analytics_query` 30d vazia | Diagnóstico; sem decisão individual, sem A/B |
+| GA4 `GA4_PROPERTY_ID` | 3 usuários em tempo real; `analytics_query` 30d vazia | Diagnóstico; sem decisão individual, sem A/B |
 | Search Console | Home "Submitted and indexed"; `/guias/` "URL is unknown to Google" | Diagnóstico de descoberta; não é tráfego |
-| AdSense `pub-1903855512494155` | `READY`, `$0`, mesmo publisher de `ads.txt` | Checagem de elegibilidade; não é receita |
-| Código | `SITE.adsEnabled: false`, GTM `GTM-WLRH4RGN` exato | Estado do sistema; não é sinal de usuário |
+| AdSense `pub-XXXX` | `READY`, `$0`, mesmo publisher de `ads.txt` | Checagem de elegibilidade; não é receita |
+| Código | `SITE.adsEnabled: false`, GTM `GTM-XXXX` exato | Estado do sistema; não é sinal de usuário |
 | Navegador | Tema e movimento persistidos localmente | Preferência de 1ª parte para a própria experiência |
 | Pagamento | Nenhum gateway, checkout ou pacote pago | **Ausente** → regra de upsell fica bloqueada |
 

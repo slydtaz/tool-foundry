@@ -3,6 +3,42 @@
 A distribuição oficial passou a ser o catálogo do Tool Foundry na Vercel:
 `https://tool-foundry-seven.vercel.app/skills/`.
 
+## 0.1.0-alpha.9 — 2026-11-24
+
+### Corrigido
+- **Crítico:** `test:static` usava `2>/dev/null || echo ...`, transformando
+  qualquer FAIL em exit 0. Agora o script é `node tests/static.mjs` e o
+  harness falha quando detecta máscara de erro.
+- Compatibilidade multi-plataforma deixou de ser afirmação genérica: instruções
+  específicas do OpenCode (`opencode --version`, `mcp.servers`, subagentes e
+  `rtk init -g --opencode`) foram marcadas como tal, com equivalente ou
+  `Não executado` nos demais hosts.
+- Identificador do Copilot corrigido para `github-copilot`; `copilot` sozinho é
+  inválido. Removida a invenção `npx skills check` — use `npx skills list`.
+- Rótulos inexistentes `Fase 4.3`/`Fase 5.2` trocados por `Fase 5`; typo
+  `avisos,canonical` corrigido. `allowed-tools` deixou de ser apresentado como
+  presente: a skill não o declara.
+- IDs reais de cliente substituídos por placeholders no material público.
+- Contradição de `Bloqueado com justificativa` esclarecida: encerra para
+  relatório, não autoriza avançar em dependência sem autorização explícita.
+- Documentos de teste atualizados da versão antiga para alpha.9; spec de
+  decisão adaptativa corrigida de 7 para 11 campos e alinhada ao RED estático.
+
+### Adicionado
+- `references/skill-router-by-area.md`: stacks por área com fonte, data da
+  contagem (skills.sh em 2026-11-24), licença e gate; caso especial de site
+  que converte arquivos e tabela de ferramentas gratuitas de leitura/conversão
+  (LibreOffice, pdftotext, PDF.js, Mammoth, SheetJS, sharp, Tesseract,
+  MarkItDown, Tika, qpdf, pandoc, ImageMagick, ffmpeg, csvkit).
+- `references/platform-install.md`: comandos reais de instalar, listar,
+  atualizar, remover e testar em OpenCode, Claude Code, Cursor, Codex e
+  GitHub Copilot, com paths de fallback e regras de ativação por host.
+- Regras 20 e 21: máximo de uma skill primária + uma de suporte por área por
+  fase; testes não podem mentir.
+- Critério de saída e registro observáveis nos oito módulos antes finos, e
+  âncoras concretas em seleção de produto/plataforma, privacidade, notificações
+  e gestão de plataformas.
+
 ## 0.1.0-alpha.8 — 2026-11-24
 
 ### Adicionado

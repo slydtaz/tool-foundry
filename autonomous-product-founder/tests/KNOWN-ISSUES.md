@@ -1,26 +1,41 @@
 # Problemas Conhecidos — autonomous-product-founder
 
-**Versão:** 0.1.0-alpha.2 (distribuída na Vercel)  
-**Data:** 2026-11-19
+**Versão:** 0.1.0-alpha.9
+**Data:** 2026-11-24
+**Origem:** https://tool-foundry-seven.vercel.app/skills/
 
-## Problemas pendentes (nenhum crítico ou alto)
+## Estado atual
 
-Não existem problemas críticos ou altos pendentes. Todos os problemas altos identificados na auditoria (Fase 3) foram corrigidos na cópia local (veja CHANGELOG.md).
+Não há problemas críticos ou altos pendentes na alpha.9. Os achados da revisão
+da alpha.8 foram tratados: harness falso-verde, compatibilidade multi-plataforma
+inverificável, documentação de teste desatualizada e verificações estáticas
+insuficientes.
 
-## Problemas médios / baixos pendentes
+## Pendências
 
-| # | Problema | Gravidade | Causa | Impacto | Próxima ação |
-|---|----------|-----------|-------|---------|--------------|
-| K1 | ~~Links remotos não respondem a requisições HEAD~~ | RESOLVIDO | O catálogo foi movido para a Vercel | HEAD retorna 200 para `/`, `/skills/index.json` e `/skills/autonomous-product-founder/SKILL.md` | Nenhuma |
-| K2 | Testes comportamentais T02–T20 não executados | MÉDIO | Exigem uma sessão nova do OpenCode com interação real de usuário (autoinvoke) não disponível neste ambiente | Não há evidência comportamental de execução em resposta a pedidos de usuário | Executar em uma sessão nova do OpenCode com os 20 cenários da Fase 7 |
-| K3 | ~~Distribuição pública não atualizada~~ | RESOLVIDO | A versão 0.1.0-alpha.2 foi publicada na Vercel e promovida para produção | Catálogo oficial: `https://tool-foundry-seven.vercel.app/skills/` | Nenhuma |
+| # | Problema | Gravidade | Impacto | Próxima ação |
+|---|---|---|---|---|
+| K1 | T02–T20 e F6/F7 não executados | Médio | Sem evidência comportamental destes cenários | Executar em sessão nova com pedidos reais de usuário |
+| K2 | Loader do OpenCode pode servir versão antiga em sessão já aberta | Médio | A versão carregada difere da publicada até reinício | Reiniciar o host e abrir sessão nova; conferir a versão exibida |
+| K3 | PageSpeed sem medição | Baixo | Métrica de performance não verificada | Quando `PAGESPEED_API_KEY` estiver disponível no ambiente do usuário |
+
+## Resolvidos
+
+- Links HTTP do catálogo: respondem 200 na Vercel.
+- Distribuição pública: versão publicada e promovida em produção.
+- IDs reais de cliente: substituídos por placeholders no material público.
+- Comandos inventados de CLI: removidos; guia usa `npx skills list` em vez de `npx skills check`.
 
 ## Limitações externas (não são defeitos)
 
-- Não foi possível abrir uma sessão nova do OpenCode para executar T02–T20, F6 e F7.
-- O deploy de produção na Vercel foi autorizado e executado (versão 0.1.0-alpha.2). Nenhum recurso pago foi criado e nenhuma publicação em npm/GitHub foi feita.
-- Nenhum token, senha, cookie, chave de API ou variável secreta foi exposto.
+- Nenhum segredo, token, cookie ou chave foi exposto. Pedidos de login, 2FA ou
+  captcha são feitos ao usuário, nunca colados no chat.
+- Não foi criada conta, domínio, cobrança nem repositório. Nenhum push ao
+  GitHub foi feito; a publicação ocorre no projeto Vercel existente.
 
-## Como restaurar o backup
+## Backup e restauração
 
-O estado original foi preservado: o `opencode.json` global teve apenas a chave `skills` adicionada (campos existentes preservados). Não houve sobrescrita de arquivo prévio (não existia `opencode.json` antes? na verdade existia; foi editado preservando todos os campos). Uma cópia de segurança do `opencode.json` original pode ser feita manualmente antes de novas edições. Não houve modificação de outras skills, agentes, plugins ou servidores MCP.
+O `opencode.json` global foi editado preservando todos os campos existentes
+(plugins, providers e MCP); a chave `skills` foi adicionada sem sobrescrever
+outras entradas. Antes de novas edições, faça uma cópia manual do arquivo.
+Nenhuma outra skill, agente, plugin ou servidor MCP foi modificado.

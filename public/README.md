@@ -7,15 +7,16 @@ limitations.
 
 ## Autonomous Product Founder
 
-- **Type:** Skill (OpenCode)
+- **Type:** Agent Skill
 - **ID:** `autonomous-product-founder`
 - **Name:** Autonomous Product Founder
-- **Version:** 0.1.0-alpha.8
-- **Ecosystem:** OpenCode
+- **Version:** 0.1.0-alpha.9
+- **Ecosystem:** OpenCode, Claude Code, Cursor, Codex, GitHub Copilot
+- **License:** MIT
 - **Status:** alpha
 - **Source:** `skills/autonomous-product-founder/SKILL.md`
 - **Catalog:** `https://tool-foundry-seven.vercel.app/skills/`
-- **Description:** Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, tool-efficiency discovery, and adaptive decisioning driven by real consented data with hard ethical guardrails.
+- **Description:** Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, tool-efficiency discovery, adaptive decisioning driven by real consented data, a verified skill router by product area, and install guidance for five agent hosts.
 
 ## Install
 
@@ -30,10 +31,17 @@ Add this URL to the `skills` array in `opencode.json` or `opencode.jsonc` (merge
 
 Then restart OpenCode and invoke `@autonomous-product-founder`.
 
+For the other hosts, use `npx skills add <owner/repo@skill> -s <skill> -a <agent> -y`
+with `claude-code`, `cursor`, `codex`, `github-copilot` or `opencode` as the
+agent id. `copilot` alone is invalid and `npx skills check` does not exist —
+use `npx skills list`. Full commands, manual paths and verification are in
+`skills/autonomous-product-founder/references/platform-install.md`.
+
 ## Version history
 
 | Version | Date | Change |
 |---------|------|--------|
+| 0.1.0-alpha.9 | 2026-11-24 | Fixed the test harness that masked failures; added a verified skill router by area (including free file-reading/conversion tools) and real install/update/remove/test commands for Claude Code, Cursor, Codex, GitHub Copilot and OpenCode; closed thin-reference and contradiction findings from the full review; replaced client identifiers with placeholders. |
 | 0.1.0-alpha.8 | 2026-11-24 | Added Phase 4.5 for adaptive decisioning from real consented data: source inventory, hierarchy of truth, 11-field rule card, hard price/discrimination guardrails, experiment power gate, shadow mode, kill switch, opt-out and audit log. Two new reference files; growth, finance, security and static tests updated. |
 | 0.1.0-alpha.7 | 2026-11-24 | Added Founder Motive Audit and saturated-category checkpoint before build, tool-efficiency discovery (including RTK verification), AdSense-first reality checks and operational/MCP verification lessons. Two new reference files; static tests updated. |
 | 0.1.0-alpha.6 | 2026-11-21 | Renamed owner-readiness.md to owner-readiness-guide.md (typo fix in index.json). Published service-hub-connector skill. All 41 catalog smoke tests pass. |

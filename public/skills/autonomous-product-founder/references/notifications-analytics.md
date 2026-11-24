@@ -19,6 +19,24 @@ Não envie notificações para contas ou destinos sem autorização e configura�
 apropriadas. Se for necessário conectar uma conta, criar um bot ou fornecer uma
 credencial, explique o que falta e solicite apenas a autorização necessária.
 
+### Regra de escolha de canal
+
+Escolha o canal pela **urgência × audiência × custo**, nesta ordem:
+
+| Situação | Canal preferido | Por quê |
+|---|---|---|
+| SEV1 (fora do ar, perda de dados), precisa de resposta em minutos | Push/SMS para o plantonista + webhook para o sistema de incidentes | Entrega rápida e registro automático; SMS só se o custo estiver aprovado |
+| SEV2 (função importante quebrada) | Slack/Teams ou Telegram no canal do time | Acknowledge em minutos sem custo de SMS |
+| SEV3 / avisos diários, resumo de custos e capacidade | E-mail | Menor urgência, histórico pesquisável |
+| Aviso ao usuário final sobre a conta dele | E-mail ou push **com consentimento** | Canal declarado pelo próprio usuário |
+| Integração entre sistemas (sem pessoa na linha) | Webhook com retry e assinatura verificada | Evita dependência de caixa de entrada |
+
+Se o canal preferido não estiver autorizado ou configurado, use o próximo da lista e registre a limitação — nunca envie para destino improvisado.
+
+### Teste de entrega e consentimento
+
+Antes de considerar a notificação pronta: (1) envie um evento de teste para o destino real e confirme o recebimento com horário; (2) desligue e religue a preferência do destinatário e confirme que o envio para quando devido; (3) verifique se o destinatário autorizou **aquele tipo** de mensagem (alerta operacional ≠ marketing); (4) confirme que o payload não contém segredo nem dado pessoal desnecessário; (5) teste o comportamento de retry/falha do webhook. Guarde as saídas. Sem os itens 1–3, o canal está `Bloqueado`.
+
 ## Analytics e experiência do usuário
 
 Integre ferramentas de analytics apropriadas para acompanhar:

@@ -1,5 +1,6 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = resolve('dist');
 const results = [];
@@ -121,9 +122,9 @@ const version = tool?.version;
 version === entry?.version
   ? pass('catalog and index versions agree', version)
   : fail('catalog and index versions agree', `${version} != ${entry?.version}`);
-skill.includes(`0.1.0-alpha.8`)
+skill.includes(`0.1.0-alpha.9`)
   ? pass('SKILL.md declares current version')
-  : fail('SKILL.md declares current version (expected 0.1.0-alpha.8)');
+  : fail('SKILL.md declares current version (expected 0.1.0-alpha.9)');
 
 // 5. No legacy origin
 const textFiles = [];
@@ -181,6 +182,96 @@ const indexHtml = read('index.html');
 indexHtml.includes("fetch(registryUrl)") && indexHtml.includes('/catalog/tools.json')
   ? pass('homepage registry loader intact')
   : fail('homepage registry loader intact');
+
+// 10. Thin references gained observable exit criteria and a record template
+for (const name of [
+  'quality-gates.md',
+  'failure-recovery.md',
+  'incident-response.md',
+  'lifecycle-automation.md',
+  'monitoring-alerts.md',
+  'resilience-backup.md',
+  'tool-types.md',
+  'accessibility-seo.md',
+]) {
+  const doc = read(`skills/autonomous-product-founder/references/${name}`);
+  /^## Critério de saída\s*$/m.test(doc) && /^## Registro\s*$/m.test(doc)
+    ? pass(`${name} has exit criteria and record template`)
+    : fail(`${name} has exit criteria and record template`);
+}
+
+// 11. Public distribution carries no client-specific identifiers
+const clientIds = /565763914|pub-1903855512494155|GTM-WLRH4RGN/;
+const withIds = textFiles.filter((file) => clientIds.test(readFileSync(file, 'utf8')));
+withIds.length === 0
+  ? pass('no client identifiers in public distribution')
+  : fail('no client identifiers in public distribution', withIds.join(', '));
+
+// 12. Test documentation matches the released version and origin
+const readSrc = (path) => readFileSync(resolve('autonomous-product-founder', path), 'utf8');
+for (const doc of [
+  'tests/TEST-PLAN.md',
+  'tests/TEST-RESULTS.md',
+  'tests/KNOWN-ISSUES.md',
+  'tests/validate-static.ps1',
+]) {
+  const text = readSrc(doc);
+  !/0\.1\.0-alpha\.[12]/.test(text) && !/appdeploy/i.test(text)
+    ? pass(`${doc} has no stale version or origin`)
+    : fail(`${doc} has no stale version or origin`);
+}
+for (const doc of ['tests/TEST-PLAN.md', 'tests/TEST-RESULTS.md']) {
+  readSrc(doc).includes('0.1.0-alpha.9')
+    ? pass(`${doc} covers alpha.9`)
+    : fail(`${doc} covers alpha.9`);
+}
+
+// 13. Every public surface agrees on alpha.9
+const TARGET = '0.1.0-alpha.9';
+tool.version === TARGET && entry.version === TARGET && skill.includes(TARGET)
+  ? pass('catalog, index and SKILL.md agree on alpha.9')
+  : fail('catalog, index and SKILL.md agree on alpha.9', `${tool.version}/${entry.version}`);
+read('README.md').includes(TARGET) && indexHtml.includes(TARGET)
+  ? pass('README and homepage agree on alpha.9')
+  : fail('README and homepage agree on alpha.9');
+for (const file of ['references/skill-router-by-area.md', 'references/platform-install.md']) {
+  entry.files.includes(file)
+    ? pass(`skills/index.json lists ${file}`)
+    : fail(`skills/index.json lists ${file}`);
+}
+['OpenCode', 'Claude Code', 'Cursor', 'Codex', 'GitHub Copilot'].every((h) =>
+  tool.ecosystem.includes(h))
+  ? pass('catalog declares all five hosts')
+  : fail('catalog declares all five hosts', tool.ecosystem.join(', '));
+tool.license && tool.permissions
+  ? pass('catalog entry has license and permissions')
+  : fail('catalog entry has license and permissions');
+tool.tests.static === '24 PASS, 0 FAIL, 0 WARN'
+  ? fail('catalog static test result is stale')
+  : pass('catalog static test result was refreshed');
+
+// 14. Source, published and installed copies are byte-identical
+const copyDirs = [
+  resolve('autonomous-product-founder'),
+  resolve('public/skills/autonomous-product-founder'),
+  resolve('skills/autonomous-product-founder'),
+];
+const refs = readdirSync(join(copyDirs[0], 'references'))
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => `references/${f}`);
+const mismatches = [];
+for (const rel of ['SKILL.md', ...refs]) {
+  const hashes = copyDirs.map((dir) => {
+    const path = join(dir, rel);
+    return existsSync(path)
+      ? createHash('sha256').update(readFileSync(path)).digest('hex')
+      : 'MISSING';
+  });
+  if (new Set(hashes).size !== 1) mismatches.push(rel);
+}
+mismatches.length === 0
+  ? pass('all three skill copies are byte-identical')
+  : fail('all three skill copies are byte-identical', mismatches.join(', '));
 
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);

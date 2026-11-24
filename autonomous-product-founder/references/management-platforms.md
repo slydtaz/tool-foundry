@@ -56,3 +56,34 @@ financeiro.
 - Aplicação com usuários/auth/pagamentos/backend: estrutura mais completa.
 - Portfólio com muitos produtos: plataforma central ou camada própria de integração.
 - A recomendação deve considerar o orçamento identificado pelo Owner Readiness Engine.
+
+## Matriz gratuito/pago por estágio
+
+Confirme os limites atuais de cada plano na documentação oficial antes de recomendar — mudam sem aviso.
+
+| Estágio | Necessidade | Começar gratuito com | Migrar para pago quando |
+|---|---|---|---|
+| Ideia / protótipo | saber se a URL responde | monitor externo free + analytics básico + repositório | nunca neste estágio, salvo necessidade de domínio próprio |
+| Site simples publicado | disponibilidade e erros de front | monitor externo free, analytics free, logs do provedor | histórico/alertas do free tier insuficientes para o SLA acordado |
+| App com auth/pagamentos/backend | rastrear erro até sessão e deploy | plano free de captura de erros + logs/métricas limitados | retenção de eventos ou volume de erros do free tier atingido por 2 ciclos consecutivos |
+| Portfólio com vários produtos | visão central e automação | ferramenta free com API + camada própria de agregação | tempo de manutenção da camada própria custar mais que o plano pago |
+| Operação com SLA/auditoria | RPO/RTO, retenção, controle de acesso | apenas free se atender explicitamente os requisitos | requisito de conformidade, retenção ou SLA não atendido no free |
+
+### Critério de migração
+
+Migre somente quando houver **evidência** de um destes gatilhos: limite do free atingido em dois ciclos seguidos; funcionalidade necessária (ex.: RPO/RTO, retenção, permissões, API) ausente no free; custo de manutenção do workaround maior que o plano pago; risco de segurança/privacidade sem correção no free. Registre: gatilho com dados, plano atual, alternativa avaliada, custo mensal aprovado pelo proprietário, passos de exportação e rollback. **Nunca ative cobrança sem autorização explícita** (`security-privacy.md`).
+
+## Critério de saída
+
+Para cada ferramenta recomendada: estágio identificado, plano compatível com o orçamento do Owner Readiness, limites atuais conferidos na fonte oficial, gatilho de migração escrito, plano de exportação/rollback registrado e nenhum recurso pago ativado sem aprovação.
+
+## Registro
+
+```text
+Ferramenta / papel: <nome> — <observabilidade | analytics | finanças | ...>
+Estágio: <ideia | site | app | portfólio | SLA> | Plano: <free | pago aprovado>
+Limite conferido em: <URL oficial> — data: <YYYY-MM-DD>
+Gatilho de migração: <qual> — evidência: <dado observado>
+Custo mensal aprovado por: <nome> — data: <YYYY-MM-DD>
+Exportação / rollback: <como> | Estado: <Aprovado | Bloqueado — ...>
+```

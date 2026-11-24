@@ -95,8 +95,8 @@
 1. **Não há procedimento de recuperação de falhas** (Fase 4.4 da missão): detectar → causa → reproduzir → isolar → corrigir → reexecutar → regressão → registrar.
 2. **Não há critérios binários de aprovação/reprovação/bloqueio de etapas** (Fase 4.2): aprovado/reprovado/não executado/bloqueado/inconclusivo.
 3. **Não há seção "Quando NÃO usar esta skill"** (clareza operacional).
-4. **Não há distinção explícita entre skill, MCP server, plugin, bundle, template** (Fase 4.3).
-5. **Não há método de instalação/atualização/remoção/teste de funcionamento para cada ferramenta** (Fase 4.3).
+4. **Não há distinção explícita entre skill, MCP server, plugin, bundle, template** (Fase 5 — Tipos de ferramenta).
+5. **Não há método de instalação/atualização/remoção/teste de funcionamento para cada ferramenta** (Fase 5 — Tipos de ferramenta).
 
 ### Médios (corrigir quando possível)
 

@@ -68,3 +68,41 @@
 - SEO é um processo contínuo, não uma configuração única.
 - Priorize experiência do usuário sobre otimização para buscadores.
 - Meça resultados com Search Console e analytics.
+
+## Comandos e limiares observáveis
+
+Substitua `<url>` pela URL real. Execute na build publicada, não só local.
+
+```bash
+npx @axe-core/cli <url> --exit                       # 0 violações
+npx lighthouse <url> --only-categories=accessibility,seo \
+  --output=json --output-path=./lighthouse.json --chrome-flags="--headless"
+curl -sS <url>/sitemap.xml -o sitemap.xml
+```
+
+| Item | Limiar observável | Onde conferir |
+|---|---|---|
+| Contraste | ≥ 4,5:1 em texto normal (≥ 3:1 em texto grande ≥ 24 px ou 18 px negrito) | axe `color-contrast`; saída do Lighthouse |
+| Alvos de toque | ≥ 44 × 44 px em links/botões tocáveis, com espaçamento que evite sobreposição | DevTools + inspeção do CSS (axe `target-size`) |
+| Foco visível | 100% dos elementos interativos com indicador visível ao navegar por Tab; nenhum `outline: none` sem substituto | Navegação manual por teclado + axe |
+| Sitemap | 0 erros: XML bem formado, `<loc>` absoluto e HTTP 200, sem URLs 4xx/5xx ou bloqueadas por `robots.txt` | Arquivo baixado + Search Console |
+| Canonical | 1 tag por página, URL absoluta e auto-referente, HTTP 200, sem conflito com `hreflang` | HTML publicado + Lighthouse SEO |
+| Navegação por teclado | 0 armadilhas de foco; Tab/Enter/Escape/setas operam todos os controles | Teste manual registrado |
+
+"Score ≥ 90" no Lighthouse **não** substitui os limiares acima: um item crítico pode passar com nota alta. Anexe o JSON do Lighthouse e a saída do axe ao relatório.
+
+## Critério de saída
+
+Todos os limiares da tabela atendidos na URL publicada, com saída dos comandos anexada; teste manual de teclado e leitor de tela executados; canonical e sitemap verificados no HTML/XML reais (não no código-fonte local). Qualquer limiar não medido torna o item `Inconclusivo`, nunca `Aprovado`.
+
+## Registro
+
+```text
+URL avaliada: <url> | Data/hora: <ISO-8601> | Commit/deploy: <id>
+axe: <comando> → violações: <n> (lista dos IDs)
+Lighthouse: <comando> → accessibility: <n> | SEO: <n> | arquivo: <caminho>
+Contraste mínimo medido: <ratio> | Alvos ≥44px: <sim/não> | Foco visível: <sim/não>
+Sitemap: <n> URLs, <n> erros | Canonical: <válido/inválido — motivo>
+Teclado/leitor de tela: <ferramenta> → <resultado>
+Estado: <Aprovado | Inconclusivo | Reprovado — ...>
+```

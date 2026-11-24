@@ -39,9 +39,12 @@ diferenciado por perfil inferido, sem dark patterns e com saída do usuário.
 
 ## Restrições
 
-- Versão `0.1.0-alpha.8` em todas as cópias e no catálogo HTTP.
-- `npm run build` e `node tests/static.mjs` com 0 FAIL.
-- Teste de pressão comportamental: RED com alpha.7, GREEN com alpha.8.
+- Versão `0.1.0-alpha.8` em todas as cópias e no catálogo HTTP (registro
+  histórico; a versão atual da distribuição é `0.1.0-alpha.9`).
+- `npm run build` e `npm run test:static` com 0 FAIL e exit code propagado.
+- Teste de pressão comportamental: T25–T27 já passavam no baseline alpha.7; o
+  RED foi o estático T28 (6 FAIL), não um RED comportamental de ética. GREEN
+  com alpha.8 e, na rodada seguinte, com alpha.9.
 - Publicação apenas no projeto Vercel já existente (`tool-foundry`); sem push
   ao GitHub a menos que pedido.
 - Nada de segredos, `.env`, tokens ou credenciais no chat ou na skill.
@@ -70,8 +73,9 @@ caso contrário, entrega o inventário do que falta e mantém a regra bloqueada.
 ## Partes do como (decisões do agente, delegadas pelo proprietário)
 
 - Novo gate na Fase 4.5, entre validação e ferramentas: "Adaptive decisioning".
-- Formato único de regra com 7 campos obrigatórios, incluindo `finalidade` e
-  `kill_switch`.
+- Formato único de regra com 11 campos obrigatórios (7 núcleo: sinal, condição,
+  ação, finalidade, guardrail, evidência e versão; 4 complementares: base legal,
+  métrica de proteção, `kill_switch` e `opt_out`).
 - Exemplos extraídos do projeto real: `realtime GA4 = 3`, home indexada,
   `/guias/` desconhecida, `adsEnabled: false`, `$0` em AdSense, sem pagamento.
 - Exemplo de adaptação legítima já presente no produto: preferência de

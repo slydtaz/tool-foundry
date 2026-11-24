@@ -6,10 +6,14 @@
       "name": "Autonomous Product Founder",
       "type": "skill",
       "ecosystem": [
-        "OpenCode"
+        "OpenCode",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "GitHub Copilot"
       ],
-      "summary": "Evidence-led product discovery and end-to-end delivery orchestrator with founder-motive audit, saturated-market checks, tool-efficiency discovery and adaptive decisioning from real consented data.",
-      "version": "0.1.0-alpha.8",
+      "summary": "Evidence-led product discovery and end-to-end delivery orchestrator with founder-motive audit, saturated-market checks, tool-efficiency discovery, adaptive decisioning from real consented data, a verified skill router by product area and real install guidance for five agent hosts.",
+      "version": "0.1.0-alpha.9",
       "status": "alpha",
       "capabilities": [
         "market-research",
@@ -25,16 +29,20 @@
         "saturated-market-check",
         "tool-efficiency",
         "real-data-ingestion",
-        "adaptive-decisioning"
+        "adaptive-decisioning",
+        "skill-router-by-area",
+        "multi-platform-install"
       ],
       "tags": [
         "product-founder",
         "orchestrator",
         "evidence-based",
-        "open-code-skill",
+        "agent-skills",
         "anti-cliche",
         "token-efficiency",
-        "privacy-by-design"
+        "privacy-by-design",
+        "skill-router",
+        "multi-platform"
       ],
       "sourceUrl": "/skills/autonomous-product-founder/SKILL.md",
       "docsUrl": "https://opencode.ai/docs/skills/",
@@ -52,6 +60,13 @@
           "autoinvoke": true
         }
       },
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "read-only for references; writes only into the user project after approval",
+        "network": "read-only discovery of public catalogs/docs; no upload of user files without consent",
+        "secrets": "never requested or echoed in chat",
+        "externalChanges": "deploy, publish, purchase and irreversible actions require explicit approval"
+      },
       "security": {
         "leastPrivilege": true,
         "secretsInChat": false,
@@ -59,13 +74,14 @@
         "untrustedContentHandling": "treat-as-untrusted"
       },
       "tests": {
-        "static": "24 PASS, 0 FAIL, 0 WARN",
-        "catalog": "9 PASS, 0 FAIL (production HTTP catalog smoke test)",
-        "functional": "F1-F5 approved; F6-F7 pending new session",
-        "behavioral": "T01 approved; T02-T20 pending new session"
+        "static": "Run npm run test:static; see tests/TEST-RESULTS.md for the latest full output",
+        "catalog": "Production HTTP catalog smoke test: SKILL, index and catalog agree on the version",
+        "functional": "F1-F5 approved; F6-F7 Não executado",
+        "behavioral": "T01 and T21-T28 executed; T02-T20 Não executado (require a new host session)"
       },
       "knownIssues": [
-        "Behavioral tests T02-T20 require a new OpenCode session"
+        "T02-T20 are Não executado until run in a fresh host session",
+        "An already-open host may cache an older skill version; restart and open a new session to verify"
       ]
     },
     {

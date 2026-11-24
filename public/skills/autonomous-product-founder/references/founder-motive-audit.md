@@ -18,20 +18,24 @@ real sem fingir que a ideia recebida foi validada.
 
 ## Perguntas obrigatórias (linguagem simples)
 
-1. O que você quer de fato?
-   - Resolver um problema de outras pessoas?
-   - Aprender uma ferramenta?
-   - Testar monetização?
-   - Montar portfólio/deploy no ar?
+Estas são as **mesmas 5 perguntas do `SKILL.md` (Fase 0.5)** — use a redação abaixo e registre as respostas com as próprias palavras do proprietário.
+
+1. O que você quer de fato: resolver um problema de outras pessoas, aprender uma
+   ferramenta, testar receita ou montar portfólio?
 2. Como você vai saber que deu certo? Critério observável e prazo.
    - Exemplo de critério de aprendizado: "conta conectada, tag no ar, evento
      recebido no GA4 e consentimento revisado".
    - Exemplo de critério de produto: "N personas com o problema confirmam X em
      entrevista" — nunca inventar esse número.
-3. O produto proposto é o **entregável** ou apenas o **veículo**?
-4. Quem responde pela conta, pelo dinheiro e pelos dados? Há responsável
-   adulto quando exigido? Há menores envolvidos?
-5. Qual é o limite de tempo, orçamento e reversibilidade?
+3. Este produto é o **entregável** ou apenas o **veículo** para aprender/testar?
+4. Há responsável adulto, orçamento e limites claros se houver conta, anúncio ou
+   dados de menores?
+5. Quanto tempo e dinheiro você tem, e o que pode ser desfeito sem custo se a
+   hipótese estiver errada?
+
+A pergunta 5 é obrigatória mesmo quando a 4 já mencionou orçamento: ela mede
+**reversibilidade** (o que volta atrás sem custo), não apenas disponibilidade
+de recursos. Sem essa resposta, a etapa é `Inconclusiva`.
 
 ## Classificação do objetivo
 
@@ -41,6 +45,18 @@ real sem fingir que a ideia recebida foi validada.
 | "Quero aprender AdSense/analytics/deploy" | Aprendizado como entregável | Escolha o menor veículo reversível; produto original fica **não validado** |
 | "Quero ver se dá dinheiro" | Monetização como hipótese | Exija plano de tráfego com evidência; não prometa RPM nem aprovação |
 | "Quero só ter algo publicado" | Portfólio como entregável | Projeto pequeno, reversível e documentado; não chame isso de validação de mercado |
+
+## Gate de conta, idade e consentimento
+
+Antes de GO, responda sim/não com evidência; qualquer "não" em item obrigatório bloqueia a ação correspondente (não a etapa inteira, se o resto for independente).
+
+| Item | Obrigatório quando | Evidência que aceitamos | Se faltar |
+|---|---|---|---|
+| Titular adulto da conta | houver anúncio, pagamento, loja ou conta que exija idade legal | Nome/responsável declarado e idade elegível confirmada na fonte oficial | `Bloqueado`: não criar conta nem anúncio |
+| Dados de menores | público incluir menores | Responsável identificado, consentimento dele e publicidade desligada | `Bloqueado`: sem coleta nem segmentação |
+| Consentimento de analytics/marketing | houver tag, pixel ou decisão com dado pessoal | Política publicada, aceite registrado e escopo declarado | `Bloqueado`: manter somente modo sombra |
+| Orçamento e limites | houver custo, mesmo que gratuito agora | Valor/zero confirmado pela pergunta 5 e teto mensal registrado | `Inconclusivo`: perguntar antes de recomendar |
+| Reversibilidade | sempre | Lista do que pode ser desfeito sem custo (pergunta 5) | `Inconclusivo`: não chame o veículo de reversível |
 
 ## Regra do menor veículo reversível
 

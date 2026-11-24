@@ -33,6 +33,20 @@ automatizadas, e requisitos de menores quando o público inclui adolescentes.
 - Monitore drift e tenha kill switch com retorno imediato ao padrão.
 - Detalhes em `adaptive-decisioning.md` e `real-data-ingestion.md`.
 
+## Checklist por tipo de dado
+
+| Tipo de dado | Checklist mínimo antes do uso | Evidência de aprovação |
+|---|---|---|
+| Público / não pessoal (conteúdo, docs) | Sem dado de pessoa; fonte citada; licença verificada | URL da fonte + data de leitura no registro |
+| Identificador pseudônimo / analytics | Finalidade declarada, consentimento válido, TTL e retenção definidos, opt-out | Política de privacidade publicada + registro do consentimento + aprovado pelo proprietário (data) |
+| Dado pessoal de contato (e-mail, telefone) | Necessidade justificada, base legal, minimização, sem exposição em log/painel | Termo/política aceita pelo titular + aprovado pelo responsável de privacidade (data) |
+| Dado sensível (saúde, religião, política, orientação sexual) | Não usar para decisão automatizada; se inevitável, avaliação específica e revisão humana | Aprovação escrita do titular e do responsável designado; sem essa dupla aprovação: `Bloqueado` |
+| Dado de menor | Idade conhecida, responsável adulto identificado, consentimento do responsável, publicidade desligada | Identificação do responsável + consentimento registrado; na ausência: `Bloqueado` |
+| Pagamento / financeiro | gateway com `transaction_id`, sem armazenar cartão no app, escopo de acesso mínimo | Comprovante da transação no gateway + escopo OAuth revisado |
+| Credencial / segredo | Cofre gerenciado, rotação, sem segredo em `.env` versionado, log ou chat | `git check-ignore` do arquivo + varredura de segredos no diff + responsável pela rotação |
+
+Aprovação não é "o proprietário sabia": exige registro com **quem aprovou, o que foi aprovado, data e escopo**. Sem evidência, o dado fica `Bloqueado`.
+
 ## Indicador de confiabilidade dos dados
 
 A Central deve ter um indicador de confiabilidade, informando:

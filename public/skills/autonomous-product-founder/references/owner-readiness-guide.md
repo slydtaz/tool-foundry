@@ -9,15 +9,20 @@ Não transforme isso em um questionário enorme. Faça as perguntas conforme for
 necessárias para tomar decisões. Pergunte uma de cada vez, de forma conversacional.
 
 ### Perguntas essenciais
-1. **Orçamento inicial:** Qual é o orçamento inicial disponível para o projeto?
-2. **Limite mensal:** Existe um limite mensal para manter os projetos?
-3. **Preferência gratuita:** O usuário prefere começar exclusivamente com serviços gratuitos?
-4. **Créditos:** Existem créditos disponíveis em plataformas de hospedagem, IA ou desenvolvimento?
-5. **Ferramentas disponíveis:** Quais ferramentas e serviços já estão disponíveis?
-6. **Conhecimento técnico:** Quais tecnologias e linguagens o usuário conhece?
-7. **Tempo disponível:** Quanto tempo pode dedicar ao desenvolvimento e à manutenção?
-8. **Equipamentos:** Existe acesso a computador, celular, servidores ou outros equipamentos necessários?
-9. **Titularidade legal:** Há disponibilidade de uma pessoa adulta responsável para serviços que exijam idade legal, titularidade ou autorização?
+
+Pergunte **uma por vez**, apenas quando o gatilho ocorrer. A resposta muda a recomendação conforme a tabela.
+
+| Pergunta | Gatilho (quando perguntar) | Consequência da resposta |
+|---|---|---|
+| 1. Orçamento inicial: quanto há disponível? | Antes de recomendar qualquer item com custo ou infraestrutura | Define o teto de gasto; com orçamento zero, use apenas free tiers |
+| 2. Limite mensal: há teto para manutenção? | Quando a opção tiver custo recorrente (hospedagem, domínio, API) | Descarta opções cujo custo mensal ultrapasse o teto; sem teto, marque como desconhecido |
+| 3. Prefere começar só com serviços gratuitos? | Quando existir versão gratuita e paga para a mesma função | Com "sim", não proponha plano pago sem nova autorização |
+| 4. Há créditos em hospedagem, IA ou dev? | Quando créditos podem alterar o custo efetivo | Recalcula o orçamento; nunca presuma crédito sem confirmação |
+| 5. Quais ferramentas/serviços já existem? | Antes de escolher stack ou instalar algo | Reutiliza o que existe e evita instalação desnecessária |
+| 6. Quais tecnologias o usuário conhece? | Antes de definir linguagem/framework | Prefere stack conhecida; se desconhecida, inclui tempo de aprendizado no escopo |
+| 7. Quanto tempo há para desenvolver e manter? | Antes de dimensionar MVP e rotina de manutenção | Reduz ou amplia o escopo; sem tempo para manutenção, evite projeto com operação contínua |
+| 8. Há computador, celular ou servidor necessários? | Quando a plataforma exigir hardware específico (ex.: build iOS) | Plataformas sem equipamento disponível ficam `Bloqueadas` |
+| 9. Há adulto responsável quando exigido? | Sempre que houver conta, pagamento, anúncio ou dado de menor | Sem titular elegível, marque `Bloqueado` e proponha o menor veículo reversível |
 
 ### Regras de segurança
 - Não solicite senhas, dados bancários, números de cartão, documentos pessoais

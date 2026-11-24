@@ -58,3 +58,44 @@
   "resolvedAt": "2026-11-20T10:16:00Z"
 }
 ```
+
+## Limiares concretos (padrão inicial)
+
+Ajuste ao SLA real do projeto e registre o valor acordado; na ausência de acordo, use estes como ponto de partida:
+
+| Sinal | Limiar | Janela | Severidade |
+|---|---|---|---|
+| Site/API fora do ar | 2 verificações externas consecutivas falhando | 1 min entre checagens | CRITICAL |
+| HTTP 5xx | > 5% das requisições | 5 min | HIGH |
+| Latência P95 | acima do SLA publicado (ou > 2× a linha de base medida) | 5 min | HIGH |
+| Certificado TLS | válido por < 14 dias ou inválido | diário | MEDIUM / CRITICAL |
+| Fila | crescimento sustentado por 3 janelas consecutivas | 5 min por janela | MEDIUM |
+| CPU/memória | > 80% | 5 min | MEDIUM |
+| Cron job | 1 execução esperada ausente | janela do job | HIGH |
+
+## Deduplicação e cooldown
+
+- Chave de dedupe: `<projeto>:<sinal>:<recurso>` (ex.: `proj-001:5xx:/api/checkout`).
+- Enquanto o incidente estiver **aberto**, atualize o mesmo registro; não crie outro alerta.
+- Cooldown após resolução: 15 min para CRITICAL/HIGH e 60 min para MEDIUM/LOW. Repetição dentro do cooldown reabre o incidente existente.
+- Agrupe por causa comum (ex.: mesmo deploy afetando vários sinais) em um único incidente; escalonamento após 2 janelas sem redução ou conforme a tabela de severidade.
+
+## Teste do monitor externo
+
+Monitore de fora da infraestrutura: um monitor interno pode não detectar a própria indisponibilidade. Teste com: (1) desligar intencionalmente o endpoint em ambiente de teste ou bloquear o domínio no DNS do monitor; (2) confirmar que o alerta chegou ao canal configurado dentro do SLA; (3) restaurar e confirmar a resolução automática; (4) repetir a falha dentro do cooldown e verificar que **não** houve alerta duplicado. Guarde horários e saídas.
+
+## Critério de saída
+
+Cada monitor entregue precisa ter: limiar e janela explícitos, severidade mapeada, chave de dedupe, cooldown, canal de destino com permissão confirmada e resultado do teste externo (falha detectada → alerta recebido → recuperação → sem duplicata). Sem o teste externo, o status é `Inconclusivo`.
+
+## Registro
+
+```text
+Monitor: <nome> | Projeto/recurso: <id>:<recurso> | Sinal: <qual da tabela>
+Limiar: <valor> | Janela: <valor> | Severidade: <CRITICAL|HIGH|MEDIUM|LOW>
+Chave de dedupe: <projeto:sinal:recurso> | Cooldown: <minutos>
+Canal: <destino autorizado> | Teste externo: <data/hora>
+Falha induzida detectada em: <ISO-8601> — chegou em: <ISO-8601> — dentro do SLA: <sim/não>
+Recuperação confirmada: <sim/não> — duplicata no cooldown: <sim/não>
+Estado: <Aprovado | Inconclusivo | Bloqueado>
+```

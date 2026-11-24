@@ -17,17 +17,18 @@ comando `npx skills check`; para checar instalação use `npx skills list`.
 # descobrir sem instalar
 npx skills find "file conversion"
 npx skills add <owner/repo> -l
-npx skills use <owner/repo>@<skill> --skill <skill> --agent claude-code
+npx skills use <owner/repo>@<skill>            # mostra o prompt; não instala
+npx skills use <owner/repo> --skill <skill> --agent claude-code
 
 # instalar (escopo de projeto é o padrão)
-npx skills add <owner/repo@skill> -s <skill> -a claude-code -y
-npx skills add <owner/repo@skill> -s <skill> -a cursor -y
-npx skills add <owner/repo@skill> -s <skill> -a codex -y
-npx skills add <owner/repo@skill> -s <skill> -a github-copilot -y
-npx skills add <owner/repo@skill> -s <skill> -a opencode -y
+npx skills add <owner/repo> -s <skill> -a claude-code -y
+npx skills add <owner/repo> -s <skill> -a cursor -y
+npx skills add <owner/repo> -s <skill> -a codex -y
+npx skills add <owner/repo> -s <skill> -a github-copilot -y
+npx skills add <owner/repo> -s <skill> -a opencode -y
 
 # global, somente quando o escopo de projeto não faz sentido
-npx skills add <owner/repo@skill> -s <skill> -a claude-code -g -y
+npx skills add <owner/repo> -s <skill> -a claude-code -g -y
 
 # listar, atualizar, remover
 npx skills list -a <agent> --json

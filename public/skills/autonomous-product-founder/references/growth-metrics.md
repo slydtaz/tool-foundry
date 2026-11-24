@@ -19,7 +19,7 @@ entrega aos usuários. Ele deve:
 
 ### Tipos comuns de North Star
 - **Engagement:** MAU, DAU, sessões por usuário.
-- **Transação:** transações concluídas, receita por usuário.
+- **Transação:** transações concluídas (valor entregue). "Receita por usuário" só serve como NSM quando representar o valor recebido pelo usuário — se for apenas faturamento, é métrica de negócio.
 - **Produtividade:** tarefas concluídas, tempo economizado.
 - **Retenção:** taxa de retenção, churn rate.
 
@@ -37,7 +37,7 @@ O North Star não deve ser a única métrica. Crie inputs que alimentam o NSM:
 - Não escolha métricas de vaidade (page views, downloads) como North Star.
 - Não confunda correlação com causalidade.
 - Reavalie o NSM periodicamente; ele pode mudar conforme o produto evolui.
-- Separe métricas de produto de métricas de negócio (receita é resultado, não NSM).
+- Separe métricas de produto de métricas de negócio: **MRR e ARPU são métricas de negócio, não NSM**. Receita é resultado de negócio, não medida de valor entregue; use-a como contexto, junto com transações concluídas, quando quiser mostrar valor.
 - Use o framework OMTM (One Metric That Matters) para foco em uma fase.
 
 ## Estratégias de growth
