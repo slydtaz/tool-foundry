@@ -8,8 +8,8 @@
       "ecosystem": [
         "OpenCode"
       ],
-      "summary": "Evidence-led product discovery and end-to-end product development orchestrator.",
-      "version": "0.1.0-alpha.6",
+      "summary": "Evidence-led product discovery and end-to-end delivery orchestrator with founder-motive audit, saturated-market checks and tool-efficiency discovery.",
+      "version": "0.1.0-alpha.7",
       "status": "alpha",
       "capabilities": [
         "market-research",
@@ -20,13 +20,18 @@
         "security-privacy",
         "qa",
         "deployment",
-        "growth"
+        "growth",
+        "founder-motive-audit",
+        "saturated-market-check",
+        "tool-efficiency"
       ],
       "tags": [
         "product-founder",
         "orchestrator",
         "evidence-based",
-        "open-code-skill"
+        "open-code-skill",
+        "anti-cliche",
+        "token-efficiency"
       ],
       "sourceUrl": "/skills/autonomous-product-founder/SKILL.md",
       "docsUrl": "https://opencode.ai/docs/skills/",

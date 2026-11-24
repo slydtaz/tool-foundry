@@ -3,7 +3,7 @@
   "skills": [
     {
       "name": "autonomous-product-founder",
-      "version": "0.1.0-alpha.6",
+      "version": "0.1.0-alpha.7",
       "files": [
         "SKILL.md",
         "references/communication-modes.md",
@@ -11,6 +11,8 @@
         "references/failure-recovery.md",
         "references/financial-intelligence.md",
         "references/founder-control-center.md",
+        "references/founder-motive-audit.md",
+        "references/tool-efficiency.md",
         "references/incident-response.md",
         "references/lifecycle-automation.md",
         "references/management-platforms.md",

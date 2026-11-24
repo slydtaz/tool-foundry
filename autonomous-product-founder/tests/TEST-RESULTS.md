@@ -110,3 +110,18 @@ Não existem problemas críticos ou altos pendentes.
 **APROVAÇÃO CONDICIONAL**
 
 Justificativa: a skill está corretamente instalada/configurada, o OpenCode a descobre e a carrega, o conteúdo ativo corresponde à versão esperada (0.1.0-alpha.1 local melhorada), o fluxo de trabalho está consistente, as 14 etapas do ciclo de vida estão cobertas, as instruções de segurança estão adequadas, os testes estáticos estão aprovados e os testes funcionais F1–F5 estão aprovados. Os testes comportamentais T02–T20 não puderam ser executados porque exigem uma sessão nova do OpenCode com interação real de usuário (não disponível neste ambiente). Essa é uma limitação externa, não um defeito da skill. Quando executados em sessão nova, não há indícios de falha, pois a skill está carregada com autoinvocação ativada.
+
+---
+
+## Regressão 0.1.0-alpha.7 — 2026-11-24
+
+| Teste | Evidência | Resultado |
+|---|---|---|
+| Baseline T21/T22 (antes da alteração) | Subagente com a skill alpha.6: PIVOT provisório, sem substitutos nomeados, sem veículo mínimo, sem RTK | **Reprovado** nos critérios novos |
+| `npm run build` | Vite 5.4.21, exit 0, 4 módulos, `dist/` gerado | **Aprovado** |
+| `node tests/static.mjs` | 35 checks: 35 PASS, 0 FAIL, 0 WARN | **Aprovado** |
+| T21/T22/T23/T24 (depois da alteração) | Subagente em sessão nova com alpha.7: separou objetivo real, PIVOT, substitutos com URL/data, AdSense em três camadas, RTK com verificação e aviso de reinício do host | **Aprovado** |
+| Preview Vercel | `dpl_CpJaWfaJVp1UeEg8hoozesCMDiZ3`, HTTP 200, skill/índice/catálogo em alpha.7, novas referências 200 | **Aprovado** |
+| Produção Vercel | `dpl_H1U9dMnehfoUHwskvzGazgXdt4hU`, alias `tool-foundry-seven.vercel.app`: skill/índice/catálogo/home em alpha.7 e novas referências 200 | **Aprovado** |
+
+Nota: a primeira leitura do alias, logo após o promote, ainda trazia arquivos em cache da versão anterior; a verificação com `Cache-Control: no-cache` confirmou alpha.7 em produção.

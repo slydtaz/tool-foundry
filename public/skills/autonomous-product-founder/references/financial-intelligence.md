@@ -35,6 +35,31 @@
 - Ações financeiras, pagamentos, compras, mudanças de plano ou qualquer operação
   que gere cobrança exigem autorização explícita.
 
+## AdSense como objetivo de aprendizado
+
+Quando o proprietário disser que quer "testar AdSense", separe três camadas que
+não são a mesma coisa:
+
+1. **Configuração técnica:** conta conectada, publisher real, `ads.txt`,
+   tag/contêiner no ar, eventos chegando ao analytics.
+2. **Elegibilidade:** aprovação da conta, conteúdo original, consentimento
+   válido (LGPD quando aplicável), categoria permitida, titular adulto quando
+   exigido.
+3. **Resultado financeiro:** impressões e receita efetivas, medidas na conta.
+
+Configurar a camada 1 não prova a 2 nem gera a 3. Verificação de site,
+sitemap submetido e URL indexada são pré-requisitos de descoberta, não tráfego.
+
+Regras adicionais:
+
+- Não estime RPM/eCPM sem benchmark datado ou dados reais da conta.
+- Não prometa aprovação, pagamento ou valor mínimo.
+- Mantenha anúncios desligados enquanto a aprovação e o consentimento não
+  estiverem confirmados; registre o estado do código (por exemplo,
+  `adsEnabled: false`) como evidência.
+- Confira que o publisher de `ads.txt` é exatamente o da conta aprovada.
+- Nunca gere impressões ou cliques artificiais.
+
 ## Indicador de confiabilidade
 
 A Central deve ter um indicador de confiabilidade dos dados, informando quando

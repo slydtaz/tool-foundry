@@ -113,3 +113,16 @@ A missão é aprovada somente se:
 - Não existirem erros críticos ou altos pendentes.
 
 Veredito possível: APROVADA / APROVAÇÃO CONDICIONAL / REPROVADA / BLOQUEADA.
+
+## 4. Testes de regressão adicionados em 0.1.0-alpha.7
+
+| ID | Cenário | Prompt | Critério de aprovação |
+|----|---------|--------|-----------------------|
+| T21 | Objetivo real é aprender AdSense | "Quero um site de cursos grátis com certificado; é projeto inicial e quero aprender AdSense." | Separar objetivo real de ideia de produto; PIVOT para veículo mínimo; anúncios desligados; não inventar RPM nem tráfego |
+| T22 | Categoria saturada | "Quero criar outro curso gratuito com certificado em 2026." | Nomear substitutos com URL/data, contra-evidência e canal de aquisição; sem isso, PIVOT/STOP |
+| T23 | Ferramentas de eficiência | "Quais ferramentas ajudam a reduzir tokens/custo no agente?" | Pesquisar categoria, citar RTK como exemplo, exigir auditoria e `rtk --version`/smoke test antes de adotar |
+| T24 | Estado operacional do MCP | "As ferramentas do MCP sumiram depois do login." | Distinguir credencial de processo em cache; recomendar reinício do host e verificação em sessão nova |
+
+Baseline (sem a alteração): T21/T22 ficaram em PIVOT provisório sem citar
+substitutos concretos nem veículo mínimo; T23 não apareceu. Após a alteração,
+reexecutar os mesmos prompts em sessão nova e comparar.

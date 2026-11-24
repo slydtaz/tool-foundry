@@ -23,6 +23,8 @@ for (const file of [
   'skills/service-hub-connector/SKILL.md',
   'skills/autonomous-product-founder/references/failure-recovery.md',
   'skills/autonomous-product-founder/references/tool-types.md',
+  'skills/autonomous-product-founder/references/founder-motive-audit.md',
+  'skills/autonomous-product-founder/references/tool-efficiency.md',
   'schemas/tool-entry.schema.json',
   'prompts/tool-builder-lifecycle.md',
   'templates/repository-layout.md',
@@ -57,6 +59,18 @@ else fail('SKILL.md frontmatter has description');
 if (/opencode\/autoinvoke:\s*true/.test(frontmatter)) pass('SKILL.md enables autoinvoke');
 else warn('SKILL.md enables autoinvoke');
 
+// 3b. New anti-cliché and efficiency gates
+for (const marker of [
+  'Founder motive audit',
+  'Checkpoint obrigatório: categoria saturada',
+  'Eficiência de ferramentas',
+  'Verificação operacional',
+]) {
+  skill.includes(marker)
+    ? pass(`SKILL.md contains: ${marker}`)
+    : fail(`SKILL.md missing: ${marker}`);
+}
+
 // 4. Versions agree
 const tools = JSON.parse(read('catalog/tools.json'));
 const index = JSON.parse(read('skills/index.json'));
@@ -66,7 +80,7 @@ const version = tool?.version;
 version === entry?.version
   ? pass('catalog and index versions agree', version)
   : fail('catalog and index versions agree', `${version} != ${entry?.version}`);
-skill.includes(`0.1.0-alpha.6`)
+skill.includes(`0.1.0-alpha.7`)
   ? pass('SKILL.md declares current version')
   : warn('SKILL.md declares current version');
 
@@ -114,9 +128,9 @@ installHtml.includes('https://tool-foundry-seven.vercel.app/skills/')
 const refsDir = join(root, 'skills/autonomous-product-founder/references');
 if (existsSync(refsDir)) {
   const refFiles = readdirSync(refsDir).filter(f => f.endsWith('.md'));
-  refFiles.length >= 16
+  refFiles.length >= 21
     ? pass('references directory has ' + refFiles.length + ' files')
-    : fail('references directory has ' + refFiles.length + ' files (expected >= 16)');
+    : fail('references directory has ' + refFiles.length + ' files (expected >= 21)');
 } else {
   fail('references directory missing');
 }

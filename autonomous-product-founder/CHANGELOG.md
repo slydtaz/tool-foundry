@@ -3,6 +3,30 @@
 A distribuição oficial passou a ser o catálogo do Tool Foundry na Vercel:
 `https://tool-foundry-seven.vercel.app/skills/`.
 
+## 0.1.0-alpha.7 — 2026-11-24
+
+### Adicionado
+- Phase 0.5 "Founder Motive Audit": separar objetivo real do proprietário
+  (aprender, monetizar, portfólio) da ideia de produto recebida.
+- Checkpoint obrigatório de categoria saturada e evidence ledger mínimo na
+  Fase 2, com decisão GO/PIVOT/STOP antes de qualquer código.
+- Regras para projetos "AdSense-first": aprovação, titular adulto,
+  consentimento, `ads.txt` e distinção entre indexação e receita.
+- Descoberta de eficiência de ferramentas na Fase 5, com verificação de RTK
+  (`rtk --version`, smoke test, configuração explícita do host).
+- Verificação operacional na Fase 8: reinício do host após OAuth/MCP, checagem
+  de propriedades duplicadas, GTM exato, `hreflang`, WCAG 2.2 AA e deploy com
+  autorização.
+- Referências `founder-motive-audit.md` e `tool-efficiency.md`; atualizações em
+  competitive intelligence, financial intelligence, tool types e
+  accessibility/SEO.
+
+### Corrigido
+- A versão declarada no `SKILL.md` agora acompanha catálogo, índice, homepage e
+  README (`0.1.0-alpha.7`).
+- Testes estáticos passam a exigir os dois novos arquivos de referência e os
+  marcadores anti-clichê.
+
 ## 0.1.0-alpha.2 — 2026-11-19
 
 Preparação da distribuição oficial na Vercel.

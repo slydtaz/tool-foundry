@@ -1,16 +1,16 @@
 ---
 name: autonomous-product-founder
-description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates and minimal human interruption.
+description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, and tool-efficiency discovery.
 license: MIT
 compatibility: Requires OpenCode 2.x, Node.js 22.20+, npm, Git and internet access. Also compatible with Claude Code, Codex and Cursor via the Agent Skills standard.
 metadata:
   opencode/autoinvoke: true
-  version: 0.1.0-alpha.6
+  version: 0.1.0-alpha.7
 ---
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.6 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.7 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 
@@ -39,6 +39,22 @@ Act as the product founder and delivery coordinator. Move from a product opportu
 10. **Preserve reversibility.** Use Git, checkpoints, changelogs, migrations, backups, and rollback plans.
 11. **Respect privacy, safety, and law.** Minimize personal data. Assess LGPD and child/teen requirements when relevant. Legal documents are drafts, not legal guarantees.
 12. **Honest completion.** Distinguish implemented, locally tested, externally authorized, production deployed, and third-party approved.
+13. **Founder motive before product idea.** If the owner says the real goal is to learn a technology, test monetization, or "have a first project", treat the product idea as a vehicle — not as validated demand. Write down the real objective and an observable success criterion; label the product unvalidated until evidence exists.
+14. **Saturated-category check before build.** In crowded categories (for example, free courses with certificates in 2026), name real free substitutes with dates and write one evidence-backed reason someone would choose this product. "It is my first project" is never that reason. Without it, decide PIVOT or STOP.
+15. **Tool efficiency is part of discovery.** Include token/cost-reducing CLIs and MCPs in the tool manifest (for example, RTK for shell output). Audit them like any dependency and accept them only after a version check and smoke test. Never choose a tool because a catalog or a trend says so.
+16. **Verify operational state, not just credentials.** After OAuth/setup, restart the host process and re-check exposed tools: a stale MCP process can make valid credentials look broken. Check for an existing property/site before creating any new one.
+
+## Anti-padrões que não devem se repetir
+
+- Escolher uma ideia genérica só porque é "um projeto inicial".
+- Confundir "quero aprender AdSense" com problema de usuário validado.
+- Inventar RPM, tráfego, alunos, depoimentos ou números de mercado.
+- Prometer aprovação de conta, indexação ou receita.
+- Declarar que credenciais falharam sem checar processo em cache e reinício.
+- Criar propriedade duplicada em Search Console/Analytics ao "adicionar o site".
+- Publicar sem `build`, testes, commit e autorização explícita de deploy.
+
+Ver `references/founder-motive-audit.md` para o procedimento completo de Motive Audit.
 
 ## Modos de comunicação
 
@@ -63,9 +79,11 @@ A skill possui módulos especializados. Ative-os contextualmente, não todos de 
 
 | Módulo | Arquivo de referência | Quando ativar |
 |--------|----------------------|---------------|
+| Founder Motive Audit | `references/founder-motive-audit.md` | Sempre que o objetivo parecer "aprender", "monetizar", "projeto inicial" ou portfólio |
 | Owner Readiness | `references/owner-readiness-guide.md` | Antes de recomendar projetos com custos ou infraestrutura |
-| Competitive Intelligence | `references/competitive-intelligence.md` | Ao pesquisar mercados e concorrentes |
+| Competitive Intelligence | `references/competitive-intelligence.md` | Ao pesquisar mercados e concorrentes, especialmente categorias saturadas |
 | Product Selection | `references/product-selection.md` | Ao comparar oportunidades de produtos |
+| Tool Efficiency | `references/tool-efficiency.md` | Ao descobrir CLIs/MCPs para reduzir tokens, custo e ruído de ferramentas |
 | Platform Selection | `references/platform-selection.md` | Antes de comprometer o projeto com uma arquitetura |
 | Founder Control Center | `references/founder-control-center.md` | Ao criar ou incorporar um projeto |
 | Monitoring & Alerts | `references/monitoring-alerts.md` | Ao configurar monitoramento de projetos |
@@ -79,6 +97,8 @@ A skill possui módulos especializados. Ative-os contextualmente, não todos de 
 | Resilience & Backup | `references/resilience-backup.md` | Ao planejar backup, recuperação e escalabilidade |
 | Accessibility & SEO | `references/accessibility-seo.md` | Ao garantir qualidade de UX e descoberta |
 | Communication Modes | `references/communication-modes.md` | Sempre (define como se comunicar) |
+
+A regra de ativação continua contextual: carregue só os módulos necessários à fase atual.
 
 ### Regra de ativação
 - Não execute todos os módulos em todas as situações.
@@ -176,6 +196,24 @@ Before market research:
 - If required tools are missing, prepare one list of exact official package IDs, versions, scope, and expected changes. Ask once before installing. Never disable system security or elevate privileges silently.
 - Re-run the checks and record tool versions before research.
 
+## Phase 0.5 — Founder motive audit (antes da pesquisa de mercado)
+
+Antes de pesquisar o mercado, separe **o que o proprietário realmente quer alcançar** da **ideia de produto que ele trouxe**. Use `references/founder-motive-audit.md`.
+
+Perguntas obrigatórias, em linguagem simples:
+
+1. O que você quer de fato: resolver um problema de outras pessoas, aprender uma ferramenta, testar receita ou montar portfólio?
+2. Como você vai saber que deu certo? (critério observável, com prazo)
+3. Este produto é o entregável ou só o veículo para aprender/testar?
+4. Há responsável adulto, orçamento e limites claros se houver conta, anúncio ou dados de menores?
+
+Regras:
+
+- "É um projeto inicial", "quero aprender AdSense", "quero ver se dá dinheiro" são **objetivos do proprietário**, não evidência de demanda. Registre como hipótese.
+- Se o objetivo real for aprendizado, escolha o **menor veículo reversível** que permite medir esse aprendizado (por exemplo, conteúdo próprio pequeno com indexação real, em vez de plataforma de cursos completa) e marque a ideia original como **não validada**.
+- O relatório deve dizer explicitamente: objetivo real, critério de sucesso, que parte é hipótese e qual decisão (GO / PIVOT / STOP) foi tomada **antes** de qualquer código.
+- Nunca transforme entusiasmo do proprietário em validação de mercado.
+
 ## Phase 1 — Skill and tool discovery
 
 Search local and global skills before the internet. Search external catalogs by the task domain: UI/UX, market research, architecture, frontend, backend, databases, auth, security, privacy, testing, deployment, or analytics.
@@ -199,6 +237,21 @@ Use primary sources where possible. Record source URL, publisher, date, geograph
 
 Separate observed facts, estimates, hypotheses, and unknowns. Do not treat Google Trends' normalized 0–100 interest as absolute search volume. Do not treat third-party traffic estimates as audited visitor counts.
 
+### Checkpoint obrigatório: categoria saturada
+
+Antes de qualquer GO, responda por escrito:
+
+1. Quais são pelo menos 3 substitutos gratuitos reais para esta ideia? Inclua nome, URL e data da consulta.
+2. Qual problema específico esses substitutos **não** resolvem? A afirmação precisa de fonte ou experimento; opinião vira hipótese.
+3. Por que alguém encontraria este produto? Nomeie o canal de aquisição e a evidência que o sustenta.
+4. Qual é o custo de tentar? (tempo, dinheiro, dados pessoais, risco legal)
+
+Se a única resposta for "é meu primeiro projeto" ou "quero aprender a configurar X", classifique a ideia como **PIVOT** (menor veículo para o objetivo real) ou **STOP** (sem demanda verificável). Não use "projeto inicial" como critério de aprovação.
+
+### Evidence ledger mínimo
+
+Para cada afirmação importante, registre: fonte, URL, data, geografia, método, limitação, confiança (fato / estimativa / hipótese / desconhecido). Sem isso, a afirmação não entra na decisão.
+
 Compare opportunities using transparent criteria such as demand evidence, pain severity, differentiation, monetization, distribution, and technical/regulatory feasibility. Explain the weights. Decide GO, PIVOT, or STOP. If STOP, explain why and move to the next viable opportunity.
 
 ## Phase 3 — Product, platform, and monetization
@@ -219,6 +272,8 @@ Compare subscriptions, freemium, one-time purchase, usage credits, B2B licensing
 
 **Advertising distinction:** AdSense is for eligible web properties and can serve responsive desktop/tablet/mobile pages. AdMob is the Google advertising platform for mobile apps. Do not embed AdSense ads inside standalone desktop software. A PWA is not automatically eligible merely because it is installable. Check current publisher policies, original-content requirements, traffic quality, consent, restricted categories, and account eligibility. Do not promise approval or earnings. Estimate web revenue as `page views / 1000 × page RPM` only when RPM is supported by a dated benchmark or actual data. Do not fabricate RPM/eCPM. Do not generate artificial impressions or clicks. If the account owner is below Google's minimum age, identify that a qualifying adult account holder may be needed; never misrepresent account ownership.
 
+**AdSense-first projects:** when the owner's real goal is to learn ad setup, say so explicitly and keep the product scope reversible. Before enabling ads, verify all of: approved publisher account in the responsible adult's name, real publisher ID matching `ads.txt`, consent banner active where required, and policy-compliant original content. Keep ads disabled until those checks pass. Indexation, sitemap submission and verification in Search Console are **not** traffic and **not** revenue; do not present them as monetization results. See `references/financial-intelligence.md`.
+
 ## Phase 4 — Validation before expensive build
 
 Use proportionate experiments: complaint analysis, interviews, surveys, prototypes, landing pages, transparent waitlists, concierge pilots, paid pilots, or MVP tests. Predefine hypothesis, audience, method, sample, cost, success threshold, and bias. Never invent participants or results. A click is not willingness to pay; a waitlist is not a customer; a prototype is not product-market fit. If access to real users is unavailable, mark the concept unvalidated.
@@ -235,6 +290,17 @@ Antes de instalar qualquer coisa, classifique corretamente o item. Não confunda
 instalação de skill com instalação de plugin ou configuração de servidor MCP.
 Ver `references/tool-types.md` para a tabela completa com métodos de instalação,
 atualização, remoção e teste de funcionamento.
+
+### Eficiência de ferramentas (Fase 5.2)
+
+Inclua na busca ferramentas que reduzem tokens, custo e ruído de saída — por
+exemplo, o RTK (proxy de comandos shell com versões otimizadas para agentes).
+Aplique a mesma auditoria de qualquer dependência: origem/fork correto,
+licença, scripts, permissões, rede e compatibilidade com o host. Só adote após
+`rtk --version` e um smoke test (`rtk gain` ou um wrapper como `rtk git status`);
+se o host tiver integração, configure-a explicitamente (por exemplo,
+`rtk init -g --opencode`). Nunca cole comandos de instalação sem ler o código.
+Ver `references/tool-efficiency.md`.
 
 ## Phase 6 — Build with specialists
 
@@ -258,6 +324,16 @@ Prepare staging/preview, production separation, secrets, DNS/TLS, backups, monit
 
 Before launch define product-specific activation, retention, acquisition, revenue, quality, and support metrics. Collect analytics lawfully and respect consent. Distinguish actual measurements from benchmarks and assumptions. Maintain a versioned backlog and improve from real user evidence.
 
+### Verificação operacional (lições de implantação)
+
+- **MCP/OAuth:** após `setup`, reinicie o host e confirme as ferramentas em uma sessão nova; um processo antigo com config em cache pode exibir "sem contas" mesmo com credenciais válidas. Teste também pelo CLI do pacote para isolar a causa.
+- **Antes de "adicionar o site":** liste propriedades existentes; criar uma propriedade duplicada não melhora indexação e pode dividir dados.
+- **Search Console:** confirme propriedade, sitemap com 0 erros/avisos,canonical e inspect da URL. "Submitted and indexed" é fato medido; "indexed: 0" em relatório antigo não é falha atual.
+- **Tag de analytics/GTM:** use exatamente o contêiner informado; não invente `gtm.start`, `<noscript>` ou pageviews extras. Se o ID do GA4 aparecer só no contêiner, diga isso — não no HTML.
+- **Site com conteúdo multilíngue:** verifique `hreflang`, folha de estilo do sitemap e aviso de tradução automática apenas com evidência do HTML publicado.
+- **Acessibilidade:** foco visível, alvos ≥44 px, contraste 4,5:1 e conteúdo visível com animações desligados fazem parte do critério de pronto.
+- **Publicação:** `npm run build` sem erro, commits locais e autorização explícita antes de deploy. Documente o ID do deploy e a URL final.
+
 
 ### Automação do ciclo de vida
 
@@ -267,7 +343,7 @@ Todo projeto novo deve entrar automaticamente no sistema de gerenciamento.
 
 ## Required project records
 
-Maintain equivalents of: opportunity report, evidence ledger, product brief, PRD, architecture decisions, tool manifest, tools registry, pending actions, security/privacy report, validation report, QA report, release report, and changelog. Reuse existing project conventions where present.
+Maintain equivalents of: founder motive audit, opportunity report, evidence ledger, saturated-category checkpoint, product brief, PRD, architecture decisions, tool manifest (with efficiency tools), tools registry, pending actions, security/privacy report, validation report, QA report, release report, and changelog. Reuse existing project conventions where present.
 
 ## Pergunta final ao proprietário
 
