@@ -150,3 +150,33 @@ publicado, que ainda estava na versão anterior. O subagent confirmou
 `0.1.0-alpha.8` por leitura direta dos arquivos e atendeu a todos os critérios.
 A publicação da alpha.8 no catálogo e a repetição do teste com loader limpo são
 necessárias para fechar essa ressalva.
+
+### Publicação e fechamento da ressalva
+
+| Verificação | Evidência | Resultado |
+|---|---|---|
+| Preview Vercel | `dpl_FiPMX3VBYtUUbJPMp4MRtfYNk8xa`; SKILL, índice e catálogo em alpha.8; duas referências 200 | **Aprovado** |
+| Produção Vercel | `dpl_noCbSfmGkm4w3FMq2mtELrKTbA9r`, alias `tool-foundry-seven.vercel.app`: SKILL/índice/catálogo/home em alpha.8, marcadores presentes, referências 200, capabilities e lista de arquivos atualizados | **Aprovado** |
+| Cache do OpenCode | Cópia ativa em `0.1.0-alpha.8`, alinhada ao catálogo publicado | **Aprovado** |
+
+Nota: logo após o `promote`, o alias ainda respondeu alpha.7 por propagação;
+com `vercel inspect` confirmando o novo deployment e nova consulta, a produção
+passou a devolver alpha.8. O 404 inicial nas referências foi artefato de
+montagem de URL no PowerShell; `curl` confirmou 200 antes do promote.
+
+### Limitação de ambiente — loader de skill em sessão antiga
+
+A repetição do GREEN após a publicação confirmou os critérios 2 a 7, mas a
+ferramenta nativa `skill` **continuou devolvendo `0.1.0-alpha.7`**. Investigação:
+
+- as quatro cópias em disco (`f7774b2c…`, `0001b8f2…` e os diretórios
+  `.old-*`) estão todas em `0.1.0-alpha.8`;
+- o catálogo HTTP e o `SKILL.md` publicado estão em `0.1.0-alpha.8`;
+- o conteúdo da skill injetado no início desta sessão é `0.1.0-alpha.7`,
+  e é isso que subagentes herdaram.
+
+Conclusão: é cache de **sessão do host**, não falha de publicação nem de
+arquivo. Para um teste com loader limpo, reinicie o OpenCode e abra sessão nova.
+Esse comportamento é análogo ao já registrado para OAuth/MCP
+(`loadConfig()` em cache) e reforça a regra 16 da skill. Nenhuma mudança de
+versão foi feita só para contornar cache de sessão.
