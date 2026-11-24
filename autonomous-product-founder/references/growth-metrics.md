@@ -51,3 +51,21 @@ O North Star não deve ser a única métrica. Crie inputs que alimentam o NSM:
 Não use dark patterns ou práticas enganosas para crescimento.
 Não compre usuários ou engajamento artificial.
 Registre todas as experimentações com hipótese, método, resultado e decisão.
+
+## Experimento de regra adaptativa
+
+Antes de ativar uma regra que muda a experiência do usuário, pré-registre:
+
+- hipótese observável e critério de sucesso;
+- população, janela, variável e holdout aleatorizado;
+- tamanho mínimo de amostra calculado a partir de linha de base real;
+- métrica primária e métricas de proteção (consentimento, reclamações,
+  acessibilidade, saída do site, velocidade);
+- regra de parada e critério de inconclusão.
+
+Sem linha de base e sem volume — por exemplo, `analytics_query` de 30 dias
+vazia e 3 usuários em tempo real — **não rode A/B**. Use modo sombra,
+instrumente decisões e resultados, e marque o efeito como `Inconclusivo`.
+Correlação em GA4 não prova causalidade. Contagem de tempo real é métrica
+operacional, não evidência de comportamento. Ver
+`adaptive-decisioning.md` e `real-data-ingestion.md`.

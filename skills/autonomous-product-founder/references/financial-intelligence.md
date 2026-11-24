@@ -60,6 +60,25 @@ Regras adicionais:
 - Confira que o publisher de `ads.txt` é exatamente o da conta aprovada.
 - Nunca gere impressões ou cliques artificiais.
 
+## Monetização adaptativa exige evento real
+
+Uma regra que reage a "o usuário já pagou" só é projetável quando existe
+evento `purchase` com `transaction_id` real, consentido e fresco. Sem gateway,
+checkout ou pacotes pagos instrumentados, a regra fica **Bloqueado**: não use
+proxy (clique no preço, tempo na página, visita ao catálogo) como compra.
+
+Hierarquia para fins financeiros:
+
+1. transação confirmada no gateway;
+2. evento de primeira parte instrumentado e consentido;
+3. saldo e pagamentos na conta do ad network;
+4. relatório agregado de analytics — diagnóstico, não decisão individual;
+5. benchmark ou estimativa — nunca receita do usuário.
+
+Mesmo com pagamento real, **nunca** mude o preço por disposição de pagar
+inferida. A adaptação permitida é de conteúdo, ajuda e ofertas transparentes,
+com opt-out e métricas de proteção. Ver `adaptive-decisioning.md`.
+
 ## Indicador de confiabilidade
 
 A Central deve ter um indicador de confiabilidade dos dados, informando quando

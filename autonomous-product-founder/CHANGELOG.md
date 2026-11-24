@@ -3,6 +3,34 @@
 A distribuição oficial passou a ser o catálogo do Tool Foundry na Vercel:
 `https://tool-foundry-seven.vercel.app/skills/`.
 
+## 0.1.0-alpha.8 — 2026-11-24
+
+### Adicionado
+- Phase 4.5 "Adaptive decisioning (Inventário de dados reais)": hierarquia de
+  verdade, ledger de fontes com consentimento/permissão/frescura/retenção e
+  distinção entre métrica operacional e comportamento do usuário.
+- Cartão de regra com 11 campos obrigatórios, incluindo `finalidade`,
+  `métrica de proteção`, `kill_switch`, `opt_out` e `versão`.
+- Limites duros: sem preço por disposição de pagar inferida, sem dados
+  sensíveis ou menores em oferta, sem dark pattern, sem proxy de pagamento.
+- Gate de potência: sem linha de base e sem volume, modo sombra em vez de A/B;
+  `3 usuários em tempo real` e `analytics_query` vazia não são evidência.
+- Procedimento de retirada de consentimento no meio da sessão: reversão de
+  decisões aplicadas, purga de estado, saída do holdout e auditoria mínima.
+- Monitoramento de drift, gatilhos de rollback e status por regra usando a
+  taxonomia existente (`Aprovado` exige execução **e** verificação).
+- Referências `real-data-ingestion.md` e `adaptive-decisioning.md`; regras em
+  growth metrics, financial intelligence e security/privacy.
+
+### Corrigido
+- Testes estáticos passam a exigir os dois novos arquivos, os marcadores da
+  Fase 4.5, 23 referências e a versão `0.1.0-alpha.8` em todas as superfícies.
+
+### Nota de teste
+- Três testes de pressão comportamentais com a alpha.7 **passaram** nos critérios
+  de ética, LGPD, experimento e status. A mudança é endurecimento e
+  padronização de artefato, não uma correção de falha ética inventada.
+
 ## 0.1.0-alpha.7 — 2026-11-24
 
 ### Adicionado

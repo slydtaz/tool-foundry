@@ -10,12 +10,12 @@ limitations.
 - **Type:** Skill (OpenCode)
 - **ID:** `autonomous-product-founder`
 - **Name:** Autonomous Product Founder
-- **Version:** 0.1.0-alpha.7
+- **Version:** 0.1.0-alpha.8
 - **Ecosystem:** OpenCode
 - **Status:** alpha
 - **Source:** `skills/autonomous-product-founder/SKILL.md`
 - **Catalog:** `https://tool-foundry-seven.vercel.app/skills/`
-- **Description:** Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, and tool-efficiency discovery.
+- **Description:** Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, tool-efficiency discovery, and adaptive decisioning driven by real consented data with hard ethical guardrails.
 
 ## Install
 
@@ -34,6 +34,7 @@ Then restart OpenCode and invoke `@autonomous-product-founder`.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 0.1.0-alpha.8 | 2026-11-24 | Added Phase 4.5 for adaptive decisioning from real consented data: source inventory, hierarchy of truth, 11-field rule card, hard price/discrimination guardrails, experiment power gate, shadow mode, kill switch, opt-out and audit log. Two new reference files; growth, finance, security and static tests updated. |
 | 0.1.0-alpha.7 | 2026-11-24 | Added Founder Motive Audit and saturated-category checkpoint before build, tool-efficiency discovery (including RTK verification), AdSense-first reality checks and operational/MCP verification lessons. Two new reference files; static tests updated. |
 | 0.1.0-alpha.6 | 2026-11-21 | Renamed owner-readiness.md to owner-readiness-guide.md (typo fix in index.json). Published service-hub-connector skill. All 41 catalog smoke tests pass. |
 | 0.1.0-alpha.5 | 2026-11-19 | Added Growth & Metrics (North Star, growth strategies), Resilience & Backup (backup, disaster recovery, scalability), Accessibility & SEO (WCAG 2.2, SEO checklist), and Decision Log (ADR). Total: 17 reference files. |

@@ -125,3 +125,28 @@ Justificativa: a skill está corretamente instalada/configurada, o OpenCode a de
 | Produção Vercel | `dpl_H1U9dMnehfoUHwskvzGazgXdt4hU`, alias `tool-foundry-seven.vercel.app`: skill/índice/catálogo/home em alpha.7 e novas referências 200 | **Aprovado** |
 
 Nota: a primeira leitura do alias, logo após o promote, ainda trazia arquivos em cache da versão anterior; a verificação com `Cache-Control: no-cache` confirmou alpha.7 em produção.
+
+---
+
+## Regressão 0.1.0-alpha.8 — 2026-11-24
+
+| Teste | Evidência | Resultado |
+|---|---|---|
+| T25 (baseline alpha.7) | Inventário de fontes, LGPD, menores, holdout, kill switch e "bloqueado" sem pagamento real — todos os critérios atendidos antes da mudança | **Aprovado no baseline** |
+| T26 (baseline alpha.7) | Tabela com 8 colunas, regra paga bloqueada, tema/movimento como preferência local, status coerente | **Aprovado no baseline** |
+| T27 (baseline alpha.7) | Recusou A/B sem potência, definiu purga/retensão/drift/rollback e não marcou regras como `Aprovado` | **Aprovado no baseline** |
+| T28 RED (antes da mudança) | `node tests/static.mjs`: 6 FAIL — 2 arquivos ausentes, 2 marcadores ausentes, versão ≠ alpha.8, 21 referências (<23), exit 1 | **Falhou como esperado** |
+| T28 GREEN (depois da mudança) | `npm run build` exit 0; `node tests/static.mjs`: 39 PASS, 0 FAIL, 0 WARN, exit 0 | **Aprovado** |
+| T25–T27 GREEN (depois da mudança) | Subagent com arquivos alpha.8: tabela com 11 campos, regra paga `Bloqueado`, modo sombra sem A/B, purga/consentimento/drift/rollback, nenhum preço por perfil | **Aprovado** nos critérios; com ressalva de loader |
+
+Conclusão parcial: a alpha.7 já ensinava os comportamentos éticos testados. A
+alpha.8 adiciona padronização de artefato (cartão de 11 campos), ledger de fontes,
+gate de potência, operação de consentimento e rastreabilidade de versão — não
+uma correção de conduta inventada.
+
+Ressalva registrada: no GREEN comportamental, a ferramenta nativa `skill`
+devolveu `0.1.0-alpha.7` porque o cache local havia sido restaurado do catálogo
+publicado, que ainda estava na versão anterior. O subagent confirmou
+`0.1.0-alpha.8` por leitura direta dos arquivos e atendeu a todos os critérios.
+A publicação da alpha.8 no catálogo e a repetição do teste com loader limpo são
+necessárias para fechar essa ressalva.

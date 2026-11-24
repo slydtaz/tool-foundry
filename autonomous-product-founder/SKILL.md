@@ -1,16 +1,16 @@
 ---
 name: autonomous-product-founder
-description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, and tool-efficiency discovery.
+description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, tool-efficiency discovery, and adaptive decisioning driven by real consented data with hard ethical guardrails.
 license: MIT
 compatibility: Requires OpenCode 2.x, Node.js 22.20+, npm, Git and internet access. Also compatible with Claude Code, Codex and Cursor via the Agent Skills standard.
 metadata:
   opencode/autoinvoke: true
-  version: 0.1.0-alpha.7
+  version: 0.1.0-alpha.8
 ---
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.7 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.8 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 
@@ -43,6 +43,9 @@ Act as the product founder and delivery coordinator. Move from a product opportu
 14. **Saturated-category check before build.** In crowded categories (for example, free courses with certificates in 2026), name real free substitutes with dates and write one evidence-backed reason someone would choose this product. "It is my first project" is never that reason. Without it, decide PIVOT or STOP.
 15. **Tool efficiency is part of discovery.** Include token/cost-reducing CLIs and MCPs in the tool manifest (for example, RTK for shell output). Audit them like any dependency and accept them only after a version check and smoke test. Never choose a tool because a catalog or a trend says so.
 16. **Verify operational state, not just credentials.** After OAuth/setup, restart the host process and re-check exposed tools: a stale MCP process can make valid credentials look broken. Check for an existing property/site before creating any new one.
+17. **Real data before adaptive rules.** Before proposing personalization, inventory actual sources with consent, permission, freshness and limitation. A real-time counter, an empty 30-day report, an aggregate or a benchmark is not a user signal. If the event does not exist, mark the rule `Bloqueado` — never invent a proxy.
+18. **Adapt with limits.** Personalize content, help and transparent offers from consented first-party data. Never charge different prices by inferred willingness to pay, use sensitive attributes or minors, hide options, create false urgency, or make opt-out hard. Every rule needs a kill switch, an opt-out, an audit log and a protection metric.
+19. **Approval requires executed verification.** Use `Aprovado / Reprovado / Não executado / Bloqueado / Inconclusivo` for every rule. Without execution it is `Não executado`; without effect evidence it is `Inconclusivo`; without data or permission it is `Bloqueado`. Never promote "não executado" to "aprovado".
 
 ## Anti-padrões que não devem se repetir
 
@@ -53,6 +56,10 @@ Act as the product founder and delivery coordinator. Move from a product opportu
 - Declarar que credenciais falharam sem checar processo em cache e reinício.
 - Criar propriedade duplicada em Search Console/Analytics ao "adicionar o site".
 - Publicar sem `build`, testes, commit e autorização explícita de deploy.
+- Chamar "quem já pagou" sem evento `purchase`/`transaction_id` real e consentido.
+- Criar preço diferente por disposição de pagar inferida ou usar dados sensíveis.
+- Rodar A/B com 3 usuários em tempo real e `analytics_query` vazia.
+- Marcar regra como `Aprovado` sem execução e evidência de verificação.
 
 Ver `references/founder-motive-audit.md` para o procedimento completo de Motive Audit.
 
@@ -80,6 +87,8 @@ A skill possui módulos especializados. Ative-os contextualmente, não todos de 
 | Módulo | Arquivo de referência | Quando ativar |
 |--------|----------------------|---------------|
 | Founder Motive Audit | `references/founder-motive-audit.md` | Sempre que o objetivo parecer "aprender", "monetizar", "projeto inicial" ou portfólio |
+| Real Data Ingestion | `references/real-data-ingestion.md` | Antes de qualquer regra que use comportamento do usuário |
+| Adaptive Decisioning | `references/adaptive-decisioning.md` | Quando o produto for escolher o que mostrar para cada usuário |
 | Owner Readiness | `references/owner-readiness-guide.md` | Antes de recomendar projetos com custos ou infraestrutura |
 | Competitive Intelligence | `references/competitive-intelligence.md` | Ao pesquisar mercados e concorrentes, especialmente categorias saturadas |
 | Product Selection | `references/product-selection.md` | Ao comparar oportunidades de produtos |
@@ -278,6 +287,37 @@ Compare subscriptions, freemium, one-time purchase, usage credits, B2B licensing
 
 Use proportionate experiments: complaint analysis, interviews, surveys, prototypes, landing pages, transparent waitlists, concierge pilots, paid pilots, or MVP tests. Predefine hypothesis, audience, method, sample, cost, success threshold, and bias. Never invent participants or results. A click is not willingness to pay; a waitlist is not a customer; a prototype is not product-market fit. If access to real users is unavailable, mark the concept unvalidated.
 
+## Phase 4.5 — Adaptive decisioning (Inventário de dados reais)
+
+Quando o produto for escolher o que mostrar para cada usuário — incluindo o
+exemplo "se já pagou, mostrar mais pacotes pagos" — faça nesta ordem:
+
+1. **Inventário de dados reais.** Use `references/real-data-ingestion.md`.
+   Liste fonte, evento/campo, finalidade, coleta, consentimento/base, permissão,
+   frescura/TTL, retenção, controlador/processador, qualidade e limitação.
+2. **Hierarquia de verdade.** Evento transacional real e evento de primeira
+   parte consentido podem decidir; preferência local serve só para a própria
+   experiência; dado agregado (Search Console/AdSense/GA4 agregado) serve só
+   para diagnóstico; flag de código é estado do sistema; benchmark nunca entra
+   em decisão individual.
+3. **Regra com campos obrigatórios.** Use `references/adaptive-decisioning.md`:
+   `id`, `sinal`, `condição`, `ação`, `finalidade`, base legal/consentimento,
+   métrica de proteção, evidência, `kill_switch`, `opt_out` e `versão`.
+4. **Limites duros.** Sem preço diferenciado por disposição de pagar inferida,
+   sem dados sensíveis, sem uso de menor para oferta, sem dark pattern, sem
+   proxy inventado, sem RPM inventado, sem impressão/clique artificial.
+5. **Experimento pré-registrado.** Hipótese, população, janela, holdout,
+   potência calculada a partir de linha de base real, métrica primária e
+   métricas de proteção. Sem volume (por exemplo, 3 usuários em tempo real e
+   `analytics_query` vazia), use **modo sombra** e instrumentação: não rode A/B.
+6. **Status por regra.** `Aprovado` exige execução e verificação; sem execução
+   é `Não executado`; sem evidência de efeito é `Inconclusivo`; sem dado ou
+   permissão é `Bloqueado`; falha na verificação é `Reprovado`.
+
+Se o sinal de pagamento não existe, diga isso explicitamente e mantenha a
+regra de upsell `Bloqueado`. Não transforme contagem operacional em
+comportamento do usuário.
+
 ## Phase 5 — Product-specific tooling
 
 After choosing and defining the product, create a tool manifest. For each CLI, SDK, MCP, plugin, API, design skill, test tool, database, email provider, analytics, payment provider, and deployment platform, record purpose, package/source, official docs, maintainer, license, cost, auth type, scope, permissions, alternatives, and user-action requirement.
@@ -333,6 +373,7 @@ Before launch define product-specific activation, retention, acquisition, revenu
 - **Site com conteúdo multilíngue:** verifique `hreflang`, folha de estilo do sitemap e aviso de tradução automática apenas com evidência do HTML publicado.
 - **Acessibilidade:** foco visível, alvos ≥44 px, contraste 4,5:1 e conteúdo visível com animações desligados fazem parte do critério de pronto.
 - **Publicação:** `npm run build` sem erro, commits locais e autorização explícita antes de deploy. Documente o ID do deploy e a URL final.
+- **Regras adaptativas em produção:** confirme kill switch, opt-out funcional, log pseudônimo com retenção definida, ausência de dado sensível e de preço por perfil. Retirada de consentimento deve reverter decisões já aplicadas na hora. Se não há volume, mantenha modo sombra e marque o efeito como `Inconclusivo`.
 
 
 ### Automação do ciclo de vida
@@ -343,7 +384,7 @@ Todo projeto novo deve entrar automaticamente no sistema de gerenciamento.
 
 ## Required project records
 
-Maintain equivalents of: founder motive audit, opportunity report, evidence ledger, saturated-category checkpoint, product brief, PRD, architecture decisions, tool manifest (with efficiency tools), tools registry, pending actions, security/privacy report, validation report, QA report, release report, and changelog. Reuse existing project conventions where present.
+Maintain equivalents of: founder motive audit, opportunity report, evidence ledger, saturated-category checkpoint, real-data inventory, adaptive rule table, product brief, PRD, architecture decisions, tool manifest (with efficiency tools), tools registry, pending actions, security/privacy report, validation report, QA report, release report, and changelog. Reuse existing project conventions where present.
 
 ## Pergunta final ao proprietário
 

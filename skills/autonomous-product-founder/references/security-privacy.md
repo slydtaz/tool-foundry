@@ -16,6 +16,23 @@
 - Considere LGPD e requisitos legais aplicáveis.
 - Não use métricas ou dados fictícios para preencher painéis.
 
+## Decisão automatizada e consentimento
+
+Toda regra que muda a experiência com dados pessoais exige avaliação de
+finalidade, base legal, transparência, revisão humana quando cabível,
+opt-out e exclusão. Trate LGPD, incluindo direitos ligados a decisões
+automatizadas, e requisitos de menores quando o público inclui adolescentes.
+
+- Use ID pseudônimo no log de decisão; nunca registre e-mail, telefone,
+  endereço, segredo ou dado sensível.
+- Defina retenção do log antes de ativar a regra. Se o prazo não existir,
+  marque como desconhecido e escale — não invente prazo.
+- Retirada de consentimento no meio da sessão: parar a regra na hora, desfazer
+  decisões já aplicadas, purgar estado temporário e derivados, remover o
+  usuário do holdout e manter só a auditoria mínima permitida.
+- Monitore drift e tenha kill switch com retorno imediato ao padrão.
+- Detalhes em `adaptive-decisioning.md` e `real-data-ingestion.md`.
+
 ## Indicador de confiabilidade dos dados
 
 A Central deve ter um indicador de confiabilidade, informando:

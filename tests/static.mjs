@@ -25,6 +25,8 @@ for (const file of [
   'skills/autonomous-product-founder/references/tool-types.md',
   'skills/autonomous-product-founder/references/founder-motive-audit.md',
   'skills/autonomous-product-founder/references/tool-efficiency.md',
+  'skills/autonomous-product-founder/references/real-data-ingestion.md',
+  'skills/autonomous-product-founder/references/adaptive-decisioning.md',
   'schemas/tool-entry.schema.json',
   'prompts/tool-builder-lifecycle.md',
   'templates/repository-layout.md',
@@ -65,6 +67,8 @@ for (const marker of [
   'Checkpoint obrigatório: categoria saturada',
   'Eficiência de ferramentas',
   'Verificação operacional',
+  'Adaptive decisioning',
+  'Inventário de dados reais',
 ]) {
   skill.includes(marker)
     ? pass(`SKILL.md contains: ${marker}`)
@@ -80,9 +84,9 @@ const version = tool?.version;
 version === entry?.version
   ? pass('catalog and index versions agree', version)
   : fail('catalog and index versions agree', `${version} != ${entry?.version}`);
-skill.includes(`0.1.0-alpha.7`)
+skill.includes(`0.1.0-alpha.8`)
   ? pass('SKILL.md declares current version')
-  : warn('SKILL.md declares current version');
+  : fail('SKILL.md declares current version (expected 0.1.0-alpha.8)');
 
 // 5. No legacy origin
 const textFiles = [];
@@ -128,9 +132,9 @@ installHtml.includes('https://tool-foundry-seven.vercel.app/skills/')
 const refsDir = join(root, 'skills/autonomous-product-founder/references');
 if (existsSync(refsDir)) {
   const refFiles = readdirSync(refsDir).filter(f => f.endsWith('.md'));
-  refFiles.length >= 21
+  refFiles.length >= 23
     ? pass('references directory has ' + refFiles.length + ' files')
-    : fail('references directory has ' + refFiles.length + ' files (expected >= 21)');
+    : fail('references directory has ' + refFiles.length + ' files (expected >= 23)');
 } else {
   fail('references directory missing');
 }
