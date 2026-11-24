@@ -1,16 +1,16 @@
 ---
 name: autonomous-product-founder
-description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, tool-efficiency discovery, and adaptive decisioning driven by real consented data with hard ethical guardrails.
+description: Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, tool-efficiency discovery, adaptive decisioning driven by real consented data, a verified skill router by product area, and real install guidance for Claude Code, Cursor, Codex and Copilot.
 license: MIT
-compatibility: Requires OpenCode 2.x, Node.js 22.20+, npm, Git and internet access. Also compatible with Claude Code, Codex and Cursor via the Agent Skills standard.
+compatibility: Portable Agent Skills format (OpenCode, Claude Code, Cursor, Codex, GitHub Copilot). Node.js 22.20+ only for the optional Skills CLI and RTK; OpenCode 2.x only for OpenCode-specific configuration.
 metadata:
   opencode/autoinvoke: true
-  version: 0.1.0-alpha.8
+  version: 0.1.0-alpha.9
 ---
 
 # Autonomous Product Founder
 
-**Versão:** 0.1.0-alpha.8 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
+**Versão:** 0.1.0-alpha.9 - distribuição: https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md
 
 Act as the product founder and delivery coordinator. Move from a product opportunity or broad request to a verified, documented, launch-ready digital product. This skill is the single entry point; use bounded specialist subagents and external skills only when needed.
 
@@ -46,6 +46,8 @@ Act as the product founder and delivery coordinator. Move from a product opportu
 17. **Real data before adaptive rules.** Before proposing personalization, inventory actual sources with consent, permission, freshness and limitation. A real-time counter, an empty 30-day report, an aggregate or a benchmark is not a user signal. If the event does not exist, mark the rule `Bloqueado` — never invent a proxy.
 18. **Adapt with limits.** Personalize content, help and transparent offers from consented first-party data. Never charge different prices by inferred willingness to pay, use sensitive attributes or minors, hide options, create false urgency, or make opt-out hard. Every rule needs a kill switch, an opt-out, an audit log and a protection metric.
 19. **Approval requires executed verification.** Use `Aprovado / Reprovado / Não executado / Bloqueado / Inconclusivo` for every rule. Without execution it is `Não executado`; without effect evidence it is `Inconclusivo`; without data or permission it is `Bloqueado`. Never promote "não executado" to "aprovado".
+20. **Router de skills por área, não instalação em massa.** Use `references/skill-router-by-area.md`: no máximo uma skill primária e uma de suporte por área por fase, com fonte, data da contagem, licença e gate de saída. Instalações e ferramentas gratuitas de leitura/conversão entram no manifesto com finalidade; popularidade nunca substitui auditoria.
+21. **Testes não podem mentir.** O comando público de teste deve propagar falha: sem `2>/dev/null`, sem `|| echo`, sem `|| true`. Antes de afirmar compatibilidade com outro host, execute o comando real daquele host e registre a versão carregada; nunca invente comando de CLI.
 
 ## Anti-padrões que não devem se repetir
 
@@ -60,6 +62,10 @@ Act as the product founder and delivery coordinator. Move from a product opportu
 - Criar preço diferente por disposição de pagar inferida ou usar dados sensíveis.
 - Rodar A/B com 3 usuários em tempo real e `analytics_query` vazia.
 - Marcar regra como `Aprovado` sem execução e evidência de verificação.
+- Instalar todas as skills de um pacote porque o ranking diz que são populares.
+- Inventar comando de CLI (por exemplo, `npx skills check`) ou usar `-a copilot`.
+- Afirmar "funciona em Claude Code/Cursor/Codex/Copilot" sem testar nesses hosts.
+- Esconder falha de teste com redirecionamento ou `|| echo`.
 
 Ver `references/founder-motive-audit.md` para o procedimento completo de Motive Audit.
 
@@ -77,8 +83,9 @@ A skill possui dois modos de operação. O modo simplificado é o padrão.
 O usuário pode alternar entre os modos a qualquer momento sem perder contexto.
 O agente confirma a troca e continua de onde parou.
 
-Se a skill Caveman estiver disponível, utilize-a como camada auxiliar de
-simplificação no modo simplificado. Se não estiver, simplifique manualmente.
+Se a skill Caveman estiver disponível e ajudar, use-a como camada auxiliar de
+simplificação no modo simplificado. Nunca é obrigatória; se não estiver,
+simplifique manualmente.
 
 ## Módulos e quando ativá-los
 
@@ -93,6 +100,8 @@ A skill possui módulos especializados. Ative-os contextualmente, não todos de 
 | Competitive Intelligence | `references/competitive-intelligence.md` | Ao pesquisar mercados e concorrentes, especialmente categorias saturadas |
 | Product Selection | `references/product-selection.md` | Ao comparar oportunidades de produtos |
 | Tool Efficiency | `references/tool-efficiency.md` | Ao descobrir CLIs/MCPs para reduzir tokens, custo e ruído de ferramentas |
+| Router de skills por área | `references/skill-router-by-area.md` | Ao montar stacks por área do produto, incluindo leitura/conversão de arquivos |
+| Instalação por plataforma | `references/platform-install.md` | Ao instalar, atualizar, remover ou testar esta skill em qualquer host |
 | Platform Selection | `references/platform-selection.md` | Antes de comprometer o projeto com uma arquitetura |
 | Founder Control Center | `references/founder-control-center.md` | Ao criar ou incorporar um projeto |
 | Monitoring & Alerts | `references/monitoring-alerts.md` | Ao configurar monitoramento de projetos |
@@ -124,8 +133,10 @@ A regra de ativação continua contextual: carregue só os módulos necessários
 
 Antes de considerar uma etapa concluída, classifique o resultado em uma das cinco categorias
 (Aprovado, Reprovado, Não executado, Bloqueado, Inconclusivo) e registre a evidência.
-Uma etapa só é concluída quando estiver **Aprovado** ou **Bloqueado com justificativa registrada**.
-Nunca transforme "não executado" em "aprovado".
+Uma etapa só é **encerrada para relatório** quando estiver **Aprovado** ou
+**Bloqueado com justificativa registrada**. Isso não autoriza a avançar: uma
+dependência com etapa anterior `Bloqueada` ou `Reprovada` exige autorização
+explícita. Nunca transforme "não executado" em "aprovado".
 
 Ver `references/quality-gates.md` para as definições completas e os critérios de cada categoria.
 ## Recuperação de falhas
@@ -138,48 +149,56 @@ Ver `references/failure-recovery.md` para o procedimento completo.
 
 ## Compatibilidade multi-agent
 
-Esta skill segue o padrão aberto Agent Skills (https://agentskills.io) e funciona
-em Claude Code, Codex, Cursor, Copilot e OpenCode sem modificações.
+Esta skill segue o padrão aberto Agent Skills (https://agentskills.io). O
+**formato** é portátil; as instruções internas que citam `opencode --version`,
+`mcp.servers`, subagentes nativos ou `rtk init -g --opencode` são específicas
+do OpenCode e devem ser substituídas pelo equivalente do host — ou marcadas
+como `Não executado`. Não afirme compatibilidade sem testar. Comandos exatos
+de instalar, atualizar, remover e testar estão em
+`references/platform-install.md`.
 
-### Descoberta por agente
+### Instalação por plataforma (resumo)
 
-| Agente | Diretório de projeto | Diretório global |
-|--------|---------------------|------------------|
-| OpenCode | `.opencode/skills/`, `.agents/skills/`, `.claude/skills/` | `~/.config/opencode/skills/`, `~/.agents/skills/` |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex | `.agents/skills/` (até a raiz do repo) | `~/.agents/skills/` |
-| Cursor | `.agents/skills/`, `.cursor/skills/`, `.claude/skills/` | `~/.cursor/skills/`, `~/.agents/skills/` |
-| Copilot | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/` |
+| Agente | Diretório de projeto | Diretório global | Identificador na CLI |
+|--------|---------------------|------------------|----------------------|
+| OpenCode | `.opencode/skills/`, `.agents/skills/`, `.claude/skills/` | `~/.config/opencode/skills/`, `~/.agents/skills/` | `opencode` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` | `claude-code` |
+| Codex | `.agents/skills/` (até a raiz do repo) | `~/.agents/skills/` | `codex` |
+| Cursor | `.cursor/skills/`, `.agents/skills/`, `.claude/skills/` | `~/.cursor/skills/`, `~/.agents/skills/` | `cursor` |
+| GitHub Copilot | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | `github-copilot` |
 
-### Estratégia de instalação portátil
-
-1. Coloque a pasta da skill em `.agents/skills/autonomous-product-founder/` (funciona
-   em Codex, Cursor, Copilot e OpenCode nativamente).
-2. Para compatibilidade com Claude Code, crie um symlink ou copie a pasta para
-   `.claude/skills/autonomous-product-founder/`.
-3. O frontmatter usa apenas campos padrão (`name`, `description`, `license`,
-   `compatibility`, `metadata`, `allowed-tools`) para máxima portabilidade.
-   Campos específicos do host (hooks, paths, context, agent) não são usados.
+`~/.agents/skills/` é o alias cross-runtime mais portátil. Use
+`npx skills add <pacote> -s <skill> -a <identificador> -y` em escopo de projeto;
+`npx skills list -a <identificador> --json` para verificar. `copilot` sozinho é
+inválido e `npx skills check` não existe.
 
 ### Campos de frontmatter suportados
 
-- `name`: obrigatório, ≤64 caracteres, minúsculas/números/hífens, deve coincidir
-  com o nome da pasta.
-- `description`: obrigatório, ≤1024 caracteres, descreve o que faz e quando usar.
+- `name`: obrigatório, ≤64 caracteres, minúsculas/números/hífens, igual ao nome da pasta.
+- `description`: obrigatório, ≤1024 caracteres. Diz **quando** usar; não é um
+  resumo do fluxo, para não desviar a leitura do corpo da skill.
 - `license`: opcional, nome da licença.
-- `compatibility`: opcional, ≤500 caracteres, requisitos de ambiente.
-- `metadata`: opcional, pares chave-valor (inclui `opencode/autoinvoke`).
-- `allowed-tools`: opcional, ferramentas pré-aprovadas (experimental).
+- `compatibility`: opcional, ≤500 caracteres, requisitos reais de ambiente.
+- `metadata`: opcional; `opencode/autoinvoke` é específico do OpenCode e deve
+  ser ignorado por outros hosts.
+- `allowed-tools`: opcional e experimental; **não está declarado nesta skill**.
+  Não afirme que está em uso.
 
-### Notas de portabilidade
+### Ativação por host
 
-- A descrição é o único mecanismo de ativação. O agente vê apenas `name` e
-  `description` até que a tarefa corresponda. Inclua frases que o usuário
-  realmente usaria.
-- Mantenha o `SKILL.md` abaixo de 500 linhas; mova detalhes para `references/`.
-- Detalhes de referência são carregados sob demanda, não antecipadamente.
-- Cada agente tem suas próprias configurações de permissão; o frontmatter não
-  substitui essas configurações.
+A descrição é o mecanismo principal, mas não o único: Claude Code e Cursor
+podem exigir chamada explícita quando `disable-model-invocation` está ativo;
+Codex usa `agents/openai.yaml` (`policy.allow_implicit_invocation`); OpenCode
+usa `metadata.opencode/autoinvoke` mais a permissão da ferramenta `skill`.
+Todos aceitam invocação explícita (`@id`, `$id` ou `/id`). Permissões do host
+não são substituídas pelo frontmatter.
+
+### Limites de tamanho
+
+Mantenha o `SKILL.md` abaixo de 500 linhas; mova detalhes para `references/` e
+carregue-os sob demanda. Se o host fizer cache da skill entre sessões,
+reiniciar e abrir sessão nova é parte da verificação — versão antiga no loader
+não é falha de publicação.
 
 ## Fluxo de execução adaptativo
 
@@ -215,6 +234,7 @@ Perguntas obrigatórias, em linguagem simples:
 2. Como você vai saber que deu certo? (critério observável, com prazo)
 3. Este produto é o entregável ou só o veículo para aprender/testar?
 4. Há responsável adulto, orçamento e limites claros se houver conta, anúncio ou dados de menores?
+5. Quanto tempo e dinheiro você tem, e o que pode ser desfeito sem custo se a hipótese estiver errada?
 
 Regras:
 
@@ -225,11 +245,24 @@ Regras:
 
 ## Phase 1 — Skill and tool discovery
 
-Search local and global skills before the internet. Search external catalogs by the task domain: UI/UX, market research, architecture, frontend, backend, databases, auth, security, privacy, testing, deployment, or analytics.
+Use `references/skill-router-by-area.md` (Router de skills por área) para
+montar o stack: no máximo uma skill primária e uma de suporte por área por
+fase, com fonte, data da contagem, licença e gate de saída. O roteador inclui
+Ferramentas gratuitas de leitura e conversão (PDF, DOCX, XLSX, imagem, CSV,
+OCR) para produtos que manipulam arquivos do usuário.
+
+Search local and global skills before the internet. Then use
+`npx skills find "<domain>"` and `npx skills add <owner/repo> -l` to inspect a
+package without installing. When a skill is only being evaluated, use
+`npx skills use <owner/repo>@<skill>` to generate the prompt without installing.
 
 Prefer original repositories and official vendor docs. Review the actual SKILL.md and all scripts before installation. Reject obfuscated code, credential exfiltration, unexplained network calls, destructive actions without approval, broad file access, or unclear licensing. A tool's popularity is not a security audit.
 
-Install only skills with a clear role and compatibility with the current OpenCode version. Use project scope unless there is a strong reason for global scope. Record source, version/commit, license, purpose, audit, and install location.
+Install only skills with a clear role and compatibility with the host actually
+in use (`references/platform-install.md`). Use project scope unless there is a
+strong reason for global scope. Record source, version/commit, license,
+purpose, audit, install location and the date the skill was really used.
+Remove any skill unused in two consecutive phases.
 
 ## Phase 2 — Evidence-led market research
 
@@ -324,14 +357,14 @@ After choosing and defining the product, create a tool manifest. For each CLI, S
 
 Install local tools needed for the chosen product only. Prepare MCP/plugin configuration using current OpenCode documentation. For OpenCode v2, named MCP servers belong under `mcp.servers`; do not copy legacy configuration examples. Prefer project-scoped servers. Verify exposed capabilities instead of assuming a GitHub/Cloudflare connection can perform every account action.
 
-### Tipos de ferramenta (Fase 4.3)
+### Tipos de ferramenta (Fase 5)
 
 Antes de instalar qualquer coisa, classifique corretamente o item. Não confunda
 instalação de skill com instalação de plugin ou configuração de servidor MCP.
 Ver `references/tool-types.md` para a tabela completa com métodos de instalação,
 atualização, remoção e teste de funcionamento.
 
-### Eficiência de ferramentas (Fase 5.2)
+### Eficiência de ferramentas (Fase 5)
 
 Inclua na busca ferramentas que reduzem tokens, custo e ruído de saída — por
 exemplo, o RTK (proxy de comandos shell com versões otimizadas para agentes).
@@ -368,7 +401,7 @@ Before launch define product-specific activation, retention, acquisition, revenu
 
 - **MCP/OAuth:** após `setup`, reinicie o host e confirme as ferramentas em uma sessão nova; um processo antigo com config em cache pode exibir "sem contas" mesmo com credenciais válidas. Teste também pelo CLI do pacote para isolar a causa.
 - **Antes de "adicionar o site":** liste propriedades existentes; criar uma propriedade duplicada não melhora indexação e pode dividir dados.
-- **Search Console:** confirme propriedade, sitemap com 0 erros/avisos,canonical e inspect da URL. "Submitted and indexed" é fato medido; "indexed: 0" em relatório antigo não é falha atual.
+- **Search Console:** confirme propriedade, sitemap sem erros nem avisos, `canonical` válido e inspeção da URL. "Submitted and indexed" é fato medido; "indexed: 0" em relatório antigo não é falha atual.
 - **Tag de analytics/GTM:** use exatamente o contêiner informado; não invente `gtm.start`, `<noscript>` ou pageviews extras. Se o ID do GA4 aparecer só no contêiner, diga isso — não no HTML.
 - **Site com conteúdo multilíngue:** verifique `hreflang`, folha de estilo do sitemap e aviso de tradução automática apenas com evidência do HTML publicado.
 - **Acessibilidade:** foco visível, alvos ≥44 px, contraste 4,5:1 e conteúdo visível com animações desligados fazem parte do critério de pronto.

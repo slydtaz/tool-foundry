@@ -27,6 +27,8 @@ for (const file of [
   'skills/autonomous-product-founder/references/tool-efficiency.md',
   'skills/autonomous-product-founder/references/real-data-ingestion.md',
   'skills/autonomous-product-founder/references/adaptive-decisioning.md',
+  'skills/autonomous-product-founder/references/skill-router-by-area.md',
+  'skills/autonomous-product-founder/references/platform-install.md',
   'schemas/tool-entry.schema.json',
   'prompts/tool-builder-lifecycle.md',
   'templates/repository-layout.md',
@@ -81,6 +83,34 @@ for (const marker of [
     ? pass(`SKILL.md contains: ${marker}`)
     : fail(`SKILL.md missing: ${marker}`);
 }
+
+// 3c. Router, portability and no stale phase labels
+for (const marker of [
+  'Router de skills por área',
+  'Ferramentas gratuitas de leitura',
+  'Instalação por plataforma',
+]) {
+  skill.includes(marker)
+    ? pass(`SKILL.md contains: ${marker}`)
+    : fail(`SKILL.md missing: ${marker}`);
+}
+for (const stale of ['Fase 4.3', 'Fase 5.2', 'avisos,canonical']) {
+  skill.includes(stale)
+    ? fail(`SKILL.md still contains stale text: ${stale}`)
+    : pass(`SKILL.md free of stale text: ${stale}`);
+}
+const platformPath = join(root, 'skills/autonomous-product-founder/references/platform-install.md');
+const platformDoc = existsSync(platformPath) ? readFileSync(platformPath, 'utf8') : '';
+platformDoc.includes('github-copilot')
+  ? pass('platform guide uses valid copilot agent id')
+  : fail('platform guide uses valid copilot agent id');
+const inventedCheck = /^\s*npx skills check\s*$/m.test(platformDoc);
+!inventedCheck && /não existe/i.test(platformDoc)
+  ? pass('platform guide warns that skills check does not exist')
+  : fail('platform guide warns that skills check does not exist');
+!platformDoc.includes('-a copilot')
+  ? pass('platform guide rejects invalid -a copilot')
+  : fail('platform guide rejects invalid -a copilot');
 
 // 4. Versions agree
 const tools = JSON.parse(read('catalog/tools.json'));
