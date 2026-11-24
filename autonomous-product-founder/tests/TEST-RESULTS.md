@@ -45,17 +45,35 @@ config de MCP/OAuth (`loadConfig()` em cache).
 | Router e portabilidade — baseline independente | Subagente inventou `npx skills check` e não trouxe skills reais de conversão apesar de existirem no ranking | **Reprovado** no baseline; corrigido nos módulos |
 | Revisão completa — alpha.8 | 26 achados; crítico: harness falso-verde; veredito `REPROVADA` para a distribuição rotulada alpha.8 | **Reprovado**; corrigido na alpha.9 |
 | Referências finas — RED | 22 FAIL: 8 módulos sem critério/registro, IDs de cliente, docs de teste antigos, versões divergentes | **Falhou como esperado** |
-| Referências finas — GREEN | preenchido na Task 3; resultado a registrar abaixo | **Pendente** |
+| Referências finas — GREEN | 8 módulos com `## Critério de saída` e `## Registro`; IDs de cliente substituídos; 3 cópias sincronizadas byte a byte | **Aprovado** |
+| Integridade das cópias — RED | 15 arquivos divergentes entre fonte, `public/skills/` e `skills/` | **Falhou como esperado** |
+| Smoke test legível | `pwsh -File validate-static.ps1`: 8 PASS, 0 FAIL, 0 WARN | **Aprovado** |
+| Build e estático finais | `npm run build` exit 0; `npm run test:static`: **74 PASS, 0 FAIL, 0 WARN**, exit 0 | **Aprovado** |
+| T29 — harness honesto | Leitura direta: `package.json:11` sem máscara; `static.mjs` com `process.exit(1)` quando há FAIL | **Aprovado** |
+| T30 — router por área | Leitura direta: 1 primária + 1 suporte, fonte/data/licença/gate, 15 ferramentas gratuitas com licença, nenhuma instalação | **Aprovado** |
+| T31 — portabilidade | Roteiro completo e IDs válidos, mas sem hosts Claude/Cursor/Codex/Copilot acessíveis nesta sessão | **Não executado** |
+| T32 — referências finas | 8/8 com os dois headings; 0 ocorrências de IDs de cliente em `references/` | **Aprovado** |
+| Auditoria das contagens | Leaderboard skills.sh relido ao vivo em 2026-11-24: valores divergentes corrigidos; sem fonte confirmation → `n/d` | **Aprovado** |
 
 ### Fechamento da rodada
 
-A tabela acima será completada com a saída final de `npm run build &&
-npm run test:static`, o resultado do teste de pressão T29–T32 e os IDs de
-deploy do preview e da produção. Enquanto isso, o estado da rodada é
-**Inconclusivo** — não `Aprovado`.
+O harness público agora propaga falha: o check que exige
+`"test:static": "node tests/static.mjs"` impede o falso-verde que levou a
+alpha.8 a ser reprovada na revisão independente. O comando com FAIL artificial
+(`node -e "process.exit(1)"`) foi confirmado com exit 1.
+
+Veredito da rodada: **Aprovado** para o pacote documentado e verificado em
+disco/preview. T31 segue `Não executado`; não é aprovado por inferência. A
+revisão independente da alpha.8, que era `REPROVADA`, foi endereçada nos 26
+achados tratados nesta rodada.
 
 ## 4. Publicação
 
-Registrar aqui, após o deploy: ID do preview, HTTP de SKILL/índice/catálogo/
-home com cache-buster, ID do promote e verificação final em produção. Nenhum
-push ao GitHub foi feito; nenhuma conta, domínio ou cobrança foi criada.
+| Verificação | Evidência | Resultado |
+|---|---|---|
+| Commit local | `f9b28a2 docs: close review gaps and release 0.1.0-alpha.9` (sem push) | **Aprovado** |
+| Preview Vercel | `dpl_CXuu4YPiS72QXGZrre6ihtW7sNvw`, `https://tool-foundry-mumwu4557-slydtx.vercel.app` | **Aprovado** |
+| Preview — conteúdo | SKILL, índice, catálogo e home em `0.1.0-alpha.9` (HTTP 200, cache-buster); duas referências novas HTTP 200; marcadores do router e da instalação presentes | **Aprovado** |
+| Produção | a registrar após o `vercel promote` | **Pendente** |
+
+Nenhuma conta, domínio ou cobrança foi criada. Nenhum push ao GitHub foi feito.
