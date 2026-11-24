@@ -35,6 +35,13 @@ for (const file of [
   existsSync(join(root, file)) ? pass(`file exists: ${file}`) : fail(`file missing: ${file}`);
 }
 
+// 1b. The public test command must propagate failures (no silent green)
+const packageJson = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
+const staticScript = packageJson.scripts?.['test:static'] ?? '';
+staticScript === 'node tests/static.mjs'
+  ? pass('test:static propagates failures')
+  : fail('test:static propagates failures', JSON.stringify(staticScript));
+
 // 2. JSON parses
 for (const file of ['catalog/tools.json', 'skills/index.json', 'schemas/tool-entry.schema.json']) {
   try {

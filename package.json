@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint --ext .js,.ts,.html . 2>/dev/null || true",
-    "test:static": "node tests/static.mjs 2>/dev/null || echo 'static tests not implemented'"
+    "lint": "node --check tests/static.mjs",
+    "test:static": "node tests/static.mjs"
   },
   "dependencies": {},
   "devDependencies": {
