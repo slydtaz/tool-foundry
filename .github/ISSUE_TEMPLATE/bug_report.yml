@@ -1,4 +1,4 @@
-﻿name: Relatar bug
+name: Relatar bug
 description: Reporte um comportamento incorreto em tool-foundry
 title: "[bug]: "
 labels: ["bug"]

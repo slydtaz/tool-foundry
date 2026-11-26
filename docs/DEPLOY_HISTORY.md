@@ -1,13 +1,17 @@
-﻿# HistÃ³rico de deploy â€” tool-foundry
+# Histórico de deploy — tool-foundry
 
 Fonte: metadados retornados por `vercel list tool-foundry --json` em 2026-11-26.
 
-Fonte editÃ¡vel recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code workspace\Biblioteca de ferramentas completas`.
+Fonte editável recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code workspace\Biblioteca de ferramentas completas`.
 
 | URL | target | SHA | message/intent | date | source |
 |---|---|---|---|---|---|
-| tool-foundry-7twvoi9dy-slydtx.vercel.app | preview | â€” | â€” | 2026-11-25 | Vercel deploy metadata |
-| tool-foundry-fpmkyrgjd-slydtx.vercel.app | preview | â€” | â€” | 2026-11-25 | Vercel deploy metadata |
+| tool-foundry-m5dqe6ufm-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
+| tool-foundry-dcsqnn7n4-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
+| tool-foundry-n2zxl1jt4-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
+| tool-foundry-9571siygi-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
+| tool-foundry-7twvoi9dy-slydtx.vercel.app | preview | — | — | 2026-11-25 | Vercel deploy metadata |
+| tool-foundry-fpmkyrgjd-slydtx.vercel.app | preview | — | — | 2026-11-25 | Vercel deploy metadata |
 | tool-foundry-3s14ednfk-slydtx.vercel.app | production | 01e6ce1e0d6a184717896055e0503a2cd1a1ed7d | docs: record alpha.9 stress test and verified install counts | 2026-11-24 | Vercel deploy metadata |
 | tool-foundry-95y0c6ufh-slydtx.vercel.app | preview | 01e6ce1e0d6a184717896055e0503a2cd1a1ed7d | docs: record alpha.9 stress test and verified install counts | 2026-11-24 | Vercel deploy metadata |
 | tool-foundry-mumwu4557-slydtx.vercel.app | preview | f9b28a2797c3c60e4e084f1380c992553aa44076 | docs: close review gaps and release 0.1.0-alpha.9 | 2026-11-24 | Vercel deploy metadata |
@@ -17,14 +21,10 @@ Fonte editÃ¡vel recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code wor
 | tool-foundry-ln5h7m526-slydtx.vercel.app | preview | ac8fc4a5241a3c811387baec2aa9b2ce5a131fcf | chore: cleanup temp scripts | 2026-11-24 | Vercel deploy metadata |
 | tool-foundry-f307u72rr-slydtx.vercel.app | production | cd1131aaaa6c2250a18ce1b1fc81930f8b830170 | chore: remove modern-web-guidance from Tool Foundry library (not our skill) | 2026-11-23 | Vercel deploy metadata |
 | tool-foundry-r6wlhcaiy-slydtx.vercel.app | preview | cd1131aaaa6c2250a18ce1b1fc81930f8b830170 | chore: remove modern-web-guidance from Tool Foundry library (not our skill) | 2026-11-23 | Vercel deploy metadata |
-| tool-foundry-7rv65702y-slydtx.vercel.app | production | df2f7d4b65296369e4093ab510c33dcd1c082260 | feat: add Modern Web Guidance as primary specialist in design-excellence, update integration catalog | 2026-11-22 | Vercel deploy metadata |
-| tool-foundry-gwrl6kjpf-slydtx.vercel.app | preview | df2f7d4b65296369e4093ab510c33dcd1c082260 | feat: add Modern Web Guidance as primary specialist in design-excellence, update integration catalog | 2026-11-22 | Vercel deploy metadata |
-| tool-foundry-ksi3mmllr-slydtx.vercel.app | production | 82d39095e6b5df1bc7983dd954e3c669457afa1a | feat: install and publish modern-web-guidance skill, add as primary in design-excellence | 2026-11-22 | Vercel deploy metadata |
-| tool-foundry-yuefc1k6c-slydtx.vercel.app | preview | 82d39095e6b5df1bc7983dd954e3c669457afa1a | feat: install and publish modern-web-guidance skill, add as primary in design-excellence | 2026-11-22 | Vercel deploy metadata |
 
-## InterpretaÃ§Ã£o
+## Interpretação
 
-- `target: production` indica deploy promovido para produÃ§Ã£o; demais linhas sÃ£o previews.
-- SHA vazio ou `â€”` significa que os metadados nÃ£o registraram um commit do GitHub.
-- `intent` aparece quando o deploy foi criado sem integraÃ§Ã£o Git.
-- `gitDirty: 1` nos metadados significa que o SHA nÃ£o representa uma Ã¡rvore limpa.
+- `target: production` indica deploy promovido para produção; demais linhas são previews.
+- SHA vazio ou `—` significa que os metadados não registraram um commit do GitHub.
+- `intent` aparece quando o deploy foi criado sem integração Git.
+- `gitDirty: 1` nos metadados significa que o SHA não representa uma árvore limpa.
