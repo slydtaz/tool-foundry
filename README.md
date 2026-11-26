@@ -2,7 +2,7 @@
 
 Projeto Vercel no time slydtx, conectado ao repositório GitHub slydtaz conforme documentado aqui.
 
-- Projeto Vercel: `tool-foundry` ($(@{projectName=tool-foundry; projectId=prj_QoEa5BuMG6Hs2d1i7BqYSCaGHMQE; localPath=C:\Users\MARY\OneDrive\Desktop\agents code workspace\Biblioteca de ferramentas completas; gitRepo=slydtaz/tool-foundry; gitBranch=main; headSha=a0c2290cd5d09d765bc1678f391c5a74cf1ef357; vercelShas=System.Object[]; framework=vite; productionUrl=https://tool-foundry-3s14ednfk-slydtx.vercel.app}.projectId))
+- Projeto Vercel: `tool-foundry` (prj_QoEa5BuMG6Hs2d1i7BqYSCaGHMQE)
 - Framework: vite
 - URL de produção: https://tool-foundry-3s14ednfk-slydtx.vercel.app
 - Repositório: slydtaz/tool-foundry

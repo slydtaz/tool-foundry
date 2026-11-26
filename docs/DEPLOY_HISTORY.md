@@ -6,6 +6,7 @@ Fonte editável recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code works
 
 | URL | target | SHA | message/intent | date | source |
 |---|---|---|---|---|---|
+| tool-foundry-jg86yad49-slydtx.vercel.app | production | 21ec664706219847041e29691cad725d3e5097f4 | docs: add wiki, deploy history, issue templates and recovered source | 2026-11-26 | Vercel deploy metadata |
 | tool-foundry-m5dqe6ufm-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
 | tool-foundry-dcsqnn7n4-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
 | tool-foundry-n2zxl1jt4-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
@@ -20,7 +21,6 @@ Fonte editável recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code works
 | tool-foundry-2vt1bm80s-slydtx.vercel.app | production | ac8fc4a5241a3c811387baec2aa9b2ce5a131fcf | chore: cleanup temp scripts | 2026-11-24 | Vercel deploy metadata |
 | tool-foundry-ln5h7m526-slydtx.vercel.app | preview | ac8fc4a5241a3c811387baec2aa9b2ce5a131fcf | chore: cleanup temp scripts | 2026-11-24 | Vercel deploy metadata |
 | tool-foundry-f307u72rr-slydtx.vercel.app | production | cd1131aaaa6c2250a18ce1b1fc81930f8b830170 | chore: remove modern-web-guidance from Tool Foundry library (not our skill) | 2026-11-23 | Vercel deploy metadata |
-| tool-foundry-r6wlhcaiy-slydtx.vercel.app | preview | cd1131aaaa6c2250a18ce1b1fc81930f8b830170 | chore: remove modern-web-guidance from Tool Foundry library (not our skill) | 2026-11-23 | Vercel deploy metadata |
 
 ## Interpretação
 
