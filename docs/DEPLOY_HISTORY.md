@@ -6,6 +6,7 @@ Fonte editável recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code works
 
 | URL | target | SHA | message/intent | date | source |
 |---|---|---|---|---|---|
+| tool-foundry-2jwd3914s-slydtx.vercel.app | production | 297ab42b73d528519379f06d89e2c3ded0cb91a8 | docs: add wiki, deploy history, issue templates and recovered source | 2026-11-26 | Vercel deploy metadata |
 | tool-foundry-jg86yad49-slydtx.vercel.app | production | 21ec664706219847041e29691cad725d3e5097f4 | docs: add wiki, deploy history, issue templates and recovered source | 2026-11-26 | Vercel deploy metadata |
 | tool-foundry-m5dqe6ufm-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
 | tool-foundry-dcsqnn7n4-slydtx.vercel.app | preview | — | — | 2026-11-26 | Vercel deploy metadata |
@@ -20,7 +21,6 @@ Fonte editável recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code works
 | tool-foundry-5l6cfkfex-slydtx.vercel.app | preview | 0b70f49bcba0b7129c1ef8fe5f3fdb89637afc7e | feat: add real-data adaptive decisioning gates to founder skill | 2026-11-24 | Vercel deploy metadata |
 | tool-foundry-2vt1bm80s-slydtx.vercel.app | production | ac8fc4a5241a3c811387baec2aa9b2ce5a131fcf | chore: cleanup temp scripts | 2026-11-24 | Vercel deploy metadata |
 | tool-foundry-ln5h7m526-slydtx.vercel.app | preview | ac8fc4a5241a3c811387baec2aa9b2ce5a131fcf | chore: cleanup temp scripts | 2026-11-24 | Vercel deploy metadata |
-| tool-foundry-f307u72rr-slydtx.vercel.app | production | cd1131aaaa6c2250a18ce1b1fc81930f8b830170 | chore: remove modern-web-guidance from Tool Foundry library (not our skill) | 2026-11-23 | Vercel deploy metadata |
 
 ## Interpretação
 
