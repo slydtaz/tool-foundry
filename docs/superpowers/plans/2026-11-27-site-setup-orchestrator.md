@@ -19,6 +19,9 @@
 - `SITE.adsEnabled` permanece `false` até aprovação real de AdSense.
 - Ações humanas (login, captcha, 2FA, pagamento, senha) usam `handoff`; o agente nunca resolve nem pede no chat.
 - Dry-run é o padrão em scripts de mutação.
+- Make: `reuse-before-create` — inventariar conexões autorizadas antes de chamar `connection_create`; nunca criar duplicada.
+- Make: manter inventário de contas com `connectionId`, rótulo, e-mail visível, escopo, estado e origem; sem senha/token.
+- MCPs críticos (identidade, e-mail, webhooks, deploy, escrita) exigem conta principal + `secondary account` documentada como fallback.
 - `dist/` é gerado; nunca editar diretamente.
 - `npm run test:static` deve terminar com `0 FAIL`.
 - Commits convencionais; push/deploy apenas no repo/projeto autorizados.
@@ -28,6 +31,7 @@
 - MCP listado mas sem permissão real → preflight distingue `connected`/`needs authentication`/`failed`/`missing`; teste em Task 2 verifica os quatro estados no script.
 - Senha digitada no chat ou passada em argv → `credential-store.ps1` exige `Read-Host -AsSecureString`; teste em Task 5 falha se houver parâmetro de senha.
 - Webhook 2xx sem processamento real → contrato exige evidência do Make + correlation id; teste em Task 4 verifica o marker no reference e o `--dry-run` do script.
+- Conta Make secundária: `reuse-before-create`, handoff na página do Make, inventário sem segredo; teste em Task 4 verifica os markers em `references/make.md`.
 - Deploy automático sobrescreve config manual → reference de Vercel exige checar commit/branch e markers no ar; teste em Task 3 verifica os markers.
 - AdSense ativado por inferência → SKILL.md traz gate explícito; teste em Task 2 verifica a string `SITE.adsEnabled`.
 
@@ -102,7 +106,11 @@ Cada etapa com entrada, ação, saída verificável e estado (`done`/`blocked`/`
 
 - [ ] **Step 3: Escrever regras de decisão do adaptador**
 
-Texto literal: `MCP primeiro`, `handoff`, `untrusted`. Regra: MCP conectado → MCP; browser seguro → `snapshot → act → verify`; login/captcha/2FA/pagamento/senha → handoff; mutação externa → aprovação.
+Texto literal: `MCP primeiro`, `handoff`, `untrusted`. Regra: MCP conectado → MCP; browser seguro → `snapshot → act → verify`; login/captcha/2FA/pagamento/senha → handoff; mutação externa → aprovação. Incluir os literais `reuse-before-create` e `secondary account` para contas Make e MCPs críticos, sem segredo no chat.
+
+- [ ] **Step 3a: Estender checks estáticos**
+
+Em `tests/static.mjs`, exigir que `SKILL.md` também contenha `reuse-before-create` e `secondary account`.
 
 - [ ] **Step 4: Escrever gates de segredo e AdSense**
 
@@ -184,7 +192,7 @@ Leitura primeiro: propriedade, sitemap, inspeção de URL, cobertura. AdSense: v
 
 - [ ] **Step 2: make.md**
 
-Criar/rodar cenário via MCP `make`; se `needs authentication`, handoff. Exigir evidência do cenário com `correlationId`.
+`reuse-before-create`: antes de `connection_create`, consultar `environment_get`, `custom_app_connection_list` e `scenario_list`/`scenario_get`; reutilizar `connectionId` existente. Inventário por app/team com `connectionId`, rótulo, e-mail visível, escopos, estado e origem — nunca senha/token. Se precisar de nova conta, chamar `connection_create` com `title` claro (ex.: `Suporte — MCP crítico`), abrir `authorizationLink`/`authorizeInMakeUrl` via handoff, confirmar com `connection_get`. MCPs críticos (identidade, e-mail, webhooks, deploy, escrita) exigem conta principal + `secondary account` documentada. Criar/rodar cenário via MCP `make`; se `needs authentication`, handoff. Exigir evidência do cenário com `correlationId`.
 
 - [ ] **Step 3: support-email.md**
 
@@ -198,10 +206,14 @@ Payload JSON com `event`, `correlationId`, `timestamp`, `source`. Assinatura HMA
 
 Checklist final por serviço: evidência, URL/data/método, contra-evidência e rollback. `não executado` nunca vira `aprovado`.
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 6: Adicionar checks estáticos da conta secundária**
+
+Em `tests/static.mjs`, exigir que `references/make.md` contenha `reuse-before-create`, `custom_app_connection_list`, `connection_create`, `connection_get`, `secondary account` e uma instrução de que credenciais são digitadas na página do Make, não no chat.
+
+- [ ] **Step 7: Commit**
 
 ```bash
-git add public/skills/site-setup-orchestrator/references/
+git add public/skills/site-setup-orchestrator/references/ tests/static.mjs
 git commit -m "docs: add indexation, webhook and support email contracts"
 ```
 
