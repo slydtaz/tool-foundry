@@ -192,7 +192,7 @@ Leitura primeiro: propriedade, sitemap, inspeção de URL, cobertura. AdSense: v
 
 - [ ] **Step 2: make.md**
 
-`reuse-before-create`: antes de `connection_create`, consultar `environment_get`, `custom_app_connection_list` e `scenario_list`/`scenario_get`; reutilizar `connectionId` existente. Inventário por app/team com `connectionId`, rótulo, e-mail visível, escopos, estado e origem — nunca senha/token. Se precisar de nova conta, chamar `connection_create` com `title` claro (ex.: `Suporte — MCP crítico`), abrir `authorizationLink`/`authorizeInMakeUrl` via handoff, confirmar com `connection_get`. MCPs críticos (identidade, e-mail, webhooks, deploy, escrita) exigem conta principal + `secondary account` documentada. Criar/rodar cenário via MCP `make`; se `needs authentication`, handoff. Exigir evidência do cenário com `correlationId`.
+`reuse-before-create`: antes de `connection_create`, consultar `environment_get`, `custom_app_connection_list` e `scenario_list`/`scenario_get`; reutilizar `connectionId` existente. Medição real em 2026-11-27: `custom_app_connection_list({appName:"google-email"})` retornou `[]` enquanto `scenario_get` listou uma conexão `google-email` em uso; portanto `scenario_get` é a fonte de verdade para conexões usadas por cenários e a limitação deve ser registrada no ledger. Inventário por app/team com `connectionId`, rótulo, e-mail visível, escopos (quando reportados), estado e origem da descoberta — nunca senha/token. Se precisar de nova conta, chamar `connection_create` com `teamId`, `apps` e `name` claro (ex.: `Suporte — MCP crítico`); abrir o `url` retornado via handoff (credenciais digitadas na página do Make), guardar `requestId` e confirmar com `connection_get` (`status`, `connectionId`, `grantedScopes`). MCPs críticos (identidade, e-mail, webhooks, deploy, escrita) exigem conta principal + `secondary account` documentada. Criar/rodar cenário via MCP `make`; se `needs authentication`, handoff. Exigir evidência do cenário com `correlationId`.
 
 - [ ] **Step 3: support-email.md**
 
@@ -272,7 +272,7 @@ git commit -m "feat: add safe preflight, webhook and credential scripts"
 
 - [ ] **Step 1: Adicionar entrada em tools.json**
 
-`id: site-setup-orchestrator`, `version: 0.1.0-alpha.1`, `status: alpha`, `sourceUrl: /skills/site-setup-orchestrator/SKILL.md`, ecosystem `OpenCode`, capabilities/tags derivados do spec, `security.secretsInChat: false`, `permissions.externalChanges` exige aprovação, `tests` com estado honesto (`static` pendente até Task 7; behavioral `não executado`).
+`id: site-setup-orchestrator`, `version: 0.1.0-alpha.1`, `status: alpha`, `sourceUrl: /skills/site-setup-orchestrator/SKILL.md`, ecosystem `OpenCode`, capabilities/tags derivados do spec (incluir `make-connection-inventory` e `secondary-account`), `security.secretsInChat: false`, `permissions.externalChanges` exige aprovação, `tests` com estado honesto (`static`: `executado em Task 6; revisão em Task 7`; behavioral: `não executado`).
 
 - [ ] **Step 2: Adicionar entrada em index.json**
 
@@ -310,7 +310,7 @@ git commit -m "feat: publish site-setup-orchestrator in the catalog"
 
 - [ ] **Step 1: Subagent de segurança**
 
-Prompt: revisar vazamento de segredo, argv, DPAPI, prompt injection via MCP/browser e gates de AdSense. Somente leitura; devolver achados com arquivo/linha.
+Prompt: revisar vazamento de segredo, argv, DPAPI, prompt injection via MCP/browser, gates de AdSense e se o inventário de contas Make contém apenas `connectionId`, rótulo, e-mail visível, escopos, estado e origem — nunca senha/token. Somente leitura; devolver achados com arquivo/linha.
 
 - [ ] **Step 2: Subagent de conteúdo**
 
@@ -318,7 +318,7 @@ Prompt: checar se a skill promete mais do que entrega, se `handoff` está claro 
 
 - [ ] **Step 3: Subagent de operação**
 
-Prompt: checar exequibilidade dos comandos Vercel/GitHub/Make/GCP, ausência de comandos inventados e consistência com MCPs instalados. Somente leitura.
+Prompt: checar exequibilidade dos comandos Vercel/GitHub/Make/GCP, ausência de comandos inventados, consistência com MCPs instalados e se `reuse-before-create` usa ferramentas Make reais (`environment_get`, `custom_app_connection_list`, `scenario_list`/`scenario_get`, `connection_create`, `connection_get`) sem prometer capacidade inexistente. Somente leitura.
 
 - [ ] **Step 4: Aplicar correções mínimas**
 
