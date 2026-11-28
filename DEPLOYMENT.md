@@ -122,8 +122,11 @@ A configuração global `~/.config/opencode/opencode.json` usa:
 ```
 
 O catálogo HTTP é resolvido como `<base>/index.json` e os arquivos como
-`<base>/<nome-da-skill>/<arquivo>`. A entrada local `./skills` tem precedência
-no workspace de desenvolvimento; em outras sessões vale o catálogo da Vercel.
+`<base>/<nome-da-skill>/<arquivo>`. A entrada local `./skills` tem precedência apenas para
+skills efetivamente presentes nesse diretório. Este worktree não contém
+`skills/site-setup-orchestrator`: a fonte está em `public/skills/site-setup-orchestrator` e se
+torna `dist/skills/site-setup-orchestrator` no build. Para esta skill, portanto, vale o catálogo
+da Vercel/após o build; não implicar uma cópia local ausente.
 
 ## Segurança
 

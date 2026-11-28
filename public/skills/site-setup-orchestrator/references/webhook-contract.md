@@ -39,7 +39,9 @@ não como prova de entrega.
 
 A chave HMAC fica no armazenamento local de credenciais do PC
 (`scripts/credential-store.ps1`, DPAPI) ou no ambiente do receptor — nunca no chat, no
-repositório, em log, em screenshot ou no ledger. O ledger registra a verificação como
+repositório, em log, em screenshot ou no ledger. Quando a chave vem do DPAPI, o valor lido deve
+ser exportado para `WEBHOOK_SECRET` **apenas no processo do script**, sem imprimir, e a variável
+removida ao terminar (procedimento em `support-email.md`). O ledger registra a verificação como
 `presente`/`ausente` (ou `n/d` se não foi observada), nunca o valor da chave nem o header
 completo.
 
@@ -83,9 +85,11 @@ Falta de uma das duas → `blocked` ou `n/d`, conforme o que foi observado. `2xx
 code `0` ou tela de sucesso não viram `done` sozinhos, e `não executado` nunca vira
 `aprovado` por semelhança com um teste anterior.
 
-Quando `scripts/webhook-verify.mjs` estiver disponível, `--dry-run` imprime o payload com
-a assinatura mascarada e não faz requisição de rede; o envio real exige flag explícita,
-aprovação por item e classe `external-mutation` com rollback descrito.
+Quando `scripts/webhook-verify.mjs` estiver disponível, `--dry-run` funciona sem
+`WEBHOOK_SECRET`: imprime o payload com assinatura `<masked>` e `sent: false`, e não faz
+requisição de rede. O envio real exige flag explícita, `WEBHOOK_SECRET`, `SIGNATURE_FORMAT`,
+aprovação por item e classe `external-mutation` com rollback descrito; a URL deve ser `https`
+(plain `http` apenas para `localhost`/`127.0.0.1`).
 
 ## Evidência e rollback
 

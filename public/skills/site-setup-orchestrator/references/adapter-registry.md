@@ -16,7 +16,9 @@ Regras de leitura:
   aprovação.
 - A coluna `fallback` só aceita `agent-browser` (ação segura e reversível no navegador) ou
   `handoff` (login, 2FA, captcha, consentimento, pagamento, senha ou escrita de segredo).
-  `agent-browser` nunca substitui `handoff` quando há credencial na tela.
+  `handoff` também cobre CLI local com aprovação quando o MCP não expõe a capacidade; a CLI
+  nunca aparece na coluna `MCP` e o MCP continua sendo o primeiro caminho. `agent-browser`
+  nunca substitui `handoff` quando há credencial na tela.
 - A coluna `gate` usa as classes de `approval-and-evidence.md`: `read`,
   `reversible-write`, `external-mutation` ou `irreversible`. Toda linha que não é `read`
   exige **aprovação explícita por item antes da execução** e rollback descrito; a aprovação
@@ -38,8 +40,8 @@ Regras de leitura:
 | Vercel | ler projeto, deployments e origem git | `vercel` (`list_projects`, `get_project`, `list_deployments`, `get_deployment`, `get_git_deployment_context`) | `agent-browser` | `read` | projeto, deployment id, commit, branch e repositório do deployment |
 | Vercel | listar env vars e ambientes | `vercel` (`get_project_env`, `filter_project_envs`) | `agent-browser` | `read` | nomes e escopos (`production`, `preview`, `development`); valor nunca é lido nem impresso |
 | Vercel | criar ou editar env var | `vercel` (`create_project_env`, `edit_project_env`) | `handoff` | `external-mutation` | nome presente no ambiente esperado e comportamento que só existe com a variável; valor registrado como `presente` |
-| Vercel | deploy de preview ou produção | `vercel` (`create_deployment`) ou CLI `vercel deploy` | `handoff` | `external-mutation` | deployment `READY`, com commit/branch esperados, acessível na URL |
-| Vercel | promover para produção | `vercel` (`request_promote`, `list_promote_aliases`) ou CLI `vercel promote` | `handoff` | `external-mutation` | alias de produção aponta para o deployment promovido e markers conferidos na URL |
+| Vercel | deploy de preview ou produção | `vercel` (`create_deployment`) | `handoff` (CLI local com aprovação: `vercel deploy`) | `external-mutation` | deployment `READY`, com commit/branch esperados, acessível na URL |
+| Vercel | promover para produção | `vercel` (`request_promote`, `list_promote_aliases`) | `handoff` (CLI local com aprovação: `vercel promote`) | `external-mutation` | alias de produção aponta para o deployment promovido e markers conferidos na URL |
 | Vercel | rollback de produção | `vercel` (`request_rollback`) | `agent-browser` | `external-mutation` | deployment anterior servindo o alias de produção, com data e id |
 | Google Cloud | listar projetos acessíveis | `gcp-resourcemanager` (`search_projects`) | `agent-browser` | `read` | `projectId` e número observados; ausência vira `n/d` |
 | Google Cloud | ler papel ou deny policy | `gcp-iam` (`list_roles`, `get_role`, `list_deny_policies`, `get_deny_policy`) | `agent-browser` | `read` | papel/policy e permissões efetivas na resposta |

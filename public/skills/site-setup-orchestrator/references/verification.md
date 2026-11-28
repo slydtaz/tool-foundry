@@ -40,8 +40,10 @@ provam transporte ou intenção — não efeito.
 - `blocked` exige o que falta (permissão, conta, aprovação, escopo ou provedor) e o próximo
   passo concreto. `não executado` é o que foi planejado e não tentado. `n/d` é ausência de
   dado observado e permanece `n/d` no fechamento.
-- O estado agregado é `blocked` apenas se existir item genuinamente `blocked`; o relatório
-  sempre lista o estado de cada item separadamente.
+- Precedência do estado agregado: `blocked` → `não executado` → `n/d` → `done`. O agregado é
+  `blocked` se houver item `blocked`; senão `não executado` se houver item não tentado; senão
+  `n/d` se houver dado ausente. `done` agregado é proibido enquanto houver item pendente; o
+  relatório sempre lista o estado de cada item separadamente.
 - Contra-evidência `n/d` é válida quando nada contradiz o resultado. Não inventar ressalva
   nem esconder divergência real para fechar mais rápido.
 - Rollback não apaga evidência: a linha original permanece e o resultado da restauração é

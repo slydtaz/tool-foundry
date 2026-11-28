@@ -121,5 +121,7 @@ Se o rollback falhar, o item vira `blocked` e o motivo é escrito — nunca `don
 - `blocked` exige o que falta (permissão, conta, aprovação, provedor) e um próximo passo.
 - `não executado` é para o que foi planejado e não tentado; não é sinônimo de falha.
 - `n/d` é ausência de dado; não é aprovação e não é desculpa para preencher por analogia.
-- O estado agregado é `blocked` apenas se existir item genuinamente bloqueado, e o relatório
-  sempre lista o estado de cada item separadamente.
+- Precedência do estado agregado: `blocked` → `não executado` → `n/d` → `done`. O agregado é
+  `blocked` se houver item bloqueado; senão `não executado` se houver item não tentado; senão
+  `n/d` se houver dado ausente. `done` agregado é proibido enquanto houver item pendente, e o
+  relatório sempre lista o estado de cada item separadamente.

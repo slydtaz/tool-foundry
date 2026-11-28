@@ -68,8 +68,11 @@ function Set-SiteSetupCredential {
     )
 
     $path = Get-StorePath -Target $Target
-    if ((Test-Path -LiteralPath $path) -and (-not $Force)) {
-        throw 'Já existe credencial para este target; use -Force para substituir.'
+    if (Test-Path -LiteralPath $path -PathType Leaf) {
+        if (-not $Force) {
+            throw 'Já existe credencial para este target; use -Force para substituir.'
+        }
+        Remove-Item -LiteralPath $path -Force
     }
 
     $secret = Read-Host -AsSecureString 'Valor da credencial'
@@ -92,8 +95,20 @@ function Set-SiteSetupCredential {
             $bytes,
             $null,
             [System.Security.Cryptography.DataProtectionScope]::CurrentUser)
-        [System.IO.File]::WriteAllBytes($path, $protected)
-        Set-PrivateAcl -Path $path
+        # Create the file with no sharing, apply the private ACL and only then
+        # write bytes: the protected value never lands in a broadly readable file.
+        $stream = [System.IO.File]::new(
+            $path,
+            [System.IO.FileMode]::CreateNew,
+            [System.IO.FileAccess]::Write,
+            [System.IO.FileShare]::None)
+        try {
+            Set-PrivateAcl -Path $path
+            $stream.Write($protected, 0, $protected.Length)
+        }
+        finally {
+            $stream.Dispose()
+        }
     }
     finally {
         if ($null -ne $bytes) { [System.Array]::Clear($bytes, 0, $bytes.Length) }

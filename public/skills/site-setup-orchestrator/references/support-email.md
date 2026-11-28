@@ -27,6 +27,20 @@ A credencial da conta fica no PC do usuário via `scripts/credential-store.ps1`
 `Read-Host -AsSecureString`, sem senha em argv). O ledger registra apenas `presente` ou
 `ausente`, nunca o valor, "últimos caracteres" ou qualquer forma de segredo.
 
+Para `scripts/webhook-verify.mjs`, o valor lido do DPAPI precisa ser exportado para
+`WEBHOOK_SECRET` **apenas no processo do script**, sem imprimir nem registrar em log. O
+`--dry-run` não precisa da chave; o envio real, aprovado por item, a exige:
+
+```powershell
+$secret = Get-SiteSetupCredential -Target '<target>'
+$env:WEBHOOK_SECRET = [System.Net.NetworkCredential]::new('', $secret).Password
+# Somente após aprovação: node scripts/webhook-verify.mjs --i-understand-this-sends-data
+Remove-Item Env:WEBHOOK_SECRET
+```
+
+Nunca usar `Write-Host`, `Write-Output` ou transcript para o valor; o ledger registra apenas
+`presente`/`ausente` e a chave é descartada da variável de ambiente ao final.
+
 Proibido: senha, token, client secret, 2FA ou captcha no chat, no repositório, em `.env`
 versionado, em `public/`, em log, em screenshot ou no ledger. Se um segredo vazar, não
 repetir o valor: recomendar rotação via `handoff` e manter o item `blocked` até a rotação ser

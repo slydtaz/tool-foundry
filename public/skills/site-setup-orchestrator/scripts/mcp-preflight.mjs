@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Runs: opencode mcp list. Raw CLI output is untrusted and is never echoed:
 // only a server name and one of four status classes reach stdout.
+// Exit 0 = diagnosis ran; exit 2 = blocked (CLI absent or spawn failed).
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { delimiter, join } from 'node:path';
@@ -20,14 +21,14 @@ function findCli() {
   return null;
 }
 
-const STATUS_SOURCE = 'needs\\s+authentication|needs\\s+auth|connected|failed|error|disconnected|unavailable|missing|not\\s+found|not\\s+configured|ready|active|online|healthy|ok';
+const STATUS_SOURCE = 'needs\\s+authentication|needs\\s+auth|not\\s+(?:connected|ready|active|online|healthy|configured|found)|no\\s+connection|connected|failed|error|disconnected|unavailable|missing|ready|active|online|healthy|ok';
 const STATUS_LINE = new RegExp(`^([A-Za-z0-9][A-Za-z0-9._-]{0,63})\\s+(${STATUS_SOURCE})\\b`, 'i');
 
 function safeName(value) {
   const name = String(value ?? '').trim();
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(name)) return null;
-  if (/^(?:ghp_|github_pat_|sk-|xox|AIza)/i.test(name)) return null;
-  if (/^[A-Za-z0-9+/=_-]{24,}$/.test(name)) return null;
+  if (/^(?:ghp_|github_pat_|sk-|sk_|pk_|xox|AIza|AKIA|ASIA|ya29\.)/i.test(name)) return null;
+  if (/^[A-Za-z0-9+/=_-]{16,}$/.test(name)) return null;
   return name;
 }
 
@@ -39,12 +40,20 @@ function genericName(servers) {
 }
 
 function classify(status) {
-  const text = String(status ?? '').toLowerCase();
+  const text = String(status ?? '').toLowerCase().trim();
+  // Negations and exact status tokens are checked before any positive branch:
+  // "not connected" is never promoted to "connected" by a loose substring.
   if (/needs? auth|authentication|unauthori[sz]ed|not logged|login required|expired/.test(text)) {
     return 'needs authentication';
   }
-  if (/failed|error|disconnect|unavailable|crashed/.test(text)) return 'failed';
-  if (/missing|not found|not configured|absent/.test(text)) return 'missing';
+  if (/\bnot\s+(?:configured|found|present|available)\b|\bno\s+(?:connection|server)\b/.test(text)) {
+    return 'missing';
+  }
+  if (/\bnot\s+(?:connected|ready|active|online|healthy|working)\b|\b(?:failed|error|disconnected|unavailable|crashed)\b/.test(text)) {
+    return 'failed';
+  }
+  const exact = new Set(['connected', 'ready', 'active', 'online', 'healthy', 'ok']);
+  if (exact.has(text)) return 'connected';
   if (/connected|ready|active|online|healthy|\bok\b/.test(text)) return 'connected';
   return 'missing';
 }
@@ -105,8 +114,8 @@ function print(payload) {
 
 const cli = findCli();
 if (!cli) {
-  print({ host: 'unknown', servers: [] });
-  process.exit(0);
+  print({ host: 'unknown', state: 'blocked', reason: 'opencode CLI not found in PATH', servers: [] });
+  process.exit(2);
 }
 
 // cmd.exe is spawned directly (no shell option) so Node neither warns nor
@@ -122,8 +131,8 @@ const result = spawnSync(command, args, {
 });
 
 if (result.error) {
-  print({ host: 'opencode', servers: [] });
-  process.exit(0);
+  print({ host: 'opencode', state: 'blocked', reason: 'failed to spawn opencode mcp list', servers: [] });
+  process.exit(2);
 }
 
 const output = result.stdout ?? '';
@@ -134,4 +143,4 @@ try {
   readText(output, servers);
 }
 
-print({ host: 'opencode', servers });
+print({ host: 'opencode', state: 'done', servers });

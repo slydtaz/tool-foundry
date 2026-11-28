@@ -148,7 +148,7 @@ function walk(dir) {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) walk(full);
-    else if (/\.(html|md|json)$/.test(name)) textFiles.push(full);
+    else if (/\.(html|md|json|mjs|ps1)$/.test(name)) textFiles.push(full);
   }
 }
 walk(root);
@@ -217,7 +217,7 @@ for (const name of [
 }
 
 // 11. Public distribution carries no client-specific identifiers
-const clientIds = /565763914|pub-1903855512494155|GTM-WLRH4RGN|macedoartur1250@gmail\.com/;
+const clientIds = /\b\d{9,}\b|\bpub-\d{10,}\b|\bGTM-[A-Z0-9]{6,}\b|[A-Z0-9._%+-]+@(?:gmail|outlook|hotmail|yahoo|live|icloud)\.[A-Za-z]{2,}/i;
 const withIds = textFiles.filter((file) => clientIds.test(readFileSync(file, 'utf8')));
 withIds.length === 0
   ? pass('no client identifiers in public distribution')
@@ -359,6 +359,94 @@ credentialScript.includes('Read-Host -AsSecureString')
 !/\bPassword\b/i.test(credentialScript)
   ? pass('credential-store.ps1 has no Password parameter')
   : fail('credential-store.ps1 has no Password parameter');
+
+// 15d. Durable invariants from the Task 7 review findings.
+const setupRef = (name) => read(`skills/site-setup-orchestrator/references/${name}`);
+const approvalDoc = setupRef('approval-and-evidence.md');
+const verificationDoc = setupRef('verification.md');
+const webhookRef = setupRef('webhook-contract.md');
+const supportRef = setupRef('support-email.md');
+const makeDoc15d = setupRef('make.md');
+const registryRef = setupRef('adapter-registry.md');
+const deploymentDoc = readFileSync(resolve('DEPLOYMENT.md'), 'utf8');
+const staticSource = readFileSync(resolve('tests/static.mjs'), 'utf8');
+const assertText = (name, text, pattern) => {
+  pattern.test(text) ? pass(name) : fail(name);
+};
+
+for (const prefix of ['AKIA', 'ASIA', 'sk_', 'pk_', 'ya29.']) {
+  preflightScript.includes(prefix.replace('.', '\\.')) || preflightScript.includes(prefix)
+    ? pass(`mcp-preflight.mjs denies token prefix: ${prefix}`)
+    : fail(`mcp-preflight.mjs denies token prefix: ${prefix}`);
+}
+preflightScript.includes('{16,}')
+  ? pass('mcp-preflight.mjs uses the opaque-token threshold of 16')
+  : fail('mcp-preflight.mjs uses the opaque-token threshold of 16');
+const negIdx = preflightScript.indexOf('not\\s+(?:connected');
+const exactIdx = preflightScript.indexOf('exact.has(text)');
+negIdx >= 0 && preflightScript.includes('no\\s+(?:connection') && exactIdx > negIdx
+  ? pass('mcp-preflight.mjs negates status before positive branches')
+  : fail('mcp-preflight.mjs negates status before positive branches');
+preflightScript.includes("state: 'blocked'") && preflightScript.includes('reason:') &&
+  /exit code 2/.test(skillSetup)
+  ? pass('preflight blocked state and exit code are explicit')
+  : fail('preflight blocked state and exit code are explicit');
+
+const precedence = '`blocked` → `não executado` → `n/d` → `done`';
+for (const [name, text] of [['SKILL.md', skillSetup], ['approval-and-evidence.md', approvalDoc], ['verification.md', verificationDoc]]) {
+  text.includes(precedence) && /done.*(?:pendente|proibido)/i.test(text)
+    ? pass(`${name} defines aggregate precedence and forbids aggregate done`)
+    : fail(`${name} defines aggregate precedence and forbids aggregate done`);
+}
+/nomes de secrets em workflows via MCP `github`/.test(skillSetup) &&
+  /presença\/valor via `handoff`/.test(skillSetup) && /`n\/d` no MCP/.test(skillSetup)
+  ? pass('GitHub secrets wording matches the read-only MCP')
+  : fail('GitHub secrets wording matches the read-only MCP');
+
+const dryIdx = webhookScript.indexOf('if (dryRun)');
+const secretIdx = webhookScript.indexOf('const secret = process.env.WEBHOOK_SECRET');
+dryIdx >= 0 && dryIdx < secretIdx && /sem\s+`WEBHOOK_SECRET`/.test(skillSetup) &&
+  /sem\s+`WEBHOOK_SECRET`/.test(webhookRef)
+  ? pass('dry-run contract allows no secret and is documented')
+  : fail('dry-run contract allows no secret and is documented');
+webhookRef.includes('WEBHOOK_SECRET') && supportRef.includes('WEBHOOK_SECRET') &&
+  /sem imprimir/.test(supportRef)
+  ? pass('DPAPI to WEBHOOK_SECRET bridge is documented without printing')
+  : fail('DPAPI to WEBHOOK_SECRET bridge is documented without printing');
+webhookScript.includes("target.protocol !== 'https:'") &&
+  webhookScript.includes("target.hostname === 'localhost'") &&
+  webhookScript.includes("target.hostname === '127.0.0.1'")
+  ? pass('real send requires HTTPS except localhost')
+  : fail('real send requires HTTPS except localhost');
+credentialScript.includes('[System.IO.FileMode]::CreateNew') &&
+  credentialScript.includes('[System.IO.FileShare]::None') &&
+  credentialScript.indexOf('::CreateNew') < credentialScript.indexOf('$stream.Write')
+  ? pass('DPAPI file is ACL-protected before the first write')
+  : fail('DPAPI file is ACL-protected before the first write');
+/Observação de\s+diagnóstico/.test(makeDoc15d) && makeDoc15d.includes('2026-11-27') &&
+  !/Medição real/.test(makeDoc15d)
+  ? pass('Make discrepancy is labelled as a dated diagnostic observation')
+  : fail('Make discrepancy is labelled as a dated diagnostic observation');
+
+const vercelRows = registryRef.split(/\r?\n/).filter((line) =>
+  /^\| Vercel \| (?:deploy de preview ou produção|promover para produção)/.test(line));
+vercelRows.length === 2 && vercelRows.every((line) => {
+  const cells = line.split('|');
+  return !/CLI `vercel/.test(cells[3]) && /CLI local com aprovação/.test(cells[4]);
+})
+  ? pass('Vercel CLI is fallback only, not an MCP capability')
+  : fail('Vercel CLI is fallback only, not an MCP capability');
+/não contém\s+`skills\/site-setup-orchestrator`/.test(deploymentDoc)
+  ? pass('DEPLOYMENT.md qualifies the local skills precedence')
+  : fail('DEPLOYMENT.md qualifies the local skills precedence');
+/static.*PASS.*0 FAIL.*SITE-SETUP-RESULTS\.md/is.test(JSON.stringify(tools.tools?.find((t) => t.id === 'site-setup-orchestrator')?.tests)) &&
+  /"functional":"não executado"/.test(JSON.stringify(tools))
+  ? pass('catalog static result is verified with an evidence path')
+  : fail('catalog static result is verified with an evidence path');
+/pub-\\d\{10,\}/.test(staticSource) && /GTM-\[A-Z0-9\]\{6,\}/.test(staticSource) &&
+  /\\d\{9,\}/.test(staticSource) && /gmail\|outlook/.test(staticSource)
+  ? pass('test source uses structural identifier patterns only')
+  : fail('test source uses structural identifier patterns only');
 
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);

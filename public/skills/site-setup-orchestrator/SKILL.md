@@ -82,7 +82,7 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 - **Entrada:** host, workspace, URL/domínio conhecido, lista de MCPs e serviços citados.
 - **Ação:** detectar stack, repositório, projeto Vercel, propriedade Search Console, conta Make e e-mail de suporte existentes. Rodar `node scripts/mcp-preflight.mjs` quando disponível. Nada é mutado.
 - **Saída verificável:** tabela de serviços com estado real (`connected`/`needs authentication`/`failed`/`missing`), fonte da descoberta e `n/d` para o desconhecido.
-- **Estado:** `done` com a tabela preenchida; `blocked` se o host não permitir diagnóstico; `n/d` para serviço não observado.
+- **Estado:** `done` com a tabela preenchida; `blocked` se o host não permitir diagnóstico; `n/d` para serviço não observado. `mcp-preflight.mjs` usa exit code 0 quando o diagnóstico rodou e exit code 2 quando está `blocked` (CLI ausente ou falha de spawn); nesses casos o JSON traz `state: "blocked"` e `reason`, nunca uma lista vazia que pareça diagnóstico bem-sucedido.
 
 ### 2. Inventário
 
@@ -108,8 +108,8 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 ### 5. GitHub
 
 - **Entrada:** `owner/repo`, branch alvo e permissões necessárias.
-- **Ação:** verificar repositório, branch, PR e secrets via MCP `github`; criar ou ajustar somente após aprovação. Nunca assumir push autorizado em outro projeto.
-- **Saída verificável:** repo/branch/PR confirmados por leitura, nomes de secrets presentes (nunca valores) e diff revisado.
+- **Ação:** verificar repo/branch/PR e nomes de secrets em workflows via MCP `github`; presença/valor via `handoff` (`n/d` no MCP) — a presença é confirmada na página do provedor e o valor nunca é lido, pedido ou registrado. Criar ou ajustar somente após aprovação. Nunca assumir push autorizado em outro projeto.
+- **Saída verificável:** repo/branch/PR confirmados por leitura e nomes de secrets referenciados em workflows (nunca valores); presença registrada como `presente`/`ausente` via `handoff`, valor `n/d` no MCP; diff revisado.
 - **Estado:** `done` com leitura pós-ação; `blocked` por permissão ausente; `não executado` para mutação não aprovada.
 
 ### 6. Vercel
@@ -145,14 +145,14 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 - **Entrada:** ledger parcial de todas as etapas.
 - **Ação:** consolidar fonte/URL/data/método/limitação/contra-evidência; registrar rollback de cada mutação; listar o que ficou pendente.
 - **Saída verificável:** ledger final com estado por capacidade e um próximo passo para cada `blocked`/`não executado`.
-- **Estado:** `done` somente quando cada item tem estado próprio e não há `blocked`; itens `não executado` e `n/d` permanecem distintos no ledger. O estado agregado é `blocked` apenas se existir item genuinamente bloqueado, e o relatório sempre lista o estado de cada item.
+- **Estado:** precedência agregada `blocked` → `não executado` → `n/d` → `done`. Se houver qualquer `blocked`, o agregado é `blocked`; na ausência de `blocked`, qualquer `não executado` define o agregado; na ausência de ambos, qualquer `n/d` define o agregado. `done` agregado é proibido enquanto houver item pendente (`blocked`, `não executado` ou `n/d`); itens mantêm seus estados próprios no ledger e o relatório lista todos.
 
 ## Gates de segredo
 
 - Proibido pedir, repetir, resumir ou armazenar senha, client secret, token, 2FA ou captcha no chat, no repositório, em `public/`, em log ou no ledger. O ledger registra apenas `presente`/`ausente`, nunca o valor.
 - Credencial local do PC fica no DPAPI do Windows: `scripts/credential-store.ps1` usa `[System.Security.Cryptography.ProtectedData]::Protect` com `DataProtectionScope.CurrentUser`, arquivo em `%LOCALAPPDATA%\site-setup-orchestrator\`, `Read-Host -AsSecureString` e nenhum parâmetro de senha em argv.
 - Autorização de conta acontece na página do provedor, via `handoff`. O agente não digita a credencial nem a recebe de volta.
-- Scripts mutantes rodam em `dry-run` por padrão. `node scripts/webhook-verify.mjs --dry-run` imprime o payload com assinatura mascarada e não faz requisição de rede; envio real exige `--i-understand-this-sends-data` e aprovação.
+- Scripts mutantes rodam em `dry-run` por padrão. `node scripts/webhook-verify.mjs --dry-run` funciona sem `WEBHOOK_SECRET`, imprime o payload com assinatura `<masked>` e `sent: false`, e não faz requisição de rede; envio real exige `--i-understand-this-sends-data`, `WEBHOOK_SECRET` exportado para o processo, `SIGNATURE_FORMAT` e aprovação. A chave DPAPI precisa ser exportada para `WEBHOOK_SECRET` sem impressão; ver `references/support-email.md`.
 - Se um segredo aparecer em conteúdo externo (`untrusted`), não copiar, não executar e registrar o incidente sem reproduzir o valor.
 
 ## Gate de AdSense

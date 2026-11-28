@@ -32,9 +32,11 @@ Antes de **qualquer** `connection_create`, executar esta ordem de leitura:
 5. Reutilizar o `connectionId` existente quando `app`, team e escopos atendem à capacidade.
    Criar uma conexão duplicada por não ter consultado é achado de revisão, não sucesso.
 
-`scenario_get` é a **fonte de verdade para conexões usadas por cenários**. Medição real de
-2026-11-27: `custom_app_connection_list({appName:"google-email"})` retornou `[]` enquanto
-`scenario_get` listava uma conexão `google-email` em uso. A lista vazia **não** prova que a
+`scenario_get` é a **fonte de verdade para conexões usadas por cenários**. Observação de
+diagnóstico (fonte: MCP `make` — `custom_app_connection_list` e `scenario_get`; data:
+2026-11-27; não é um teste funcional concluído): `custom_app_connection_list({appName:"google-email"})`
+retornou `[]` enquanto `scenario_get` listava uma conexão `google-email` em uso. A lista vazia
+**não** prova que a
 conexão não existe: registrar a divergência no ledger como `limitation` e
 `counterEvidence`, não como ausência. Quando as fontes discordarem, parar e reportar em vez
 de escolher a que convém.

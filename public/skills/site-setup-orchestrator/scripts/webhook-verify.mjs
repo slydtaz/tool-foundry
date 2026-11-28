@@ -36,12 +36,8 @@ if (signatureFormat && !knownFormats.has(signatureFormat)) {
   process.exit();
 }
 
-const secret = process.env.WEBHOOK_SECRET;
-if (!secret) {
-  refuse('WEBHOOK_SECRET is required');
-  process.exit();
-}
-
+// Dry-run needs no secret: it never signs, never prints a raw signature and
+// never makes a network call. The real send requires the exported secret.
 if (dryRun) {
   print({
     mode: 'dry-run',
@@ -60,6 +56,14 @@ if (!allowSend) {
   process.exit();
 }
 
+const secret = process.env.WEBHOOK_SECRET;
+if (!secret) {
+  refuse(
+    'real send requires WEBHOOK_SECRET (export the DPAPI value into this process without printing it)',
+  );
+  process.exit();
+}
+
 if (!signatureFormat) {
   refuse('real send requires SIGNATURE_FORMAT (hex or sha256=hex) after receiver confirmation');
   process.exit();
@@ -68,9 +72,12 @@ if (!signatureFormat) {
 let target;
 try {
   target = new URL(process.env.WEBHOOK_URL ?? '');
-  if (target.protocol !== 'http:' && target.protocol !== 'https:') throw new Error('bad protocol');
+  const loopback = target.hostname === 'localhost' || target.hostname === '127.0.0.1';
+  if (target.protocol !== 'https:' && !(target.protocol === 'http:' && loopback)) {
+    throw new Error('bad protocol');
+  }
 } catch {
-  refuse('WEBHOOK_URL must be an http(s) URL');
+  refuse('WEBHOOK_URL must be https; plain http is allowed only for localhost or 127.0.0.1');
   process.exit();
 }
 

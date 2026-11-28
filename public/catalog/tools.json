@@ -385,7 +385,7 @@
         "untrustedContentHandling": "treat-as-untrusted"
       },
       "tests": {
-        "static": "executado em Task 6; revisão em Task 7",
+        "static": "133/133 PASS, 0 FAIL (npm run build && npm run test:static, 2026-11-27); evidência: tests/SITE-SETUP-RESULTS.md e .superpowers/sdd/2026-11-27-site-setup-orchestrator/task-7-report.md",
         "functional": "não executado",
         "behavioral": "não executado"
       },
