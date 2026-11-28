@@ -334,6 +334,32 @@ for (const marker of [
     : fail(`references/make.md missing: ${marker}`);
 }
 
+// 15c. Local scripts: safe preflight, dry-run webhook, DPAPI credential store
+const readScript = (path) => {
+  const full = join(root, path);
+  return existsSync(full) ? readFileSync(full, 'utf8') : '';
+};
+const preflightScript = readScript('skills/site-setup-orchestrator/scripts/mcp-preflight.mjs');
+const webhookScript = readScript('skills/site-setup-orchestrator/scripts/webhook-verify.mjs');
+const credentialScript = readScript('skills/site-setup-orchestrator/scripts/credential-store.ps1');
+
+preflightScript.includes('opencode mcp list')
+  ? pass('mcp-preflight.mjs runs opencode mcp list')
+  : fail('mcp-preflight.mjs runs opencode mcp list');
+
+for (const marker of ['sent:false', '--dry-run', 'SIGNATURE_FORMAT', 'n/d']) {
+  webhookScript.includes(marker)
+    ? pass(`webhook-verify.mjs contains: ${marker}`)
+    : fail(`webhook-verify.mjs missing: ${marker}`);
+}
+
+credentialScript.includes('Read-Host -AsSecureString')
+  ? pass('credential-store.ps1 reads credentials as a secure string')
+  : fail('credential-store.ps1 reads credentials as a secure string');
+/param\s*\([^)]*\bPassword\b/is.test(credentialScript)
+  ? fail('credential-store.ps1 has no Password parameter')
+  : pass('credential-store.ps1 has no Password parameter');
+
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);
 }

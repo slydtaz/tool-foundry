@@ -30,6 +30,13 @@ receptor/ `handoff` com evidência documentada, ou por decisão explícita e apr
 Não inventar prefixo, representação do digest ou formato de serialização: nenhum valor
 assumido é contrato. Um 2xx obtido com codificação presumida nunca prova `done`.
 
+A incerteza acima é apenas sobre a **codificação do valor do header**: o HMAC SHA-256 é
+calculado sobre os **bytes exatos do corpo serializado** enviado, antes de qualquer
+re-serialização do JSON. Canonicalização não pode mudar silenciosamente whitespace ou ordem
+de chaves entre a assinatura e o envio. Um receptor que recalcule sobre um objeto reformatado
+pode rejeitar um payload válido: registrar essa possibilidade como limitação/contra-evidência,
+não como prova de entrega.
+
 A chave HMAC fica no armazenamento local de credenciais do PC
 (`scripts/credential-store.ps1`, DPAPI) ou no ambiente do receptor — nunca no chat, no
 repositório, em log, em screenshot ou no ledger. O ledger registra a verificação como
