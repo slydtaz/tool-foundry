@@ -235,7 +235,7 @@ Se `opencode mcp list` estiver disponível, executar e classificar cada linha em
 
 - [ ] **Step 2: webhook-verify.mjs**
 
-Ler `WEBHOOK_URL` e `WEBHOOK_SECRET` de `process.env`. `--dry-run` imprime payload e assinatura **mascarada**, sem `fetch`. Modo normal envia POST, imprime status e tempo; nunca imprime o secret. Exigir flag `--i-understand-this-sends-data` para envio real.
+Ler `WEBHOOK_URL` e `WEBHOOK_SECRET` de `process.env`. A codificação do valor de `X-SiteSetup-Signature` é `n/d` até o receptor real ser confirmado: exigir `SIGNATURE_FORMAT` como `hex` ou `sha256=hex` para envio real; sem isso, `--dry-run` imprime `signatureEncoding: "n/d"` e assinatura **mascarada**, sem `fetch`. Modo normal envia POST, imprime status e tempo; nunca imprime o secret. Exigir flag `--i-understand-this-sends-data` para envio real. Um 2xx nunca marca `done`.
 
 - [ ] **Step 3: credential-store.ps1**
 
@@ -243,7 +243,7 @@ Usar `[System.Security.Cryptography.ProtectedData]::Protect` com `DataProtection
 
 - [ ] **Step 4: Testes estáticos dos scripts**
 
-Em `tests/static.mjs`, exigir: `opencode mcp list` no preflight; `sent:false` e `--dry-run` no webhook script; `Read-Host -AsSecureString` e ausência de `param(` com `Password` no PowerShell.
+Em `tests/static.mjs`, exigir: `opencode mcp list` no preflight; `sent:false`, `--dry-run`, `SIGNATURE_FORMAT` e `n/d` no webhook script; `Read-Host -AsSecureString` e ausência de `param(` com `Password` no PowerShell.
 
 - [ ] **Step 5: Rodar teste**
 
