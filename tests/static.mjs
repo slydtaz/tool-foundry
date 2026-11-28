@@ -299,6 +299,8 @@ for (const marker of [
   'SITE.adsEnabled',
   'dry-run',
   'untrusted',
+  'reuse-before-create',
+  'secondary account',
 ]) {
   skillSetup.includes(marker)
     ? pass(`site-setup SKILL.md contains: ${marker}`)
