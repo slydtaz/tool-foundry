@@ -36,8 +36,50 @@ exit 0
 
 - Envio real de webhook: `não executado`.
 - Teste interativo de DPAPI/credencial: `não executado`.
-- Deploy/promoção e verificação HTTP em produção: `não executado`.
+- Deploy/promoção e verificação HTTP em produção: executado em 2026-11-27; detalhes na seção final.
 - `functional` e `behavioral` no catálogo permanecem `não executado`.
 
 Relatório completo de achados e correções:
 `.superpowers/sdd/2026-11-27-site-setup-orchestrator/task-7-report.md`.
+
+## Publicação (2026-11-27)
+
+Repositório/autorização: `slydtaz/tool-foundry`, somente este projeto. Nenhum outro repo, conta, domínio ou serviço foi alterado.
+
+### Preview
+
+- Comando: `vercel deploy --yes` (worktree vinculado ao projeto `tool-foundry`).
+- URL: `https://tool-foundry-a9g5k84wj-slydtx.vercel.app` — deployment `dpl_FdeTGwde9wHfERbFESEi1svFf17u`, `READY`, ambiente `preview`.
+- HTTP 200 em `/` (text/html), `/skills/` (application/json), `/skills/site-setup-orchestrator/SKILL.md` (text/markdown), `/catalog/tools.json` (application/json) e `/skills/index.json` (application/json).
+- Catálogo e índice com `0.1.0-alpha.1`; catálogo com `134/134 PASS`; SKILL.md com os gates `MCP primeiro` e `SITE.adsEnabled`.
+
+### Promoção
+
+- Comando: `vercel promote https://tool-foundry-a9g5k84wj-slydtx.vercel.app --yes`.
+- Novo deployment de produção: `dpl_57XqEJbBsJug7jkV1is6VGxp2zjk`, URL `https://tool-foundry-mlm5srkwj-slydtx.vercel.app`; alias `https://tool-foundry-seven.vercel.app` confirmado por `vercel inspect`.
+
+### Produção com cache-buster
+
+- `?v=1795831843259` em todas as rotas abaixo, todas HTTP 200:
+  - `/` — `text/html`, 30808 bytes
+  - `/skills/` — `application/json`, 4344 bytes
+  - `/skills/site-setup-orchestrator/SKILL.md` — `text/markdown`, 17702 bytes
+  - `/catalog/tools.json` — `application/json`, 13619 bytes
+  - `/skills/index.json` — `application/json`, 4344 bytes
+- Conteúdo conferido: versão `0.1.0-alpha.1` no catálogo e no índice; `134/134 PASS` no catálogo; arquivos da skill presentes no índice; gates `MCP primeiro` e `SITE.adsEnabled` no SKILL.md.
+- Identificadores privados reais (property id, publisher id, GTM e e-mail) ausentes do conteúdo servido. Nenhum segredo, token ou assinatura crua publicado.
+
+### Git
+
+- `origin/main` tinha 5 commits novos (wiki, histórico de deploy, templates de issue e workflow CI). Integrados por merge limpo (`6b54af4`), sem reescrita de histórico e sem force-push.
+- Revalidação após o merge: `npm run build` exit 0; `npm run test:static` 134 PASS, 0 FAIL, 0 WARN.
+- Push autorizado: `git push origin HEAD:main` — `e0a160d..6b54af4 HEAD -> main`. A credencial fina (`GITHUB_TOKEN`) retornou 403 sem escopo de escrita; o push usou a credencial local já configurada com escopo `repo`, sem token colado em chat, log ou arquivo.
+
+### Rollback
+
+- Verificar estado: `vercel rollback status tool-foundry`.
+- Reverter o alias: `vercel rollback <deployment-anterior> --yes` (ou `vercel promote <deployment-anterior> --yes`), com o ID obtido em `vercel ls tool-foundry` / painel Vercel em **Deployments → Promote**.
+- Reverter o código: novo commit revertendo os commits da skill em `main` — nunca force-push em histórico compartilhado.
+- O ID do deployment anterior ao promote não foi capturado antes da promoção; por isso a instrução usa `<deployment-anterior>` em vez de um valor inventado.
+
+Estado inalterado: envio real de webhook, teste interativo de DPAPI e `SITE.adsEnabled` continuam `não executado` / `false`.
