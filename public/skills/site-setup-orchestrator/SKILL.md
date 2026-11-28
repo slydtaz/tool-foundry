@@ -168,7 +168,7 @@ Uma linha por capacidade, sem segredo:
 
 | Etapa | Capacidade | Método | Fonte/URL | Data | Saída observada | Limitação | Contra-evidência | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 1 | MCP `github` | mcp | catálogo local | 2026-11-27 | `needs authentication` | sem OAuth | — | `blocked` |
+| 1 | MCP `github` | mcp | catálogo local | 2026-11-27 | `needs authentication` | sem OAuth | `n/d` | `blocked` |
 | 2 | Vercel deploy | mcp | projeto `tool-foundry` | 2026-11-27 | HTTP 200 + marker `site-setup` no ar; commit `abc1234` na branch `main` | cache CDN de até 60s | deployment anterior ainda acessível por URL direta, mas não é o promovido | `done` |
 
 Regras do ledger: `método` é `mcp`, `browser` ou `handoff`; `n/d` quando o dado não foi observado; contra-evidência é obrigatória quando o resultado parecer bom demais; nenhuma célula contém credencial.

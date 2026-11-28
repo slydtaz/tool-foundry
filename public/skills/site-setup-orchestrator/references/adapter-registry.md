@@ -19,7 +19,8 @@ Regras de leitura:
   `agent-browser` nunca substitui `handoff` quando há credencial na tela.
 - A coluna `gate` usa as classes de `approval-and-evidence.md`: `read`,
   `reversible-write`, `external-mutation` ou `irreversible`. Toda linha que não é `read`
-  exige aprovação explícita antes da execução e rollback descrito.
+  exige **aprovação explícita por item antes da execução** e rollback descrito; a aprovação
+  do plano não substitui esse gate.
 - A coluna `evidência` descreve o efeito observável que vira linha do ledger. Status HTTP,
   mensagem de sucesso e "parece pronto" não são evidência.
 
@@ -32,7 +33,8 @@ Regras de leitura:
 | GitHub | inspecionar workflow e nomes de secrets referenciados | `github` (`get_file_contents`, `search_code`) | `agent-browser` | `read` | nomes `secrets.X` extraídos do workflow, sem valor algum |
 | GitHub | confirmar presença de secret do repositório | `n/d` (o adaptador observado é somente leitura) | `handoff` | `read` | `presente`/`ausente` por nome, verificado na página do provedor; conteúdo sempre `n/d` |
 | GitHub | criar ou alterar secret | `n/d` | `handoff` | `external-mutation` | nome `presente` na página, data e origem; valor nunca lido nem registrado |
-| GitHub | commit, push, merge ou force-push | `n/d` (escrita não exposta no adaptador observado) | `handoff` (CLI local com aprovação) | `external-mutation` | `get_commit`/`list_branches` confirmam o SHA no remoto após o push |
+| GitHub | commit, push ou merge | `n/d` (escrita não exposta no adaptador observado) | `handoff` (CLI local com aprovação) | `external-mutation` | `get_commit`/`list_branches` confirmam o SHA no remoto após o push |
+| GitHub | force-push em histórico compartilhado | `n/d` (escrita não exposta no adaptador observado) | `handoff` (CLI local com aprovação) | `irreversible` | confirmação explícita por escrito, alternativa `git revert` recusada e SHA remoto conferido depois |
 | Vercel | ler projeto, deployments e origem git | `vercel` (`list_projects`, `get_project`, `list_deployments`, `get_deployment`, `get_git_deployment_context`) | `agent-browser` | `read` | projeto, deployment id, commit, branch e repositório do deployment |
 | Vercel | listar env vars e ambientes | `vercel` (`get_project_env`, `filter_project_envs`) | `agent-browser` | `read` | nomes e escopos (`production`, `preview`, `development`); valor nunca é lido nem impresso |
 | Vercel | criar ou editar env var | `vercel` (`create_project_env`, `edit_project_env`) | `handoff` | `external-mutation` | nome presente no ambiente esperado e comportamento que só existe com a variável; valor registrado como `presente` |
@@ -49,7 +51,7 @@ Regras de leitura:
 | Search Console | enviar sitemap ou pedir indexação | `search-console` (`sitemaps_submit`, `indexing_submit`) | `handoff` | `external-mutation` | nova leitura mostra o sitemap submetido e o pedido registrado; indexação em si é `n/d` até o provedor processar |
 | AdSense | ler status da conta e do site | `search-console` (`adsense_accounts`, `adsense_report`) | `handoff` | `read` | status com data e publisher `pub-XXXX`; `SITE.adsEnabled` continua `false` |
 | AdSense | ativar anúncios ou alterar configuração de aprovação | `n/d` (fora do escopo do agente) | `handoff` | `irreversible` | somente o usuário executa; o ledger registra a decisão dele, nunca uma ativação feita pelo agente |
-| Make | ler ambiente, organização e teams | `make` (`environment_get`) | `n/d` | `read` | zone, organização e teams observados na resposta |
+| Make | ler ambiente, organização e teams | `make` (`environment_get`) | `agent-browser` | `read` | zone, organização e teams observados na resposta; limite: sem MCP, a UI pode não expor os ids exatos |
 | Make | inventariar conexões e cenários (`reuse-before-create`) | `make` (`custom_app_connection_list`, `scenario_list`, `scenario_get`) | `agent-browser` | `read` | `connectionId` em uso, app, rótulo e status por cenário; divergência entre as fontes vira contra-evidência |
 | Make | criar conexão nova | `make` (`connection_create`, `connection_get`) | `handoff` | `external-mutation` | `requestId` guardado e `connection_get` com `status`, `connectionId` e `grantedScopes` |
 | Make | rodar cenário e ler execução | `make` (`scenario_run`, `scenario_execution_list`, `scenario_execution_get`) | `handoff` | `external-mutation` | execução com o mesmo `correlationId` do payload e módulo que processou o evento |

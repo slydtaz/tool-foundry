@@ -8,17 +8,18 @@ evidência vai provar o efeito**. Sem resposta para as duas, a ação não acont
 | classe | definição | exemplos | gate | rollback mínimo |
 |---|---|---|---|---|
 | `read` | Consulta sem alterar estado. Idempotente e repetível. | listar branches, `get_project`, `sites_list`, `scenario_get`, `search_projects` | nenhum; executar direto | não se aplica |
-| `reversible-write` | Cria ou altera algo cujo retorno ao estado anterior é conhecido e testável, sem tocar produção. | branch nova, PR em rascunho, conexão nova no Make, env var de `preview`, sitemap reenviado | rollback escrito antes; coberto pela aprovação do plano | apagar branch/conexão criada, reverter env var, promover o deployment anterior |
-| `external-mutation` | Muda o que terceiros veem ou o que roda em produção, mesmo que reversível com esforço. | push, merge, `vercel deploy`/`vercel promote`, `sitemaps_submit`, `connection_create` com conta real, envio de e-mail | aprovação explícita por item, com efeito e rollback na mensagem | `git revert`, `request_rollback`, desativar cenário, remover apenas a conexão criada nesta execução |
+| `reversible-write` | Cria ou altera algo cujo retorno ao estado anterior é conhecido e testável, sem tocar produção. | branch nova, PR em rascunho, arquivo temporário local, rascunho de config sem publicação | aprovação explícita por item, com efeito e rollback na mensagem | apagar branch criada, descartar rascunho, restaurar arquivo anterior |
+| `external-mutation` | Muda o que terceiros veem ou o que roda em produção, mesmo que reversível com esforço. | push, merge, `vercel deploy`/`vercel promote`, `sitemaps_submit`, `connection_create` com conta real, env var de `preview`, envio de e-mail | aprovação explícita por item, com efeito e rollback na mensagem | `git revert`, `request_rollback`, desativar cenário, remover apenas a conexão criada nesta execução |
 | `irreversible` | Não existe retorno técnico: apagar dados, encerrar conta, comprar, aceitar termos, ativar anúncios, rotacionar segredo sem cópia. | exclusão de projeto, compra de domínio, ativação de AdSense, force-push em histórico compartilhado | aprovação explícita + confirmação do usuário + alternativa recusada registrada | compensação apenas (recriar, reenviar, comunicar); nunca "desfazer" |
 
 Regras de aplicação:
 
 - `read` é o padrão de toda primeira chamada. Nenhuma etapa começa por escrita.
-- `reversible-write` continua sendo escrita: se não estava listada no plano aprovado, pede
-  aprovação própria antes de executar.
-- `external-mutation` nunca é coberta por "aprovei o plano" de forma genérica. A aprovação
-  nomeia o alvo, o efeito e o rollback.
+- Regra canônica: **toda ação que não é `read` exige aprovação explícita por item antes da
+  execução**. Isso vale para `reversible-write`, `external-mutation` e `irreversible`; a
+  aprovação do plano nunca substitui o gate do item.
+- A aprovação nomeia o alvo, o efeito e o rollback. Silêncio ou aprovação genérica não
+  autorizam mutação alguma.
 - `irreversible` não é executada por conveniência. Ela é oferecida ao usuário com a
   alternativa reversível ao lado; se ele recusar a alternativa, a recusa é registrada.
 - Silêncio, demora ou "pode seguir" sem alvo definido não são aprovação. Aprovação dada para
