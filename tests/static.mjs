@@ -318,6 +318,22 @@ skillSetup.includes(SETUP_TARGET)
       `catalog=${setupTool?.version} index=${setupEntry?.version} skill=${skillSetup.includes(SETUP_TARGET)}`,
     );
 
+// 15b. Make account-inventory contract (reuse, secondary accounts, credentials on Make's page)
+const makeRefPath = join(root, 'skills/site-setup-orchestrator/references/make.md');
+const makeRef = existsSync(makeRefPath) ? readFileSync(makeRefPath, 'utf8') : '';
+for (const marker of [
+  'reuse-before-create',
+  'custom_app_connection_list',
+  'connection_create',
+  'connection_get',
+  'secondary account',
+  'As credenciais são digitadas na página do Make, não no chat.',
+]) {
+  makeRef.includes(marker)
+    ? pass(`references/make.md contains: ${marker}`)
+    : fail(`references/make.md missing: ${marker}`);
+}
+
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);
 }
