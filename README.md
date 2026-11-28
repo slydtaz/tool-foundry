@@ -1,0 +1,26 @@
+# tool-foundry
+
+Projeto Vercel no time slydtx, conectado ao repositório GitHub slydtaz conforme documentado aqui.
+
+- Projeto Vercel: `tool-foundry` (prj_QoEa5BuMG6Hs2d1i7BqYSCaGHMQE)
+- Framework: vite
+- URL de produção: https://tool-foundry-3s14ednfk-slydtx.vercel.app
+- Repositório: slydtaz/tool-foundry
+- Branch de produção: `main`.
+
+## Estado da fonte
+
+Fonte editável recuperada em: `C:\Users\MARY\OneDrive\Desktop\agents code workspace\Biblioteca de ferramentas completas`.
+
+The deploy history is in [docs/DEPLOY_HISTORY.md](docs/DEPLOY_HISTORY.md). Architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The local wiki is [docs/WIKI.md](docs/WIKI.md).
+
+## Visibilidade
+
+Público por decisão explícita do usuário.
+
+## Comandos
+
+`npm install`
+`npm run build`
+
+Use `vercel list tool-foundry --json` para consultar o histórico de deployments.
