@@ -66,10 +66,11 @@ function addServer(servers, rawName, status) {
 
 function readRecord(item, servers) {
   if (!item || typeof item !== 'object') return false;
-  if (!('name' in item) && !('status' in item) && !('state' in item) && !('error' in item)) {
+  if (!('name' in item) && !('id' in item) && !('server' in item) &&
+      !('status' in item) && !('state' in item) && !('error' in item)) {
     return false;
   }
-  addServer(servers, item.name, item.status ?? item.state ?? item.error);
+  addServer(servers, item.name ?? item.id ?? item.server, item.status ?? item.state ?? item.error);
   return true;
 }
 

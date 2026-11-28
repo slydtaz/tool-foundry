@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Signs the exact serialized body bytes. A 2xx is transport evidence only:
-// it never marks delivery done. Dry-run emits sent: false and makes no fetch.
+// it never marks delivery done. Dry-run makes no network call.
 import { createHmac } from 'node:crypto';
 
 const args = new Set(process.argv.slice(2));
