@@ -8,7 +8,7 @@
 ```text
 npm run build && npm run test:static
 exit 0
-133 checks: 133 PASS, 0 FAIL, 0 WARN
+134 checks: 134 PASS, 0 FAIL, 0 WARN
 ```
 
 - Build: Vite 5.4.21, 4 módulos transformados; `dist/index.html` 30.67 kB e
