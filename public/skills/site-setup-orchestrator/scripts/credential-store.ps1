@@ -20,6 +20,12 @@ function Assert-Target {
     }
 }
 
+function Get-AceSidValue {
+    param([Parameter(Mandatory = $true)] $Identity)
+    if ($Identity -is [System.Security.Principal.SecurityIdentifier]) { return $Identity.Value }
+    return $Identity.Translate([System.Security.Principal.SecurityIdentifier]).Value
+}
+
 function Set-PrivateAcl {
     param([Parameter(Mandatory = $true)][string] $Path)
 
@@ -30,6 +36,11 @@ function Set-PrivateAcl {
         [System.Security.AccessControl.AccessControlType]::Allow)
     $acl = Get-Acl -LiteralPath $Path
     $acl.SetAccessRuleProtection($true, $false)
+    foreach ($ace in @($acl.Access)) {
+        if ((Get-AceSidValue -Identity $ace.IdentityReference) -ne $sid.Value) {
+            $acl.RemoveAccessRuleSpecific($ace)
+        }
+    }
     $acl.SetAccessRule($rule)
     Set-Acl -LiteralPath $Path -AclObject $acl
 }
@@ -44,8 +55,8 @@ function Get-StorePath {
     $dir = Join-Path $root 'site-setup-orchestrator'
     if (-not (Test-Path -LiteralPath $dir -PathType Container)) {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
-        Set-PrivateAcl -Path $dir
     }
+    Set-PrivateAcl -Path $dir
     return Join-Path $dir "$Target.bin"
 }
 

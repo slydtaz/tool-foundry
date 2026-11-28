@@ -347,7 +347,7 @@ preflightScript.includes('opencode mcp list')
   ? pass('mcp-preflight.mjs runs opencode mcp list')
   : fail('mcp-preflight.mjs runs opencode mcp list');
 
-for (const marker of ['sent:false', '--dry-run', 'SIGNATURE_FORMAT', 'n/d']) {
+for (const marker of ['sent: false', '--dry-run', 'SIGNATURE_FORMAT', 'n/d']) {
   webhookScript.includes(marker)
     ? pass(`webhook-verify.mjs contains: ${marker}`)
     : fail(`webhook-verify.mjs missing: ${marker}`);
@@ -356,9 +356,9 @@ for (const marker of ['sent:false', '--dry-run', 'SIGNATURE_FORMAT', 'n/d']) {
 credentialScript.includes('Read-Host -AsSecureString')
   ? pass('credential-store.ps1 reads credentials as a secure string')
   : fail('credential-store.ps1 reads credentials as a secure string');
-/param\s*\([^)]*\bPassword\b/is.test(credentialScript)
-  ? fail('credential-store.ps1 has no Password parameter')
-  : pass('credential-store.ps1 has no Password parameter');
+!/\bPassword\b/i.test(credentialScript)
+  ? pass('credential-store.ps1 has no Password parameter')
+  : fail('credential-store.ps1 has no Password parameter');
 
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);

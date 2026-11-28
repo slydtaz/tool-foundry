@@ -20,16 +20,26 @@ function findCli() {
   return null;
 }
 
+const STATUS_SOURCE = 'needs\\s+authentication|needs\\s+auth|connected|failed|error|disconnected|unavailable|missing|not\\s+found|not\\s+configured|ready|active|online|healthy|ok';
+const STATUS_LINE = new RegExp(`^([A-Za-z0-9][A-Za-z0-9._-]{0,63})\\s+(${STATUS_SOURCE})\\b`, 'i');
+
 function safeName(value) {
-  const name = String(value ?? '')
-    .trim()
-    .replace(/^[-*•|✓✗✔✖×]+\s*/, '')
-    .split(/\s+/)[0];
-  return /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(name) ? name : null;
+  const name = String(value ?? '').trim();
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(name)) return null;
+  if (/^(?:ghp_|github_pat_|sk-|xox|AIza)/i.test(name)) return null;
+  if (/^[A-Za-z0-9+/=_-]{24,}$/.test(name)) return null;
+  return name;
 }
 
-function classify(raw) {
-  const text = String(raw ?? '').toLowerCase();
+function genericName(servers) {
+  let index = servers.length + 1;
+  let name = `server-${index}`;
+  while (servers.some((server) => server.name === name)) name = `server-${++index}`;
+  return name;
+}
+
+function classify(status) {
+  const text = String(status ?? '').toLowerCase();
   if (/needs? auth|authentication|unauthori[sz]ed|not logged|login required|expired/.test(text)) {
     return 'needs authentication';
   }
@@ -39,40 +49,41 @@ function classify(raw) {
   return 'missing';
 }
 
-function addServer(servers, name, status) {
-  const safe = safeName(name);
-  if (!safe) return;
-  const existing = servers.find((server) => server.name === safe);
+function addServer(servers, rawName, status) {
+  const observed = String(status ?? '').replace(/\s+/g, ' ').trim();
+  const name = safeName(rawName) ?? genericName(servers);
+  const statusClass = classify(observed);
+  const existing = servers.find((server) => server.name === name);
   if (!existing) {
-    servers.push({ name: safe, status: classify(status) });
+    servers.push({ name, status: statusClass });
     return;
   }
   const rank = ['missing', 'failed', 'needs authentication', 'connected'];
-  if (rank.indexOf(classify(status)) < rank.indexOf(existing.status)) {
-    existing.status = classify(status);
+  if (rank.indexOf(statusClass) < rank.indexOf(existing.status)) {
+    existing.status = statusClass;
   }
+}
+
+function readRecord(item, servers) {
+  if (!item || typeof item !== 'object') return false;
+  if (!('name' in item) && !('status' in item) && !('state' in item) && !('error' in item)) {
+    return false;
+  }
+  addServer(servers, item.name, item.status ?? item.state ?? item.error);
+  return true;
 }
 
 function readJson(value, servers) {
   if (Array.isArray(value)) {
-    for (const item of value) {
-      if (item && typeof item === 'object') {
-        addServer(servers, item.name ?? item.id ?? item.server, item.status ?? item.state ?? item.error);
-      }
-    }
+    for (const item of value) readRecord(item, servers);
     return true;
   }
   if (!value || typeof value !== 'object') return false;
   const list = value.servers ?? value.mcp ?? value.mcps ?? value;
   if (Array.isArray(list)) return readJson(list, servers);
   let found = false;
-  for (const [key, item] of Object.entries(list)) {
-    found = true;
-    if (item && typeof item === 'object') {
-      addServer(servers, item.name ?? item.id ?? key, item.status ?? item.state ?? item.error);
-    } else {
-      addServer(servers, key, item);
-    }
+  for (const item of Object.values(list)) {
+    if (readRecord(item, servers)) found = true;
   }
   return found;
 }
@@ -80,10 +91,10 @@ function readJson(value, servers) {
 function readText(text, servers) {
   const clean = text.replace(/\u001b\[[0-9;]*m/g, '');
   for (const line of clean.split(/\r?\n/)) {
-    if (/^\s*$/.test(line) || /no (mcp )?servers configured/i.test(line)) continue;
-    const name = safeName(line);
-    if (!name) continue;
-    addServer(servers, name, line);
+    const match = line.trim().replace(/^[-*•|✓✗✔✖×]+\s*/, '').match(STATUS_LINE);
+    // Only an anchored name + known status suffix is a server record; all
+    // other untrusted lines are ignored, so arbitrary tokens cannot leak.
+    if (match) addServer(servers, match[1], match[2]);
   }
 }
 
