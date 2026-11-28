@@ -92,7 +92,9 @@ connection_create({
 })
 ```
 
-O parâmetro é **`name`**, não `title`. A resposta traz `requestId`, `url`, `expiresAt` e
+O parâmetro é **`name`**, não `title`: é opcional na ferramenta, mas exigido por esta skill
+quando houver um rótulo claro disponível (ex.: `Suporte — MCP crítico`), para que o inventário
+identifique a conta sem expor segredo. A resposta traz `requestId`, `url`, `expiresAt` e
 `credentials[]`. Guardar `requestId` e `url` no estado local da execução; levar a `url` ao
 usuário por `handoff`. **As credenciais são digitadas na página do Make, não no chat.** O
 agente não pede, não recebe, não repete nem registra senha, código 2FA, captcha ou token;
@@ -110,12 +112,16 @@ capacidade; `declineReason`, URL expirada ou escopo maior que o planejado signif
 Criar e rodar cenário via MCP `make` somente quando o preflight mostrar o adaptador
 `connected` e a ferramenta exposta; se a resposta indicar `needs authentication`, fazer
 `handoff` na página do Make e repetir a leitura. Ferramentas de execução listadas no
-registro (por exemplo `scenario_run`, `scenario_execution_list`, `scenario_execution_get`)
-são usadas apenas se confirmadas no adaptador; se não estiverem expostas, registrar `n/d` e
-seguir por `handoff`, sem inventar chamada.
+registro (`scenario_run`, `scenario_execution_list`, `scenario_execution_get`,
+`scenario_execution_inspect`, `scenario_execution_module_get`) são usadas apenas se
+confirmadas no adaptador; se não estiverem expostas, registrar `n/d` e seguir por `handoff`,
+sem inventar chamada.
 
-Critério de pronto para um cenário: execução observada com o mesmo `correlationId` do payload
-e módulo que processou o evento. Status HTTP, `"success": true` ou tela verde provam
+Critério de pronto para um cenário: localizar a execução com `scenario_execution_list` e
+provar o processamento com `scenario_execution_get`, `scenario_execution_inspect` e
+`scenario_execution_module_get`, com o mesmo `correlationId` do payload. `scenario_get` prova
+apenas o blueprint e as conexões, não que aquele `correlationId` foi processado. Status HTTP,
+`"success": true` ou tela verde provam
 transporte, não processamento. A evidência entra no ledger com fonte `mcp`, URL/rota quando
 houver, data, método, limitação e contra-evidência (ex.: cenário desativado, team errado,
 conexão em outro app, `correlationId` diferente).

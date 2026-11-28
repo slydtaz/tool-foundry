@@ -41,7 +41,7 @@ da mensagem contém o `correlationId`; sem ele, o teste não prova correlação.
 |---|---|---|
 | enviar | MCP `make` (`google-email`) quando conectado; senão `handoff` | mensagem enviada vista na conta de origem, com data e assunto contendo o `correlationId` |
 | receber | leitura autorizada da caixa de entrada ou `handoff` | mensagem recebida com o mesmo `correlationId` no assunto, remetente e data observados |
-| correlacionar | `scenario_get`/execução do Make quando disponível | módulo que processou o evento com o mesmo `correlationId` do payload |
+| correlacionar | `scenario_execution_list` para localizar a execução; `scenario_execution_get`, `scenario_execution_inspect` e `scenario_execution_module_get` para provar o processamento | execução com o mesmo `correlationId` do payload e módulo que processou o evento; `scenario_get` prova só o blueprint/conexões |
 
 `2xx`, "enviado" ou tela de sucesso provam transporte, não recebimento. Envio e recebimento
 são duas linhas separadas do ledger, cada uma com URL/rota, data, método, limitação e
