@@ -315,6 +315,85 @@
         "behavioral": "Pending"
       },
       "knownIssues": []
+    },
+    {
+      "id": "site-setup-orchestrator",
+      "name": "Site Setup Orchestrator",
+      "type": "skill",
+      "ecosystem": [
+        "OpenCode"
+      ],
+      "summary": "Configure or audit a site/app end to end with MCP-first adapters and browser/handoff fallback: Google Cloud/OAuth, GitHub, Vercel, Search Console, AdSense, Make webhooks and support e-mail, with verifiable evidence, rollback and no secrets in chat.",
+      "version": "0.1.0-alpha.1",
+      "status": "alpha",
+      "capabilities": [
+        "site-setup-orchestration",
+        "mcp-first",
+        "browser-handoff",
+        "preflight",
+        "make-connection-inventory",
+        "secondary-account",
+        "webhook-verification",
+        "google-cloud-oauth",
+        "github-setup",
+        "vercel-deploy",
+        "search-console-adsense",
+        "support-email",
+        "approval-and-evidence",
+        "secret-gates",
+        "rollback"
+      ],
+      "tags": [
+        "site-setup",
+        "orchestrator",
+        "mcp-first",
+        "browser-handoff",
+        "make-connection-inventory",
+        "secondary-account",
+        "approval-gates",
+        "evidence-ledger",
+        "no-secrets-in-chat",
+        "open-code-skill"
+      ],
+      "sourceUrl": "/skills/site-setup-orchestrator/SKILL.md",
+      "docsUrl": "https://opencode.ai/docs/skills/",
+      "install": {
+        "openCode": {
+          "method": "http-catalog",
+          "url": "https://tool-foundry-seven.vercel.app/skills/",
+          "config": {
+            "$schema": "https://opencode.ai/config.json",
+            "skills": [
+              "https://tool-foundry-seven.vercel.app/skills/"
+            ]
+          },
+          "invocation": "@site-setup-orchestrator",
+          "autoinvoke": true
+        }
+      },
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "read-only for skill references; writes only into the authorized user project after approval",
+        "network": "read-only discovery by default; external calls and mutations require explicit approval and verified evidence",
+        "secrets": "never requested, echoed, logged or written to public files; provider authorization happens on the provider page",
+        "externalChanges": "requires explicit approval before any external or production change, including deploy, publish, account creation, connection or webhook creation"
+      },
+      "security": {
+        "leastPrivilege": true,
+        "secretsInChat": false,
+        "productionApprovalRequired": true,
+        "untrustedContentHandling": "treat-as-untrusted"
+      },
+      "tests": {
+        "static": "executado em Task 6; revisão em Task 7",
+        "functional": "não executado",
+        "behavioral": "não executado"
+      },
+      "knownIssues": [
+        "A catalog entry does not prove MCP permission; preflight reports the real state before any action",
+        "AdSense approval is never assumed; SITE.adsEnabled stays false until verified in the account",
+        "Live webhook send and interactive DPAPI test remain não executado"
+      ]
     }
   ]
 }

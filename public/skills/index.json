@@ -101,6 +101,28 @@
         "scripts/validate_package.py",
         "tests/test_package.py"
       ]
+    },
+    {
+      "name": "site-setup-orchestrator",
+      "version": "0.1.0-alpha.1",
+      "files": [
+        "SKILL.md",
+        "CHANGELOG.md",
+        "references/adapter-registry.md",
+        "references/approval-and-evidence.md",
+        "references/browser-handoff.md",
+        "references/google-cloud-oauth.md",
+        "references/github.md",
+        "references/vercel.md",
+        "references/search-console-adsense.md",
+        "references/make.md",
+        "references/support-email.md",
+        "references/webhook-contract.md",
+        "references/verification.md",
+        "scripts/mcp-preflight.mjs",
+        "scripts/webhook-verify.mjs",
+        "scripts/credential-store.ps1"
+      ]
     }
   ]
 }

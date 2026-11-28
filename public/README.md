@@ -18,6 +18,20 @@ limitations.
 - **Catalog:** `https://tool-foundry-seven.vercel.app/skills/`
 - **Description:** Use when discovering, evaluating, planning, building, validating, monetizing, launching, or improving a digital product or website end-to-end. Coordinates research, tools, design, engineering, security, privacy, QA, deployment, and growth with evidence-based gates. Includes a founder-motive audit, saturated-market checks, tool-efficiency discovery, adaptive decisioning driven by real consented data, a verified skill router by product area, and install guidance for five agent hosts.
 
+## Site Setup Orchestrator
+
+- **Type:** Agent Skill
+- **ID:** `site-setup-orchestrator`
+- **Name:** Site Setup Orchestrator
+- **Version:** 0.1.0-alpha.1
+- **Ecosystem:** OpenCode
+- **License:** MIT
+- **Status:** alpha
+- **Source:** `skills/site-setup-orchestrator/SKILL.md`
+- **Catalog:** `https://tool-foundry-seven.vercel.app/skills/`
+- **Description:** Configure or audit a site/app across Google Cloud/OAuth, GitHub, Vercel, Search Console, AdSense, Make webhooks and support e-mail with MCP first, browser/handoff fallback, evidence per step, rollback and no secrets in chat.
+- **Command:** `@site-setup-orchestrator`
+
 ## Install
 
 Add this URL to the `skills` array in `opencode.json` or `opencode.jsonc` (merge, do not replace):
