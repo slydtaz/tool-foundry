@@ -88,7 +88,7 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 
 - **Entrada:** resultado do preflight e o pedido do usuário.
 - **Ação:** perguntar só o que falta: domínio/URL, repositório, projeto Vercel, propriedade GSC, conta Make, identidade de suporte desejada. Montar o objeto `SITE` sem valores inventados.
-- **Saída verificável:** `SITE` com `url`, `repository`, `vercelProject`, `gscProperty`, `ga4PropertyId`, `adsensePublisherId`, `gtmContainerId`, `supportEmail` e `adsEnabled: false`. Placeholders como `GA4_PROPERTY_ID`, `pub-XXXX`, `GTM-XXXX` e `Suporte@Exemplo.com` substituem qualquer identificador real.
+- **Saída verificável:** `SITE` com `url`, `repository`, `vercelProject`, `gscProperty`, `ga4PropertyId`, `adsensePublisherId`, `gtmContainerId`, `supportEmail` e `adsEnabled: false`. Em documento público ou evidência, placeholders como `GA4_PROPERTY_ID`, `pub-XXXX`, `GTM-XXXX` e `Suporte@Exemplo.com` substituem qualquer identificador real; os IDs reais fornecidos pelo usuário ficam apenas no estado local de execução, nunca em arquivo publicado.
 - **Estado:** `done` quando os campos essenciais estão preenchidos ou explicitamente `n/d`; `blocked` se o usuário não puder informar um campo obrigatório.
 
 ### 3. Plano por adaptador
@@ -101,7 +101,7 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 ### 4. Cloud/OAuth
 
 - **Entrada:** projeto Google Cloud, escopos mínimos necessários e identidade que consentirá.
-- **Ação:** usar `gcp-iam`/`gcp-apikeys`/`gcp-resourcemanager` para papel e permissão quando disponível; abrir o navegador para criar o OAuth client e a consent screen. O secret vai para DPAPI ou env local — nunca para o chat.
+- **Ação:** usar `gcp-iam`/`gcp-apikeys`/`gcp-resourcemanager` para papel e permissão quando disponível; abrir o navegador para criar o OAuth client e a consent screen. O secret vai para o DPAPI local ou para um `.env` local que nunca é versionado e nunca é impresso em log — nunca para o chat.
 - **Saída verificável:** client ID (sem secret), escopos concedidos, data do consentimento e teste de leitura que prove o acesso.
 - **Estado:** `done` com teste de leitura aprovado; `blocked` se a chamada exigir OAuth ainda não concedido; `n/d` se o projeto não foi observado.
 
@@ -145,7 +145,7 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 - **Entrada:** ledger parcial de todas as etapas.
 - **Ação:** consolidar fonte/URL/data/método/limitação/contra-evidência; registrar rollback de cada mutação; listar o que ficou pendente.
 - **Saída verificável:** ledger final com estado por capacidade e um próximo passo para cada `blocked`/`não executado`.
-- **Estado:** `done` somente quando nenhum item ficou sem estado; caso contrário, o estado agregado é `blocked` e o relatório é explícito.
+- **Estado:** `done` somente quando cada item tem estado próprio e não há `blocked`; itens `não executado` e `n/d` permanecem distintos no ledger. O estado agregado é `blocked` apenas se existir item genuinamente bloqueado, e o relatório sempre lista o estado de cada item.
 
 ## Gates de segredo
 
@@ -169,7 +169,7 @@ Uma linha por capacidade, sem segredo:
 | Etapa | Capacidade | Método | Fonte/URL | Data | Saída observada | Limitação | Contra-evidência | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 1 | MCP `github` | mcp | catálogo local | 2026-11-27 | `needs authentication` | sem OAuth | — | `blocked` |
-| 2 | Vercel deploy | mcp | projeto `tool-foundry` | 2026-11-27 | HTTP 200 + marker | cache CDN | deploy anterior ainda ativo | `done` |
+| 2 | Vercel deploy | mcp | projeto `tool-foundry` | 2026-11-27 | HTTP 200 + marker `site-setup` no ar; commit `abc1234` na branch `main` | cache CDN de até 60s | deployment anterior ainda acessível por URL direta, mas não é o promovido | `done` |
 
 Regras do ledger: `método` é `mcp`, `browser` ou `handoff`; `n/d` quando o dado não foi observado; contra-evidência é obrigatória quando o resultado parecer bom demais; nenhuma célula contém credencial.
 
