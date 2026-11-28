@@ -49,7 +49,7 @@ function classify(status) {
   if (/\bnot\s+(?:configured|found|present|available)\b|\bno\s+(?:connection|server)\b/.test(text)) {
     return 'missing';
   }
-  if (/\bnot\s+(?:connected|ready|active|online|healthy|working)\b|\b(?:failed|error|disconnected|unavailable|crashed)\b/.test(text)) {
+  if (/\bnot\s+(?:connected|ready|active|online|healthy|ok|working)\b|\b(?:failed|error|disconnected|unavailable|crashed)\b/.test(text)) {
     return 'failed';
   }
   const exact = new Set(['connected', 'ready', 'active', 'online', 'healthy', 'ok']);

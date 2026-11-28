@@ -387,6 +387,14 @@ const exactIdx = preflightScript.indexOf('exact.has(text)');
 negIdx >= 0 && preflightScript.includes('no\\s+(?:connection') && exactIdx > negIdx
   ? pass('mcp-preflight.mjs negates status before positive branches')
   : fail('mcp-preflight.mjs negates status before positive branches');
+const failedBranch = preflightScript.split(/\r?\n/).find((line) => line.includes('not\\s+(?:connected')) ?? '';
+const negatedStatus = failedBranch.match(/not\\s\+\(\?:([^)]+)\)/)?.[1] ?? '';
+const negatedTokens = new Set(negatedStatus.split('|'));
+const loosePositiveIdx = preflightScript.indexOf('|\\bok\\b');
+negatedTokens.has('ok') && negatedTokens.has('working') &&
+  negIdx >= 0 && negIdx < loosePositiveIdx && exactIdx > negIdx
+  ? pass('mcp-preflight.mjs negates ok and working before the loose positive branch')
+  : fail('mcp-preflight.mjs negates ok and working before the loose positive branch');
 preflightScript.includes("state: 'blocked'") && preflightScript.includes('reason:') &&
   /exit code 2/.test(skillSetup)
   ? pass('preflight blocked state and exit code are explicit')
