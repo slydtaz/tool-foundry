@@ -83,3 +83,7 @@ Repositório/autorização: `slydtaz/tool-foundry`, somente este projeto. Nenhum
 - O ID do deployment anterior ao promote não foi capturado antes da promoção; por isso a instrução usa `<deployment-anterior>` em vez de um valor inventado.
 
 Estado inalterado: envio real de webhook, teste interativo de DPAPI e `SITE.adsEnabled` continuam `não executado` / `false`.
+
+### Pós-push
+
+Após o push para `main`, a integração Git da Vercel criou e promoveu automaticamente um deployment de produção adicional. O alias `https://tool-foundry-seven.vercel.app` foi reverificado com cache-buster: catálogo e índice em `0.1.0-alpha.1`, catálogo `134/134 PASS`, scripts da skill no índice e gates presentes no SKILL.md. O ID do deployment pode mudar a cada push, por isso não é fixado nesta evidência; o conteúdo publicado permanece o mesmo.
