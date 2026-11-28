@@ -34,6 +34,22 @@ for (const file of [
   'prompts/tool-builder-lifecycle.md',
   'templates/repository-layout.md',
   'templates/integration-request.md',
+  'skills/site-setup-orchestrator/SKILL.md',
+  'skills/site-setup-orchestrator/CHANGELOG.md',
+  'skills/site-setup-orchestrator/references/adapter-registry.md',
+  'skills/site-setup-orchestrator/references/approval-and-evidence.md',
+  'skills/site-setup-orchestrator/references/browser-handoff.md',
+  'skills/site-setup-orchestrator/references/google-cloud-oauth.md',
+  'skills/site-setup-orchestrator/references/github.md',
+  'skills/site-setup-orchestrator/references/vercel.md',
+  'skills/site-setup-orchestrator/references/search-console-adsense.md',
+  'skills/site-setup-orchestrator/references/make.md',
+  'skills/site-setup-orchestrator/references/support-email.md',
+  'skills/site-setup-orchestrator/references/webhook-contract.md',
+  'skills/site-setup-orchestrator/references/verification.md',
+  'skills/site-setup-orchestrator/scripts/mcp-preflight.mjs',
+  'skills/site-setup-orchestrator/scripts/webhook-verify.mjs',
+  'skills/site-setup-orchestrator/scripts/credential-store.ps1',
 ]) {
   existsSync(join(root, file)) ? pass(`file exists: ${file}`) : fail(`file missing: ${file}`);
 }
@@ -201,7 +217,7 @@ for (const name of [
 }
 
 // 11. Public distribution carries no client-specific identifiers
-const clientIds = /565763914|pub-1903855512494155|GTM-WLRH4RGN/;
+const clientIds = /565763914|pub-1903855512494155|GTM-WLRH4RGN|macedoartur1250@gmail\.com/;
 const withIds = textFiles.filter((file) => clientIds.test(readFileSync(file, 'utf8')));
 withIds.length === 0
   ? pass('no client identifiers in public distribution')
@@ -272,6 +288,33 @@ for (const rel of ['SKILL.md', ...refs]) {
 mismatches.length === 0
   ? pass('all three skill copies are byte-identical')
   : fail('all three skill copies are byte-identical', mismatches.join(', '));
+
+// 15. site-setup-orchestrator package contract
+const setupSkillPath = join(root, 'skills/site-setup-orchestrator/SKILL.md');
+const skillSetup = existsSync(setupSkillPath) ? readFileSync(setupSkillPath, 'utf8') : '';
+for (const marker of [
+  'MCP primeiro',
+  'handoff',
+  'n/d',
+  'SITE.adsEnabled',
+  'dry-run',
+  'untrusted',
+]) {
+  skillSetup.includes(marker)
+    ? pass(`site-setup SKILL.md contains: ${marker}`)
+    : fail(`site-setup SKILL.md missing: ${marker}`);
+}
+const SETUP_TARGET = '0.1.0-alpha.1';
+const setupTool = tools.tools?.find((t) => t.id === 'site-setup-orchestrator');
+const setupEntry = index.skills?.find((s) => s.name === 'site-setup-orchestrator');
+setupTool?.version === SETUP_TARGET &&
+setupEntry?.version === SETUP_TARGET &&
+skillSetup.includes(SETUP_TARGET)
+  ? pass(`site-setup-orchestrator surfaces agree on ${SETUP_TARGET}`)
+  : fail(
+      `site-setup-orchestrator surfaces agree on ${SETUP_TARGET}`,
+      `catalog=${setupTool?.version} index=${setupEntry?.version} skill=${skillSetup.includes(SETUP_TARGET)}`,
+    );
 
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);
