@@ -62,6 +62,48 @@ fora:        nenhum deploy em outro projeto, nenhuma env var alterada sem pedido
   distintas, com aprovações distintas.
 - `deploy` e `promote` não autorizam compra de domínio, plano ou recurso pago.
 
+## Identidade de produto e conta Vercel
+
+Quando o proprietário pedir explicitamente, a conta Vercel pode ser criada com a
+identidade de suporte do produto, por `handoff` na página da Vercel. Aplicar
+**reuse-before-create**: conferir se já existe conta utilizável e se o projeto
+alvo já está nela antes de criar outra. Criar conta duplicada por não ter
+consultado é achado de revisão.
+
+Somente conta no plano **Hobby gratuito**. Plano pago, meio de pagamento, cobrança ou
+upgrade viram `blocked` até nova aprovação explícita: o agente não aceita termos
+comerciais nem registra pagamento. Verificação de e-mail é `handoff`; nenhum
+código, senha ou 2FA entra no chat.
+
+`done` exige: conta visível na página na data observada, projeto lido por
+`list_projects`/`get_project` no time correto e o plano gratuito confirmado na
+interface. "Conta criada" dita pelo usuário sem leitura posterior continua
+`blocked`.
+
+## Transferência de projeto
+
+- Pré-condições: o projeto existe na origem, o agente tem owner confirmado por
+  leitura, e o e-mail de destino já é **membro** do time receptor. Sem membro,
+  a transferência fica `blocked` — nunca criar convite, time ou conta nova por
+  conta própria.
+- Iniciar no dashboard da Vercel ou via REST; aceitar com
+  `accept_project_transfer_request` somente quando o código real vier da página
+  do outro lado (via `handoff`). Nunca pedir o código no chat, nunca adivinhar.
+- Depois do aceite, verificar `teamId` com `get_project` e conferir que o projeto
+  esperado aparece no time destino. Registrar data, origem, teamId anterior e o
+  novo, além do rollback conhecido. Sem rollback conhecido ou sem aprovação
+  explícita por item: `blocked`.
+- Transferir não autoriza deploy, promoção, env var, domínio ou cobrança. Cada
+  capacidade mantém seu próprio gate.
+
+## MCP indisponível no escopo
+
+`list_projects` pode responder `403` com `scope` e `teamId` (ex.: escopo
+autorizado apenas para outro time). Nesse caso, usar `authorize_team_access`
+para que o proprietário autorize o escopo na página da Vercel, ou fallback de
+CLI local com escopo explícito e aprovação. `403` nunca significa "sem projetos"
+e nunca vira `done`: registrar a mensagem, a data e o estado `blocked`.
+
 ## Markers obrigatórios antes de `done`
 
 Conferir na URL pública do deployment promovido, com o corpo da resposta e o `snapshot`,

@@ -19,7 +19,7 @@ Configure um site/app de ponta a ponta com **MCP first with browser/handoff fall
 ## Quando usar e quando NÃO usar esta skill
 
 **Use esta skill quando:**
-- O pedido é configurar, conectar ou auditar um site/app com Google Cloud/OAuth, GitHub, Vercel, Search Console, AdSense, Make/webhooks ou e-mail de suporte.
+- O pedido é configurar, conectar ou auditar um site/app com Google Cloud/OAuth, GitHub, Vercel, Search Console, AdSense, Make/webhooks, e-mail de suporte ou cofre Bitwarden local.
 - É preciso decidir, capacidade por capacidade, entre MCP, browser seguro e `handoff` humano, com evidência do resultado.
 - O usuário quer um ledger final do que ficou `done`, `blocked`, `não executado` ou `n/d`.
 
@@ -74,6 +74,20 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 - **`secondary account`:** MCPs críticos (identidade, e-mail, webhooks, deploy ou qualquer permissão de escrita) exigem a conta principal do usuário **e** uma conta de serviço documentada como `secondary account` (ex.: `Suporte@Exemplo.com`), criada via `handoff`. A secundária é o fallback; a primária continua sendo a identidade auditável.
 - Se o serviço não tiver app no Make, registrar a `secondary account` como identidade de fallback e conectar o MCP correspondente com handoff separado. A skill não inventa capacidade que o Make não tem.
 - `connection_create` devolve `url` e `requestId`; abrir o `url` via `handoff` (credenciais digitadas na página do Make), guardar o `requestId` e confirmar com `connection_get` (`status`, `connectionId`, `grantedScopes`).
+
+## Identidade de produto
+
+- A identidade de suporte do produto pode ser reutilizada como **conta Vercel** quando o proprietário pedir explicitamente. Aplicar `reuse-before-create`: inventariar conta/projeto existente antes de criar outra.
+- Somente **Hobby gratuito**. Plano pago, meio de pagamento ou cobrança = `blocked` até nova aprovação. Criação de conta e verificação de e-mail são `handoff`, sem código no chat.
+- Transferência de projeto exige owner na origem e membro no time destino; aceite via `handoff` com `accept_project_transfer_request` e confirmação de `teamId` por `get_project`. Sem aprovação, sem membro ou sem rollback conhecido: `blocked`.
+- `403` do MCP `vercel` com `scope`/`teamId` exige `authorize_team_access` (página do provedor) ou CLI local com aprovação; nunca significa "sem projetos" e nunca vira `done`.
+
+## Bitwarden
+
+- O adaptador `bitwarden` é local-only e roda com permissões mínimas (`unlock`, `status`, `sync`, `create_folder`). Nunca hospedar em nuvem, nunca expor leitura/escrita de cofre ao modelo.
+- **senha nunca no modelo**: e-mail, URL, título e notas não-secretas podem ir ao cofre; a senha é gerada e gravada na máquina do usuário por `scripts/bitwarden-vault.ps1`. Se um plano pedir valor de senha como argumento de ferramenta, parar e marcar `blocked`.
+- `dry-run` é o padrão; executar de fato exige aprovação explícita. `BW_SESSION` é lido do ambiente local, nunca escrito em arquivo servido, log ou chat.
+- `done` exige estado textual (`presente`/`já existia`) e leitura posterior sem valor; cofre bloqueado ou sessão ausente é `blocked`.
 
 ## Fluxo de 10 etapas
 
@@ -182,7 +196,8 @@ Regras do ledger: `método` é `mcp`, `browser` ou `handoff`; `n/d` quando o dad
 | `references/browser-handoff.md` | A ação exige login, captcha, 2FA, pagamento ou senha. |
 | `references/google-cloud-oauth.md` | Vai criar OAuth client, consent screen ou papel no Google Cloud. |
 | `references/github.md` | Vai mexer em repositório, branch, PR ou secrets. |
-| `references/vercel.md` | Vai configurar projeto, env vars, deploy ou promoção. |
+| `references/vercel.md` | Vai configurar projeto, env vars, deploy, promoção, conta ou transferência. |
+| `references/bitwarden.md` | Vai desbloquear o cofre, criar pasta ou gravar credencial sem expor senha ao modelo. |
 | `references/search-console-adsense.md` | Vai ler propriedade/sitemap ou checar status do AdSense. |
 | `references/make.md` | Vai reutilizar/criar conexão, inventariar contas ou rodar cenário. |
 | `references/support-email.md` | Vai criar e validar o e-mail de suporte. |
@@ -196,6 +211,7 @@ Regras do ledger: `método` é `mcp`, `browser` ou `handoff`; `n/d` quando o dad
 | `scripts/mcp-preflight.mjs` | Emite JSON de status dos MCPs, sem imprimir tokens. |
 | `scripts/webhook-verify.mjs` | Testa o webhook; `--dry-run` não envia nada e mascara a assinatura. |
 | `scripts/credential-store.ps1` | `Set`/`Get`/`Remove-SiteSetupCredential` no DPAPI local, sem senha em argv. |
+| `scripts/bitwarden-vault.ps1` | Grava item no Bitwarden com senha gerada localmente; `-DryRun` não cria nada. |
 
 ## Rollback e encerramento
 

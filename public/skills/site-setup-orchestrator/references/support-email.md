@@ -20,6 +20,16 @@ documento público, o único endereço de exemplo é `Suporte@Exemplo.com`.
    chamada de leitura autorizada que prove acesso. A declaração "criei" é evidência de
    execução pelo usuário, não de efeito; sem verificação, o item fica `blocked`.
 
+## Reutilização como identidade da conta Vercel
+
+A conta de suporte pode ser reutilizada como identidade da **conta Vercel**
+somente com pedido explícito do proprietário. Aplicar `reuse-before-create`
+também aqui: conferir se já existe conta Vercel utilizável antes de criar outra.
+A verificação de e-mail continua `handoff`, sem código no chat; plano pago,
+meio de pagamento ou cobrança fica `blocked` até autorização nova. A criação e a
+transferência de projeto seguem `vercel.md` — a identidade de suporte é a conta,
+não uma permissão automática de deploy.
+
 ## Credencial local
 
 A credencial da conta fica no PC do usuário via `scripts/credential-store.ps1`

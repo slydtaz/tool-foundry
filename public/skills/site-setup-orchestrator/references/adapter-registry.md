@@ -43,6 +43,10 @@ Regras de leitura:
 | Vercel | deploy de preview ou produção | `vercel` (`create_deployment`) | `handoff` (CLI local com aprovação: `vercel deploy`) | `external-mutation` | deployment `READY`, com commit/branch esperados, acessível na URL |
 | Vercel | promover para produção | `vercel` (`request_promote`, `list_promote_aliases`) | `handoff` (CLI local com aprovação: `vercel promote`) | `external-mutation` | alias de produção aponta para o deployment promovido e markers conferidos na URL |
 | Vercel | rollback de produção | `vercel` (`request_rollback`) | `agent-browser` | `external-mutation` | deployment anterior servindo o alias de produção, com data e id |
+| Vercel | criar conta com identidade de suporte | `n/d` (criação de conta é só na interface) | `handoff` | `external-mutation` | conta visível na página, verificação concluída e Hobby gratuito confirmado; sem payment method |
+| Vercel | transferir projeto entre times | `vercel` (`accept_project_transfer_request`, `get_project`) | `handoff` | `external-mutation` | `teamId` conferido por `get_project` após o aceite; sem membro no time destino = `blocked` |
+| Bitwarden | ler status e desbloquear cofre local | `bitwarden` (`status`, `unlock`, `sync`) | `handoff` (diálogo nativo) | `read` | cofre `unlocked` observado por `status`; senha mestre nunca lida nem registrada |
+| Bitwarden | gravar item com senha gerada no dispositivo | `n/d` (`create_item` é `deny`) | `handoff` (script local `bitwarden-vault.ps1`) | `external-mutation` | estado textual `presente`/`já existia` sem valor de senha; `dry-run` não cria item |
 | Google Cloud | listar projetos acessíveis | `gcp-resourcemanager` (`search_projects`) | `agent-browser` | `read` | `projectId` e número observados; ausência vira `n/d` |
 | Google Cloud | ler papel ou deny policy | `gcp-iam` (`list_roles`, `get_role`, `list_deny_policies`, `get_deny_policy`) | `agent-browser` | `read` | papel/policy e permissões efetivas na resposta |
 | Google Cloud | criar ou alterar papel customizado ou deny policy | `gcp-iam` (`create_role`, `update_deny_policy`) | `handoff` | `external-mutation` | releitura do papel/policy com as permissões esperadas |
@@ -89,6 +93,10 @@ Regras de leitura:
 - Inventário de contas guarda `appName`/team, `connectionId`, rótulo, e-mail visível,
   escopos concedidos, estado e origem da descoberta. Senha, token, client secret, 2FA e
   captcha nunca entram no inventário nem no ledger.
+- O adaptador `bitwarden` é local-only e roda com allowlist mínima: `unlock`, `status`,
+  `sync` e `create_folder`; `create_item`, `get`, `list`, `generate` e administração
+  ficam `deny`. Escrita de credencial passa pelo script local, nunca pelo modelo
+  (ver `bitwarden.md`).
 
 ## Fora do escopo
 
