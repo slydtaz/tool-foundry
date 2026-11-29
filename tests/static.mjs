@@ -1665,9 +1665,36 @@ evidenceDoc.includes('kit executável') && evidenceDoc.includes('0 FAIL') &&
   ? pass('evidence records the kit result without secrets')
   : fail('evidence records the kit result without secrets');
 
-evidenceDoc.includes('0.2.0') && evidenceDoc.includes('RELEASE_OK') && evidenceDoc.includes('deploy')
+function recordsStableRelease(doc) {
+  const marker = '## 2026-11-29 — release estável 0.2.0';
+  const start = doc.indexOf(marker);
+  if (start < 0) return false;
+  const after = doc.slice(start);
+  const next = after.indexOf('\n## ', 1);
+  const section = next < 0 ? after : after.slice(0, next);
+  const deployLine = section.split(/\r?\n/).find((line) => line.startsWith('| push e deploy em produção |'));
+  if (!deployLine) return false;
+  return section.includes('RELEASE_OK version=0.2.0') &&
+    /checks: \d+ PASS, 0 FAIL/.test(section) &&
+    deployLine.includes('`done`') &&
+    !deployLine.includes('não executado') &&
+    /\b[0-9a-f]{7}\b/.test(deployLine) &&
+    deployLine.includes('https://tool-foundry-seven.vercel.app');
+}
+
+recordsStableRelease(evidenceDoc)
   ? pass('evidence records the stable release gate')
   : fail('evidence records the stable release gate');
+
+const staleReleaseEvidence = [
+  'histórico: 0.2.0 RELEASE_OK deploy',
+  '## 2026-11-29 — release estável 0.2.0',
+  '| gate de release | ... | `done` |',
+  '| push e deploy em produção | pending | `não executado` |',
+].join('\n');
+typeof recordsStableRelease === 'function' && recordsStableRelease(staleReleaseEvidence) === false
+  ? pass('evidence gate rejects stale deploy evidence')
+  : fail('evidence gate rejects stale deploy evidence');
 
 // 15n. Gate de release executável: superfícies de versão, manifesto e segredos.
 function runReleaseProbe(files, args = []) {
@@ -1677,8 +1704,11 @@ function runReleaseProbe(files, args = []) {
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, content);
   }
+  const distArgs = Object.keys(files).some((name) => name.startsWith('dist/'))
+    ? ['--dist', join(dir, 'dist')]
+    : [];
   const proc = spawnSync(process.execPath,
-    [resolve('scripts/release-check.mjs'), '--public', join(dir, 'public'), ...args],
+    [resolve('scripts/release-check.mjs'), '--public', join(dir, 'public'), ...distArgs, ...args],
     { encoding: 'utf8', timeout: 30000 });
   rmSync(dir, { recursive: true, force: true });
   return { exit: String(proc.status), stdout: proc.stdout ?? '', stderr: proc.stderr ?? '' };
@@ -1704,6 +1734,17 @@ releaseOk.exit === '0' && /^RELEASE_OK version=0\.2\.0 checks=\d+\r?\n?$/.test(r
   ? pass('release check accepts stable coherent surfaces')
   : fail('release check accepts stable coherent surfaces', JSON.stringify(releaseOk));
 
+const distSecretBase = releaseFixture();
+const releaseDistSecret = runReleaseProbe({
+  ...distSecretBase,
+  'dist/skills/site-setup-orchestrator/SKILL.md': distSecretBase['public/skills/site-setup-orchestrator/SKILL.md'],
+  'dist/skills/site-setup-orchestrator/CHANGELOG.md': distSecretBase['public/skills/site-setup-orchestrator/CHANGELOG.md'],
+  'dist/index.html': '<html>AIzaPROBESECRET12345678901234567890</html>',
+});
+releaseDistSecret.exit === '2' && releaseDistSecret.stdout.includes('RELEASE_BLOCKED reason=secret_like_content')
+  ? pass('release check blocks a secret in served dist')
+  : fail('release check blocks a secret in served dist', JSON.stringify(releaseDistSecret));
+
 const releasePre = runReleaseProbe(releaseFixture('0.2.0-alpha.1'));
 releasePre.exit === '2' && releasePre.stdout.includes('RELEASE_BLOCKED reason=prerelease_version')
   ? pass('release check blocks prerelease version')
@@ -1723,6 +1764,32 @@ const releaseWrong = runReleaseProbe(releaseFixture('0.2.1'));
 releaseWrong.exit === '2' && releaseWrong.stdout.includes('RELEASE_BLOCKED reason=unexpected_version')
   ? pass('release check blocks an unexpected stable version')
   : fail('release check blocks an unexpected stable version', JSON.stringify(releaseWrong));
+
+const missingSkillFixture = releaseFixture();
+delete missingSkillFixture['public/skills/site-setup-orchestrator/SKILL.md'];
+const releaseMissingSkill = runReleaseProbe(missingSkillFixture);
+releaseMissingSkill.exit === '2' && releaseMissingSkill.stdout.includes('RELEASE_BLOCKED reason=manifest_file_missing')
+  ? pass('release check reports a missing core manifest file')
+  : fail('release check reports a missing core manifest file', JSON.stringify(releaseMissingSkill));
+
+const distMissingBase = releaseFixture();
+const releaseDistMissing = runReleaseProbe({
+  ...distMissingBase,
+  'dist/skills/site-setup-orchestrator/SKILL.md': distMissingBase['public/skills/site-setup-orchestrator/SKILL.md'],
+});
+releaseDistMissing.exit === '2' && releaseDistMissing.stdout.includes('RELEASE_BLOCKED reason=manifest_file_missing')
+  ? pass('release check reports a missing dist manifest file')
+  : fail('release check reports a missing dist manifest file', JSON.stringify(releaseDistMissing));
+
+const distDivergentBase = releaseFixture();
+const releaseDistDivergent = runReleaseProbe({
+  ...distDivergentBase,
+  'dist/skills/site-setup-orchestrator/SKILL.md': '---\nname: site-setup-orchestrator\nversion: 0.2.0\n---\n# divergente',
+  'dist/skills/site-setup-orchestrator/CHANGELOG.md': distDivergentBase['public/skills/site-setup-orchestrator/CHANGELOG.md'],
+});
+releaseDistDivergent.exit === '2' && releaseDistDivergent.stdout.includes('RELEASE_BLOCKED reason=dist_mismatch')
+  ? pass('release check reports divergent dist content')
+  : fail('release check reports divergent dist content', JSON.stringify(releaseDistDivergent));
 
 const realRelease = spawnSync(process.execPath, [resolve('scripts/release-check.mjs')], {
   encoding: 'utf8', timeout: 30000,
