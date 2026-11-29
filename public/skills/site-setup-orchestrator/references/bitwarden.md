@@ -1,0 +1,59 @@
+# Bitwarden (MCP local, sem segredo no modelo)
+
+O servidor é `@bitwarden/mcp-server@2026.7.0`, **local-only**. Nunca hospedar,
+nunca expor em rede, nunca gravar atribuição de `BW_SESSION` em arquivo público.
+Nunca colocar token de sessão em `.env` versionado, log, evidência ou chat.
+
+## Permissões mínimas
+
+`bitwarden_* = deny`; liberar apenas `unlock`, `status`, `sync`, `create_folder`.
+`create_item`, `get`, `list`, `generate`, `get_send` e ferramentas de administração
+permanecem `deny` porque devolvem ou recebem conteúdo secreto.
+
+Configuração medida em 2026-11-28:
+
+```jsonc
+"permissions": [
+  { "action": "bitwarden_*", "resource": "*", "effect": "deny" },
+  { "action": "bitwarden_unlock", "resource": "*", "effect": "allow" },
+  { "action": "bitwarden_status", "resource": "*", "effect": "allow" },
+  { "action": "bitwarden_sync", "resource": "*", "effect": "allow" },
+  { "action": "bitwarden_create_folder", "resource": "*", "effect": "allow" }
+]
+```
+
+## Unlock
+
+`bitwarden.unlock()` abre o diálogo nativo do Windows; a senha mestre não entra
+no MCP, no modelo nem no chat. Se o cofre estiver `unauthenticated`, chamar
+`status` antes de `unlock`; nunca pedir a senha no chat. Se o ambiente não tiver
+interface gráfica, o estado é `blocked`, não `done`.
+
+## reuse-before-create
+
+Antes de `create_folder`, conferir se a pasta já existe. Reutilizar; não criar
+duplicata. O mesmo vale para projeto Vercel (`reuse-before-create` em `vercel.md`).
+Se a pasta já existir, registrar `já existia` em vez de criar outra.
+
+## Gravação de item
+
+Modelo pode gravar e-mail, URL, título e notas **não-secretas**. A senha é gerada
+por `scripts/bitwarden-vault.ps1` na máquina do usuário; o modelo recebe apenas
+`presente`, `já existia` ou `falhou`. **senha nunca no modelo** — se um plano
+pedir `create_item` com valor de senha como argumento, parar e marcar `blocked`.
+
+`bw create` recebe JSON codificado em base64 (medido por `bw create --help`);
+o script converte `ConvertTo-Json` → UTF8 → base64 antes de enviar via stdin.
+Nunca imprimir o JSON nem a resposta do `bw`.
+
+## dry-run
+
+`bitwarden-vault.ps1 -DryRun` não chama `bw create`; apenas informa a ação
+pretendida. O padrão é `dry-run`; `-DryRun:$false` exige aprovação explícita.
+
+## Evidência
+
+Registrar data, provedor, pasta/título (não-secretos), método e estado. Nunca
+registrar valor de senha, token de sessão ou resposta completa do `bw`. Se o
+cofre estiver bloqueado ou `BW_SESSION` ausente no ambiente local, escrever
+`blocked`; nunca `done` por inferência.
