@@ -219,3 +219,48 @@ Rollback: renomear ou excluir as pastas na interface do Bitwarden ou por `bw del
 A regra publicada exige conferir o caminho completo `Sub products Online accounts/<produto>` antes de cada `create_folder`; sem leitura confiável, o estado é `blocked`, nunca `done` por suposição. A lista de nomes e IDs das quatro pastas fica no ledger local ignorado pelo Git. Nenhuma credencial ou valor de cofre foi lido ou impresso.
 
 Rollback das duas subpastas: renomear/excluir na interface ou `bw delete folder <id>` com aprovação; as contas de e-mail ainda não foram criadas.
+
+## 2026-11-29 — Comandos oficiais de listagem, garantia e runner
+
+| etapa | fonte / método | data | evidência observada | limitação | contra-evidência | estado |
+|---|---|---|---|---|---|---|
+| helper de listagem real | janela visível do PowerShell 7.7.0 + `bw unlock --raw` → `bw list folders`, gravando só status sanitizado | 2026-11-29 | `AUDIT_OK count=8`; 8 nomes lidos, 0 duplicatas | o prompt depende do proprietário digitar a senha mestre; sessão não foi copiada para o chat | execução anterior com `2>$null` devolveu `AUDIT_FAIL reason=unlock_failed` | `done` |
+| acento divergente | comparação de codepoints do nome lido | 2026-11-29 | nome esperado termina em `237,100,111` (`í`); o lido terminava em `9500,161,100,111` (mojibake por decodificação CP850) | nenhuma normalização Unicode: divergência é divergência | não há equivalência ordinal entre as duas formas | `done` (diagnóstico corrigido) |
+| scripts publicados | `tests/static.mjs` com stubs de `bw` e `Start-Process` | 2026-11-29 | RED → GREEN; probes confirmam prompt visível, `ARGC=0` extras, stdin UTF-8, nenhum token em stdout/arquivos, `.cmd` visível e status `RUNNER_STARTED pid=4242` | stubs são funções PowerShell, não o binário real; cobertura de sintaxe e contrato, não de mutação real | nenhuma chamada de escrita nos probes sem `-Commit` | `done` |
+| correção da pasta `Laudo Rapído` | `bitwarden-ensure-folders.ps1 -Commit` | 2026-11-29 | sem execução nesta seção | depende de janela visível e do proprietário; a pasta errada exige remoção manual | nenhuma relistagem pós-criação | `não executado` |
+
+Nenhum ID de pasta, token, senha ou resposta bruta do `bw` foi publicado. A correção da pasta não é uma mutação de segredo, mas continua dependendo de aprovação explícita e do proprietário presente para o unlock; a remoção da pasta com mojibake é sempre manual, feita pelo proprietário no app.
+
+## 2026-11-29 (continuação) — causa do mojibake e cache DPAPI
+
+| etapa | fonte / método | data | evidência observada | limitação | contra-evidência | estado |
+|---|---|---|---|---|---|---|
+| `-Commit` com codepoint errado | janela visível + `bitwarden-ensure-folders.ps1 -Commit` | 2026-11-29 | duas tentativas devolveram `blocked reason=verify_failed`; o unlock funcionou e o token entrou no cache | a senha mestre foi digitada corretamente na janela; o `verify_failed` veio de três bugs do agente: `Í` (205) no lugar de `í` (237), decodificação CP850 da saída e `return ,@(...)` aninhado | nenhuma relistagem provou o nome exato naquelas tentativas | `supersedido` |
+| diagnóstico do acento | leitura direta com `[Console]::OutputEncoding` UTF-8 + codepoints | 2026-11-29 | `COUNT=10`; pasta correta com codepoint final `237,100,111` já existia; as demais terminavam em `205,100,111` | a mojibake `9500,161` era só decodificação CP850 da saída UTF-8 do `bw` | nenhuma criação adicional produziu o nome correto | `done` |
+| correção da leitura | `[Console]::OutputEncoding = UTF8` em `bitwarden-list.ps1`, restaurado no `finally` | 2026-11-29 | gate estático RED → GREEN; payload JSON ASCII com escape `\u00ed` e nenhum nome em argv | stubs validam contrato; a confirmação real veio da leitura direta acima | nenhuma normalização Unicode foi aplicada | `done` |
+| bug da reutilização | probe com três pastas + execução real | 2026-11-29 | RED: `CALLS=1`, `REUSE=False`; `return ,@($parsed.names)` gerava array aninhado, então a comparação ordinal falhava com mais de uma pasta | duas execuções reais criaram pastas duplicadas com o nome correto antes da correção | stubs com uma só pasta passavam, escondendo o defeito | `done` (corrigido) |
+| cache de sessão | `bitwarden-session.ps1` com DPAPI `CurrentUser`, ACL no arquivo e TTL de 30 min | 2026-11-29 | `npm run build && npm run test:static`: 196 checks, 196 PASS, 0 FAIL; selar/expirar/corromp/-Clear sem token em stdout | o cache guarda só o token; a senha mestre continua apenas na janela visível | cache inválido força unlock visível e relistagem única, sem vazamento | `done` |
+| verificação final da pasta | `bitwarden-list.ps1` com cache válido, sem nova digitada de senha | 2026-11-29 | `AUDIT_OK count=12`; `CORRECT_237=3`, `WRONG_205=2`; `-Commit` devolveu `já existia` | a skill nunca apaga pastas sozinha | a pasta correta já existia antes de todas as tentativas | `done` |
+| exclusão das duplicatas | `bitwarden-delete-duplicates.ps1` com `-ApprovedByUser -Commit`, aprovação explícita do proprietário | 2026-11-29 | aviso `AVISO:` no topo; `AVISO DRY_RUN candidates=4 kept=1 items=0` → `AVISO DELETED=4 kept=1`; nenhum ID/token em saída | o `bw` local devolve só `name`/`object`/`id`, sem `creationDate`; a original é a primeira ocorrência correta do ledger | script bloqueou a primeira tentativa com `blocked reason=The property 'creationDate' cannot be found` e não apagou nada | `done` |
+| verificação pós-exclusão | `bitwarden-list.ps1` com cache válido | 2026-11-29 | `AUDIT_OK count=8`; `CORRECT_237=1`, `WRONG_205=0` | nenhuma credencial foi apagada: todas as pastas-alvo estavam vazias (`items=0`) | contagem anterior era 12 com 3 corretas e 2 erradas | `done` |
+
+Nenhum token, senha, ID de pasta ou resposta bruta do `bw` foi publicado. O `verify_failed` anterior não foi erro da senha: o unlock e o cache funcionaram. A pasta correta `Sub products Online accounts/Laudo Rapído` (í, U+00ED) foi preservada; as quatro duplicatas criadas pelo agente foram removidas com aprovação explícita e aviso no topo da saída. Regra permanente: excluir no Bitwarden somente o que o próprio agente criou, com `-ApprovedByUser` e `-Commit`, nunca apagar credenciais.
+
+## 2026-11-29 (continuação) - kit executável e autonomia operacional
+
+| etapa | fonte / método | data | evidência observada | limitação | contra-evidência | estado |
+|---|---|---|---|---|---|---|
+| kit executável | probes reais em `tests/static.mjs` com `spawn` de `site-inventory.mjs`, `site-plan.mjs`, `site-verify.mjs` e `site-ledger.mjs` | 2026-11-29 | RED → GREEN por task; inventário preenche `n/d` e mascara em `--public`; plano usa a tabela autoritativa sem executar; verify exige marker real no corpo; ledger fecha com `n/d` agregado | `verify` usa servidor HTTP local com `--allow-local` apenas no teste; preflight vem de arquivo nos probes | capacidade fora da tabela vira `blocked`; 2xx sem marker vira `marker_absent`; `done` sem contra-evidência falha com exit `2` | `done` |
+| autonomia documentada | `SKILL.md`, `references/approval-and-evidence.md`, `references/verification.md` e `public/skills/index.json` | 2026-11-29 | tabela `Livre / Só com aprovação / Nunca`; aprovação por item separada do plano; manifesto lista os cinco arquivos novos | nenhuma mutação externa foi feita nesta rodada | versões permanecem `0.2.0-alpha.1` na skill e `0.1.0-alpha.1` publicada | `done` |
+
+Resultado final: `npm run build && npm run test:static` → `236 checks: 236 PASS, 0 FAIL, 0 WARN`. Nenhum segredo, ID, token ou valor de probe foi publicado. Sem commit, push, merge, deploy ou publicação nesta rodada.
+
+## 2026-11-29 — release estável 0.2.0
+
+| etapa | fonte / método | data | evidência observada | limitação | contra-evidência | estado |
+|---|---|---|---|---|---|---|
+| versão estável nas três superfícies | `SKILL.md`, `public/catalog/tools.json`, `public/skills/index.json` | 2026-11-29 | as três declaram `0.2.0`; CHANGELOG tem `## 0.2.0 — 2026-11-29` com o kit executável | spec/plans históricos permanecem com `0.2.0-alpha.1` como registro | gates RED → GREEN provaram a divergência antes do bump | `done` |
+| gate de release | `npm run release:check` com probes reais em `tests/static.mjs` | 2026-11-29 | `RELEASE_OK version=0.2.0 checks=202`; 6 probes cobrem coerência, pré-release, divergência, CHANGELOG ausente, versão inesperada e árvore real | o probe usa diretório temporário e não publica nada | `RELEASE_BLOCKED reason=<código>` com exit `2` em cada caso de bloqueio | `done` |
+| push e deploy em produção | pending — integração Git da Vercel na branch `main` | 2026-11-29 | `não executado` no momento deste registro | depende do merge e do push autorizados pelo proprietário | `blocked` continua `blocked`; nenhum item pendente foi promovido a `done` por analogia | `não executado` |
+
+Nenhum token, ID ou segredo aparece nesta seção. Rollback previsto: `git revert` do commit de release em `main`, sem reescrever histórico compartilhado.

@@ -26,6 +26,9 @@ Regras de aplicação:
   um repositório, projeto ou conta não vale para outro.
 - Se a classe mudar no meio da execução (ex.: um preview virou produção), a aprovação
   anterior deixa de valer e o item para.
+- `site-plan.mjs` decide apenas a rota e a classe de risco: ele nunca executa e nunca aprova.
+  A aprovação por item continua sendo exigida separadamente para cada escrita, mesmo quando
+  o plano já foi aceito.
 
 ## Pedido de aprovação
 

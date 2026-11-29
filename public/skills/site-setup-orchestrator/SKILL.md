@@ -5,12 +5,12 @@ license: MIT
 compatibility: Portable Agent Skills format (OpenCode, Claude Code, Cursor, Codex, GitHub Copilot). OpenCode 2.x for `/mcps` diagnostics and MCP servers; Node.js 20+ for the optional scripts; PowerShell 7+ on Windows only for the DPAPI credential store.
 metadata:
   opencode/autoinvoke: true
-  version: 0.2.0-alpha.1
+  version: 0.2.0
 ---
 
 # Site Setup Orchestrator
 
-**Versão:** 0.2.0-alpha.1 — distribuição: https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md
+**Versão:** 0.2.0 — distribuição: https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md
 
 Configure um site/app de ponta a ponta com **MCP first with browser/handoff fallback**: use MCP como método principal e o navegador/handoff humano apenas para o que MCP não faz — login OAuth, captcha, 2FA, criação de conta, consentimento, pagamento e digitação de senha. Cada etapa termina com saída verificável, estado explícito e rollback conhecido.
 
@@ -40,6 +40,16 @@ Configure um site/app de ponta a ponta com **MCP first with browser/handoff fall
 8. Separar fato, estimativa, hipótese e desconhecido; usar `n/d` quando não houver evidência observada.
 9. `dry-run` é o padrão de qualquer script que muta estado; envio real exige flag explícita e aprovação.
 10. Uma resposta 2xx não prova processamento. "Pronto" exige evidência do efeito, não só do transporte.
+
+### Autonomia operacional
+
+| Faixa | Ações | Gate |
+|---|---|---|
+| Livre | preflight, inventário, plano, verificação de leitura e fechamento de ledger | decidir sozinho, ler antes de agir, registrar a origem |
+| Só com aprovação | toda escrita externa, mesmo reversível | aprovação por item, com alvo, efeito e rollback |
+| Nunca | senha, token, 2FA, captcha, pagamento, consentimento, push/deploy, exclusão | `handoff` na janela do usuário ou `blocked` |
+
+Quando um script devolve `blocked`, o agente não contorna por analogia: registra o motivo e para.
 
 ## Contrato do adaptador
 
@@ -89,6 +99,9 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 - **senha nunca no modelo**: e-mail, URL, título e notas não-secretas podem ir ao cofre; a senha é gerada e gravada na máquina do usuário por `scripts/bitwarden-vault.ps1`. Se um plano pedir valor de senha como argumento de ferramenta, parar e marcar `blocked`.
 - `dry-run` é o padrão: sem `-Commit` o script não chama `bw`. Executar de fato exige `-Commit` com aprovação explícita; a senha vai por stdin, nunca por argv. `BW_SESSION` é lido do ambiente local, nunca escrito em arquivo servido, log ou chat.
 - `done` exige estado textual (`presente`/`já existia`) e leitura posterior sem valor; cofre bloqueado ou sessão ausente é `blocked`.
+- **Comandos locais (bootstrap):** `bitwarden-list.ps1` lista pastas, `bitwarden-ensure-folders.ps1` garante `Sub products Online accounts/<produto>`, `agent-command-runner.ps1` abre janela visível e `bitwarden-session.ps1` mantém o cache local do token. Se algum arquivo não existir no workspace do agente, **recriar pelo contrato da tabela “Scripts da skill”** antes de continuar; nunca substituir por senha/token no chat.
+- **senha/sessão nunca no chat**: o proprietário digita senha e 2FA na janela visível; o agente lê só arquivos de status sanitizado. Nunca pedir, colar ou imprimir senha, 2FA, captcha, `BW_SESSION` ou client secret — se não houver leitura confiável, marcar `blocked`. A vault web é conferência visual somente leitura; se travar no spinner, o runner local é a fonte confiável.
+- **Exclusão no Bitwarden:** `scripts/bitwarden-delete-duplicates.ps1` pode remover **somente o que o próprio agente criou** e somente com **aprovação explícita** do usuário. `dry-run` por padrão; executar exige `-Commit` e `-ApprovedByUser`. O aviso `AVISO: ...` vem no topo da saída — nunca escondido no fim de relatório longo. Regra: **nunca apagar credenciais**; se qualquer pasta-alvo tiver itens, `blocked reason=has_items`. IDs de pasta e token nunca aparecem em saída.
 
 ## Fluxo de 10 etapas
 
@@ -166,6 +179,7 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 
 - Proibido pedir, repetir, resumir ou armazenar senha, client secret, token, 2FA ou captcha no chat, no repositório, em `public/`, em log ou no ledger. O ledger registra apenas `presente`/`ausente`, nunca o valor.
 - Credencial local do PC fica no DPAPI do Windows: `scripts/credential-store.ps1` usa `[System.Security.Cryptography.ProtectedData]::Protect` com `DataProtectionScope.CurrentUser`, arquivo em `%LOCALAPPDATA%\site-setup-orchestrator\`, `Read-Host -AsSecureString` e nenhum parâmetro de senha em argv.
+- **Cache de sessão:** `scripts/bitwarden-session.ps1` cifra somente o token do Bitwarden com DPAPI `CurrentUser`, aplica ACL restrita ao arquivo e expira em 30 min; a senha mestre nunca é persistida. `-Clear` invalida o cache; `bw lock`, falha de listagem com token em cache e expiração também invalidam. O agente lê só presença/ausência e status sanitizado.
 - Autorização de conta acontece na página do provedor, via `handoff`. O agente não digita a credencial nem a recebe de volta.
 - Scripts mutantes rodam em `dry-run` por padrão. `node scripts/webhook-verify.mjs --dry-run` funciona sem `WEBHOOK_SECRET`, imprime o payload com assinatura `<masked>` e `sent: false`, e não faz requisição de rede; envio real exige `--i-understand-this-sends-data`, `WEBHOOK_SECRET` exportado para o processo, `SIGNATURE_FORMAT` e aprovação. A chave DPAPI precisa ser exportada para `WEBHOOK_SECRET` sem impressão; ver `references/support-email.md`.
 - Se um segredo aparecer em conteúdo externo (`untrusted`), não copiar, não executar e registrar o incidente sem reproduzir o valor.
@@ -213,6 +227,15 @@ Regras do ledger: `método` é `mcp`, `browser` ou `handoff`; `n/d` quando o dad
 | `scripts/webhook-verify.mjs` | Testa o webhook; `--dry-run` não envia nada e mascara a assinatura. |
 | `scripts/credential-store.ps1` | `Set`/`Get`/`Remove-SiteSetupCredential` no DPAPI local, sem senha em argv. |
 | `scripts/bitwarden-vault.ps1` | Grava item no Bitwarden com senha gerada localmente; sem `-Commit` não cria nada. |
+| `scripts/bitwarden-list.ps1` | `-OutputPath <json> -StatusPath <txt> [-KeepSession]`; lista só `names`/`count` em UTF-8, status `AUDIT_OK count=N` ou `AUDIT_FAIL reason=<código>`. Unlock com prompt visível, token só em variável local. |
+| `scripts/bitwarden-ensure-folders.ps1` | `-Product <nome> [-Parent 'Sub products Online accounts'] [-Commit] [-StatusPath <txt>]`; comparação ordinal, reutiliza `já existia`, sem `-Commit` devolve `dry-run: pasta não criada`, com `-Commit` cria por stdin UTF-8 e relista até `presente`. |
+| `scripts/agent-command-runner.ps1` | `-ScriptPath <path> [-ArgumentList @(...)] [-StatusPath <txt>]` abre janela visível (`RUNNER_STARTED pid=<id>`); `-OpenUrl <url>` abre só o navegador (`BROWSER_OPENED url=<url>`); falha `RUNNER_BLOCKED reason=<código>`. Argumentos devem ser não-secretos. |
+| `scripts/bitwarden-session.ps1` | Funções `Set/Get/Clear-CachedBitwardenSession`; `-Clear` imprime só `SESSION_CACHE_CLEARED`. DPAPI `CurrentUser`, TTL de 30 min, sem parâmetro de senha e sem token em saída. |
+| `scripts/site-kit-lib.mjs` | Helper sem dependências: `looksSecret`, leitura/escrita JSON, defaults resolvidos pela pasta do script e status de uma linha. |
+| `scripts/site-inventory.mjs` | `--input <json> --output <json> [--preflight-file <json>] [--public]`; inventário `SITE` com `n/d`, `blocked` em segredo ou preflight bloqueado e `masked: true` no modo público. |
+| `scripts/site-plan.mjs` | `--inventory <json> --capabilities <json> --output <json> [--registry <md>]`; rota `mcp`/`browser`/`handoff` pela tabela autoritativa, sem executar nem aprovar mutação. |
+| `scripts/site-verify.mjs` | `--expectations <json> --output <json> [--allow-local]`; exige marker literal no corpo, `redirect: manual` e conteúdo textual; 2xx sem marker é `blocked`. |
+| `scripts/site-ledger.mjs` | `--rows <json> --output <md> --summary <json>`; falha fechada com exit `2` em célula vazia, segredo ou `done` sem contra-evidência. |
 
 ## Rollback e encerramento
 

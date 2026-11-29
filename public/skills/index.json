@@ -104,7 +104,7 @@
     },
     {
       "name": "site-setup-orchestrator",
-      "version": "0.2.0-alpha.1",
+      "version": "0.2.0",
       "files": [
         "SKILL.md",
         "CHANGELOG.md",
@@ -123,7 +123,17 @@
         "scripts/webhook-verify.mjs",
         "scripts/credential-store.ps1",
         "references/bitwarden.md",
-        "scripts/bitwarden-vault.ps1"
+        "scripts/bitwarden-vault.ps1",
+        "scripts/bitwarden-list.ps1",
+        "scripts/bitwarden-ensure-folders.ps1",
+        "scripts/agent-command-runner.ps1",
+        "scripts/bitwarden-session.ps1",
+        "scripts/bitwarden-delete-duplicates.ps1",
+        "scripts/site-kit-lib.mjs",
+        "scripts/site-inventory.mjs",
+        "scripts/site-plan.mjs",
+        "scripts/site-verify.mjs",
+        "scripts/site-ledger.mjs"
       ]
     }
   ]

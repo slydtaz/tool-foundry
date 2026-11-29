@@ -324,7 +324,7 @@
         "OpenCode"
       ],
       "summary": "Configure or audit a site/app end to end with MCP-first adapters and browser/handoff fallback: Google Cloud/OAuth, GitHub, Vercel, Search Console, AdSense, Make webhooks and support e-mail, with verifiable evidence, rollback and no secrets in chat.",
-      "version": "0.2.0-alpha.1",
+      "version": "0.2.0",
       "status": "alpha",
       "capabilities": [
         "site-setup-orchestration",

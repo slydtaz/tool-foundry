@@ -39,13 +39,54 @@ Subpastas seguem o padrão `Sub products Online accounts/<produto>` (ex.:
 `Sub products Online accounts/destrava tech`). A pasta pai precisa existir antes
 da subpasta; o nome completo é o caminho com `/`, não uma pasta independente.
 
-Antes de cada `create_folder`, conferir se o caminho completo já existe: pedir
-ao proprietário para executar `bw list folders` no terminal local dele (o MCP
-não expõe `list`) ou conferir na interface do cofre. Se existir, reutilizar e
+Antes de cada `create_folder`, conferir se o caminho completo já existe com
+`scripts/bitwarden-list.ps1` (o MCP não expõe `list`). Se existir, reutilizar e
 registrar `já existia`; nunca criar duplicata. Se a consulta falhar ou não houver
 leitura confiável, marcar `blocked` e perguntar — ausência de evidência não é
 evidência de ausência. O mesmo vale para projeto Vercel (`reuse-before-create`
 em `vercel.md`).
+
+## Cache de sessão (somente token)
+
+`scripts/bitwarden-session.ps1` guarda **apenas o token** gerado por `bw unlock
+--raw`, com DPAPI `CurrentUser`, ACL restrita ao arquivo e TTL de 30 min. A senha
+mestre nunca é persistida. O fluxo é `cache → unlock visível → list`: o cache é
+tentado primeiro; se `bw list folders` falhar com token vindo do cache, ele é
+invalidado, o proprietário digita a senha na janela visível e a listagem é
+repetida uma vez. `bw lock`, `-Clear`, expiração ou arquivo corrompido também
+invalidam o cache. O agente lê só presença/ausência e status sanitizado — nunca
+o valor do token.
+
+## Exclusão controlada (somente o que o agente criou)
+
+`scripts/bitwarden-delete-duplicates.ps1` existe apenas para limpar duplicatas que o próprio agente criou e confirmou no ledger. Regras:
+
+- **Aprovação explícita:** `-ApprovedByUser` e `-Commit` são obrigatórios; sem eles o script devolve `DRY_RUN` ou `blocked reason=approval_required`.
+- **Aviso no topo:** a primeira linha é sempre `AVISO: ...`, impressa antes de qualquer leitura ou exclusão. Nunca esconder a intenção de excluir em texto miúdo no fim de relatório longo.
+- **Sem credenciais:** antes de excluir, `bw list items --folderid <id>` deve devolver lista vazia para cada pasta-alvo; qualquer item ⇒ `blocked reason=has_items`. A skill nunca apaga itens, apenas pastas vazias criadas pelo agente.
+- **Escopo fixo:** apenas os dois nomes exatos conhecidos (`í` U+00ED e `Í` U+00CD). Se `creationDate` existir, a data precisa ser a da sessão e a mais antiga é mantida; o `bw` local devolve só `name`/`object`/`id`, e nesse caso mantém-se a primeira ocorrência correta registrada no ledger. Qualquer contagem diferente ⇒ `blocked reason=unexpected_state`.
+- **Sanitização:** nenhum ID, token ou conteúdo do cofre em stdout ou arquivo de status; a sessão vem do cache DPAPI ou do ambiente local.
+
+## list → ensure → verify (comandos locais)
+
+1. `bitwarden-list.ps1 -OutputPath <json> -StatusPath <txt>`: unlock com prompt
+   visível, `bw list folders` e saída com **somente** nomes/count. `stderr` do
+   unlock não é redirecionado; a senha é digitada pelo proprietário na janela.
+2. `bitwarden-ensure-folders.ps1 -Product <produto> [-Commit]`: compara o
+   caminho completo com `[StringComparison]::Ordinal`. Sem `-Commit`, nada é
+   criado. Com `-Commit`, cria por stdin UTF-8, relista e só registra `presente`
+   quando o nome exato aparece.
+3. Verificação: ler o arquivo de status, nunca a resposta bruta do `bw`.
+   Acento divergente (ex.: `Laudo Rapído` gravado como mojibake) é divergência,
+   não equivalência: marcar `blocked` até correção explícita.
+
+`agent-command-runner.ps1` abre esses comandos em janela visível via shim `.cmd`
+e grava só status sanitizado. Para conferência visual, `-OpenUrl
+https://vault.bitwarden.com/#/folders` abre a vault web **somente leitura**; se
+ela ficar presa no `spinner`, o runner local continua sendo a fonte confiável.
+Nunca usar a vault web como autorização para criar: sem status `presente`,
+estado `blocked`. Senha, 2FA, captcha, `BW_SESSION` e client secret nunca entram
+no chat, no repositório, em argv ou em arquivo servido.
 
 ## Gravação de item
 

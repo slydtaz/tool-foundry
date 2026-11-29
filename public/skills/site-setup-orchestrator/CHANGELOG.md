@@ -2,6 +2,25 @@
 
 Distribuição oficial: `https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md`.
 
+## 0.2.0 — 2026-11-29
+
+### Adicionado
+- `scripts/bitwarden-list.ps1`: lista pastas com unlock em janela visível, grava só `names`/`count` em UTF-8 e status sanitizado; token nunca é impresso, gravado ou passado por argv.
+- `scripts/bitwarden-ensure-folders.ps1`: garante `Sub products Online accounts/<produto>` com comparação ordinal, reutilização antes de criar, `dry-run` por padrão e verificação por relistagem após `-Commit`.
+- `scripts/agent-command-runner.ps1`: abre comando local em janela visível por shim `.cmd`, com status `RUNNER_STARTED`/`RUNNER_BLOCKED`; `-OpenUrl` abre a vault web como conferência somente leitura.
+- Regra de **bootstrap** no `SKILL.md`: se um script não existir no workspace, recriá-lo pelo contrato publicado, sem senha/sessão no chat.
+- `scripts/bitwarden-session.ps1`: cache do **token de sessão** com DPAPI `CurrentUser`, ACL restrita ao arquivo, TTL de 30 min e `-Clear`; a senha mestre nunca é persistida. `bitwarden-list.ps1` reutiliza o cache e, se a listagem falhar, faz um único unlock visível e relista.
+- Regra de **exclusão no Bitwarden** e `scripts/bitwarden-delete-duplicates.ps1`: só o que o próprio agente criou, com `-ApprovedByUser` e `-Commit`, aviso `AVISO:` no topo da saída e falha fechada se a pasta-alvo contiver itens; IDs/token nunca em saída.
+- **kit executável** com `site-kit-lib.mjs`, `site-inventory.mjs`, `site-plan.mjs`, `site-verify.mjs` e `site-ledger.mjs`: decisões repetíveis por arquivo, uma linha de status, `blocked` sem mutação e ledger fail-closed. Tabela de autonomia `Livre / Só com aprovação / Nunca` no `SKILL.md`.
+
+### Corrigido
+- Nomes de pastas com acento: `bitwarden-list.ps1` decodifica a saída do `bw` como UTF-8 (em vez da codepage do console), e a comparação ordinal com payload ASCII `\u00ed` por stdin impede tratar mojibake como equivalência. Medição real: `Laudo Rapído` (í, U+00ED) aparecia como `Laudo Rap├¡do` apenas na leitura.
+- `bitwarden-ensure-folders.ps1`: `Get-SiteSetupFolders` não devolve mais array aninhado (`return ,@(...)`); com mais de uma pasta no cofre a reutilização falhava e criava duplicata. Probe com três pastas cobre o caso.
+- `bitwarden-delete-duplicates.ps1`: `creationDate` é opcional — o `bw` local devolve só `name`/`object`/`id`; quando existe, o PowerShell 7 converte ISO em `DateTime` e a data é validada. Probe com o formato real cobre o caso.
+
+### Limites
+- Release estável: `0.2.0` publicada no Tool Foundry; os itens ainda não executados são registrados na evidência.
+
 ## 0.2.0-alpha.1 — 2026-11-28
 
 ### Adicionado
