@@ -20,7 +20,7 @@ body:
     id: url
     attributes:
       label: URL afetada
-      placeholder: https://tool-foundry-3s14ednfk-slydtx.vercel.app
+      placeholder: https://tool-foundry-seven.vercel.app
   - type: textarea
     id: logs
     attributes:

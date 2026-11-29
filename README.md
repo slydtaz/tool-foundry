@@ -4,7 +4,7 @@ Projeto Vercel no time slydtx, conectado ao repositório GitHub slydtaz conforme
 
 - Projeto Vercel: `tool-foundry` (prj_QoEa5BuMG6Hs2d1i7BqYSCaGHMQE)
 - Framework: vite
-- URL de produção: https://tool-foundry-3s14ednfk-slydtx.vercel.app
+- URL de produção: https://tool-foundry-seven.vercel.app
 - Repositório: slydtaz/tool-foundry
 - Branch de produção: `main`.
 
