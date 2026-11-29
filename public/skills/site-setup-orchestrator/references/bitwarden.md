@@ -35,9 +35,17 @@ interface gráfica, o estado é `blocked`, não `done`.
 
 ## reuse-before-create
 
-Antes de `create_folder`, conferir se a pasta já existe. Reutilizar; não criar
-duplicata. O mesmo vale para projeto Vercel (`reuse-before-create` em `vercel.md`).
-Se a pasta já existir, registrar `já existia` em vez de criar outra.
+Subpastas seguem o padrão `Sub products Online accounts/<produto>` (ex.:
+`Sub products Online accounts/destrava tech`). A pasta pai precisa existir antes
+da subpasta; o nome completo é o caminho com `/`, não uma pasta independente.
+
+Antes de cada `create_folder`, conferir se o caminho completo já existe: pedir
+ao proprietário para executar `bw list folders` no terminal local dele (o MCP
+não expõe `list`) ou conferir na interface do cofre. Se existir, reutilizar e
+registrar `já existia`; nunca criar duplicata. Se a consulta falhar ou não houver
+leitura confiável, marcar `blocked` e perguntar — ausência de evidência não é
+evidência de ausência. O mesmo vale para projeto Vercel (`reuse-before-create`
+em `vercel.md`).
 
 ## Gravação de item
 

@@ -541,6 +541,27 @@ bitwardenRef.indexOf('reuse-before-create') > -1 &&
   ? pass('bitwarden.md states reuse-before-create before the first create_ call')
   : fail('bitwarden.md states reuse-before-create before the first create_ call');
 
+const bitwardenFolderSection = bitwardenRef.slice(
+  bitwardenRef.indexOf('## reuse-before-create'),
+  bitwardenRef.indexOf('## Gravação de item'),
+);
+/Sub products Online accounts\/<produto>/.test(bitwardenFolderSection) &&
+  /bw list folders/.test(bitwardenFolderSection) &&
+  /reutilizar/i.test(bitwardenFolderSection) &&
+  /blocked/i.test(bitwardenFolderSection)
+  ? pass('bitwarden.md checks product subfolder before create_folder')
+  : fail('bitwarden.md checks product subfolder before create_folder');
+
+const skillRef15e = readScript('skills/site-setup-orchestrator/SKILL.md');
+!/`-DryRun`/.test(skillRef15e) && /`-Commit`/.test(skillRef15e)
+  ? pass('SKILL.md describes dry-run as the default with -Commit')
+  : fail('SKILL.md describes dry-run as the default with -Commit');
+
+/Sub products Online accounts\/<produto>/.test(skillRef15e) &&
+  /conferir|listar/i.test(skillRef15e)
+  ? pass('SKILL.md requires checking the product subfolder before creating it')
+  : fail('SKILL.md requires checking the product subfolder before creating it');
+
 // Comportamento real do script: bw é substituído por uma função local que nunca
 // imprime o segredo. Node recebe apenas booleanos e contadores, nunca o valor.
 const vaultPath = join(root, 'skills/site-setup-orchestrator/scripts/bitwarden-vault.ps1')

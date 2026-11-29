@@ -192,3 +192,30 @@ Mutation checks executados **somente em `dist/`** e revertidos por rebuild: volt
 ### Rollback adicional
 
 Reverter os commits locais desta correção com `git revert` (sem reescrever histórico). `dist/` é build output e é regenerado por `npm run build`; o arquivo sentinela usado no RED foi removido antes da verificação final.
+
+## 2026-11-29 — Bitwarden: login, unlock e pastas (sem credenciais)
+
+Os nomes e IDs das pastas ficam apenas no ledger local `.superpowers/sdd/2026-11-28-vercel-identity-bitwarden/progress.md`; não são publicados neste arquivo servido.
+
+| etapa | fonte / método | data | evidência observada | limitação | contra-evidência | estado |
+|---|---|---|---|---|---|---|
+| login da conta | `bw login --check`, executado pelo proprietário em terminal próprio | 2026-11-29 | `You are logged in!` | senha mestre e 2FA digitadas fora do chat e do modelo | checagem imediatamente anterior devolveu `You are not logged in.` (exit 1) | `done` |
+| desbloqueio | MCP `bitwarden.unlock()` e `bitwarden.status()` | 2026-11-29 | `Vault unlocked successfully.`; `status: unlocked` | sessão criada no processo do MCP; o shell do agente não a herdou | `status` anterior: `locked` com `lastSync` antigo | `done` |
+| sincronização | MCP `bitwarden.sync()` e `status()` | 2026-11-29 | `Syncing complete.`; `lastSync` avançou | sync não prova o conteúdo das pastas | n/d | `done` |
+| criação de pastas | MCP `bitwarden.create_folder`, 2 chamadas | 2026-11-29 | duas respostas com `object: folder`, `id` e `name`; pasta pai criada antes da subpasta | não foi possível listar pastas antes: o CLI local pediu senha mestre porque não há `BW_SESSION` no processo do agente; `create_folder` não verifica duplicata | proprietário confirmou que os nomes não existiam; nenhuma listagem independente depois | `done` com limitação |
+| item com senha | `scripts/bitwarden-vault.ps1` | 2026-11-29 | nenhuma chamada de escrita | script exige `BW_SESSION` no mesmo processo local | — | `não executado` |
+
+A criação de pasta é uma mutação externa **não-secreta**, autorizada pelo proprietário. Nenhuma credencial, token ou valor de cofre foi lido, impresso ou gravado nesta etapa.
+
+Rollback: renomear ou excluir as pastas na interface do Bitwarden ou por `bw delete folder <id>` com aprovação explícita; excluir uma pasta não apaga itens nem subpastas, apenas remove a própria pasta.
+
+### Subpastas por produto e regra de duplicata
+
+| etapa | fonte / método | data | evidência observada | limitação | contra-evidência | estado |
+|---|---|---|---|---|---|---|
+| regra na skill | `tests/static.mjs` + `references/bitwarden.md` + `SKILL.md` | 2026-11-29 | RED com 3 FAIL (incluindo um falso-positivo por caminho errado, corrigido e repetido); GREEN `168 checks: 168 PASS, 0 FAIL, 0 WARN` | gate é estático, não substitui teste de comportamento do agente consumidor | n/d | `done` |
+| subpastas `oddFormat` e `Laudo Rapído` | MCP `bitwarden.create_folder`, 2 chamadas + `sync()` | 2026-11-29 | duas respostas com `object: folder` e `name`; `Syncing complete.`; `lastSync` avançou | nenhuma listagem independente: MCP sem `list`, shell sem `BW_SESSION`, navegador `paired-offline` | proprietário confirmou que os nomes não existiam antes da criação | `done` com limitação |
+
+A regra publicada exige conferir o caminho completo `Sub products Online accounts/<produto>` antes de cada `create_folder`; sem leitura confiável, o estado é `blocked`, nunca `done` por suposição. A lista de nomes e IDs das quatro pastas fica no ledger local ignorado pelo Git. Nenhuma credencial ou valor de cofre foi lido ou impresso.
+
+Rollback das duas subpastas: renomear/excluir na interface ou `bw delete folder <id>` com aprovação; as contas de e-mail ainda não foram criadas.

@@ -85,6 +85,7 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 ## Bitwarden
 
 - O adaptador `bitwarden` é local-only e roda com permissões mínimas (`unlock`, `status`, `sync`, `create_folder`). Nunca hospedar em nuvem, nunca expor leitura/escrita de cofre ao modelo.
+- **Subpastas por produto:** usar `Sub products Online accounts/<produto>`. Antes de `create_folder`, conferir/listar o caminho completo no cofre (terminal local do proprietário com `bw list folders` ou interface) e reutilizar se existir. Sem leitura confiável: `blocked`, nunca criar por suposição.
 - **senha nunca no modelo**: e-mail, URL, título e notas não-secretas podem ir ao cofre; a senha é gerada e gravada na máquina do usuário por `scripts/bitwarden-vault.ps1`. Se um plano pedir valor de senha como argumento de ferramenta, parar e marcar `blocked`.
 - `dry-run` é o padrão: sem `-Commit` o script não chama `bw`. Executar de fato exige `-Commit` com aprovação explícita; a senha vai por stdin, nunca por argv. `BW_SESSION` é lido do ambiente local, nunca escrito em arquivo servido, log ou chat.
 - `done` exige estado textual (`presente`/`já existia`) e leitura posterior sem valor; cofre bloqueado ou sessão ausente é `blocked`.
@@ -211,7 +212,7 @@ Regras do ledger: `método` é `mcp`, `browser` ou `handoff`; `n/d` quando o dad
 | `scripts/mcp-preflight.mjs` | Emite JSON de status dos MCPs, sem imprimir tokens. |
 | `scripts/webhook-verify.mjs` | Testa o webhook; `--dry-run` não envia nada e mascara a assinatura. |
 | `scripts/credential-store.ps1` | `Set`/`Get`/`Remove-SiteSetupCredential` no DPAPI local, sem senha em argv. |
-| `scripts/bitwarden-vault.ps1` | Grava item no Bitwarden com senha gerada localmente; `-DryRun` não cria nada. |
+| `scripts/bitwarden-vault.ps1` | Grava item no Bitwarden com senha gerada localmente; sem `-Commit` não cria nada. |
 
 ## Rollback e encerramento
 
