@@ -54,6 +54,6 @@ provam transporte ou intenção — não efeito.
 1. Nenhuma linha com `—`, valor vazio, "provavelmente" ou segredo.
 2. Nenhuma duplicata no Make e nenhuma `secondary account` ausente em MCP crítico.
 3. `SITE.adsEnabled` ainda `false` salvo aprovação real observada na conta.
-4. Versão publicada conferida na URL pública do skill (`0.1.0-alpha.1`), sem sobrescrever
+4. Versão publicada conferida na URL pública do skill (versão alvo aprovada), sem sobrescrever
    `dist/` à mão.
 5. Todo `blocked`, `não executado` e `n/d` com próximo passo escrito no relatório final.

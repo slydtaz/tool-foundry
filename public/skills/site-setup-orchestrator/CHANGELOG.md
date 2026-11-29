@@ -9,7 +9,7 @@ Distribuição oficial: `https://tool-foundry-seven.vercel.app/skills/site-setup
 - Gate de **Hobby gratuito**: plano pago, payment method ou cobrança na transferência viram `blocked` até nova aprovação.
 - Transferência de projeto com requisito de owner/membro, `accept_project_transfer_request` com código real e verificação de `teamId`; `authorize_team_access` ou CLI local quando o MCP responder `403`.
 - Adaptador `Bitwarden` com MCP local `@bitwarden/mcp-server@2026.7.0`, permissões mínimas (`unlock`, `status`, `sync`, `create_folder`) e regra **senha nunca no modelo**.
-- Script `scripts/bitwarden-vault.ps1` para gravar item no cofre sem passar senha ao modelo: senha gerada localmente, `BW_SESSION` lido do ambiente, `dry-run` por padrão.
+- Script `scripts/bitwarden-vault.ps1` para gravar item no cofre sem passar senha ao modelo: senha gerada localmente, `BW_SESSION` lido do ambiente, `dry-run` por padrão (`-Commit` explícito), payload enviado a `bw` por stdin e consultas falhas fechadas antes de qualquer criação.
 - Invariantes estáticos para versão nas três superfícies, ausência de atribuição de `BW_SESSION` em arquivos servidos e ausência de parâmetro de senha no script.
 
 ### Limites desta versão

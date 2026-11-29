@@ -1,7 +1,8 @@
 # Segurança: nenhuma credencial vem de parâmetro, argv ou chat. A senha é gerada
 # nesta máquina; BW_SESSION é lido do ambiente; apenas estado textual é devolvido.
 # Windows-only (PowerShell 7+), bw CLI no PATH, cofre desbloqueado na mesma sessão.
-# Uso: . .\bitwarden-vault.ps1; Set-SiteSetupBitwardenCredential -Title ... -Username ... -Url ... -Folder ... -Generate -DryRun
+# Uso: . .\bitwarden-vault.ps1; Set-SiteSetupBitwardenCredential -Title ... -Username ... -Url ... -Folder ... -Generate
+# Sem -Commit nada é gravado; -Commit exige aprovação explícita do proprietário.
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -48,7 +49,7 @@ function Set-SiteSetupBitwardenCredential {
         [Parameter(Mandatory = $true)][string] $Url,
         [Parameter(Mandatory = $true)][string] $Folder,
         [switch] $Generate,
-        [switch] $DryRun
+        [switch] $Commit
     )
 
     Assert-TextoSeguro -Value $Title -Name 'Title'
@@ -71,15 +72,18 @@ function Set-SiteSetupBitwardenCredential {
 
     Write-Verbose "Bitwarden: título=$Title; pasta=$Folder"
 
-    # dry-run é o padrão de fato: nenhuma chamada bw de escrita acontece antes deste ponto.
-    if ($DryRun) {
+    # dry-run é o padrão: nenhuma chamada bw de escrita acontece sem -Commit.
+    if (-not $Commit) {
         return 'dry-run: nenhum item criado'
     }
 
     $secret = New-SiteSetupSecret
     try {
         # reuse-before-create: reutilizar pasta existente, nunca duplicar.
-        $folderList = @(bw list folders --search $Folder 2>$null | ConvertFrom-Json)
+        # Uma consulta que falha não pode ser lida como "não existe".
+        $folderRaw = @(bw list folders --search $Folder 2>$null)
+        if ($LASTEXITCODE -ne 0) { throw 'Falha ao consultar o cofre; nada foi criado.' }
+        $folderList = @($folderRaw | ConvertFrom-Json)
         $folderMatch = @($folderList | Where-Object { $_ -and $_.name -ceq $Folder })
         if ($folderMatch.Count -gt 0) {
             $folderId = $folderMatch[0].id
@@ -89,14 +93,17 @@ function Set-SiteSetupBitwardenCredential {
             $folderJson = $folderObject | ConvertTo-Json -Compress
             $folderEncoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($folderJson))
             $folderJson = $null
-            $created = bw create folder $folderEncoded 2>$null | ConvertFrom-Json
+            $createdRaw = $folderEncoded | bw create folder 2>$null
             $folderEncoded = $null
             if ($LASTEXITCODE -ne 0) { throw 'Falha ao criar pasta no Bitwarden.' }
+            $created = $createdRaw | ConvertFrom-Json
             $folderId = $created.id
             $created = $null
         }
 
-        $items = @(bw list items --search $Title 2>$null | ConvertFrom-Json)
+        $itemsRaw = @(bw list items --search $Title 2>$null)
+        if ($LASTEXITCODE -ne 0) { throw 'Falha ao consultar o cofre; nada foi criado.' }
+        $items = @($itemsRaw | ConvertFrom-Json)
         $existing = @($items | Where-Object {
             $_ -and $_.name -ceq $Title -and ($folderId -eq '' -or $_.folderId -eq $folderId)
         })
@@ -118,7 +125,8 @@ function Set-SiteSetupBitwardenCredential {
         $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json))
         $json = $null
         $itemObject = $null
-        [void](bw create item $encoded 2>$null)
+        # stdin, nunca argv: base64 é reversível e argv é legível por outros processos.
+        $encoded | bw create item 2>$null | Out-Null
         $encoded = $null
         if ($LASTEXITCODE -ne 0) { throw 'Falha ao criar item no Bitwarden.' }
         return 'presente'

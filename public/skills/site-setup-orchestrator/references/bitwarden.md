@@ -4,6 +4,10 @@ O servidor é `@bitwarden/mcp-server@2026.7.0`, **local-only**. Nunca hospedar,
 nunca expor em rede, nunca gravar atribuição de `BW_SESSION` em arquivo público.
 Nunca colocar token de sessão em `.env` versionado, log, evidência ou chat.
 
+**reuse-before-create:** antes de `create_folder` ou de gravar um item, conferir se já
+existem pasta e título idênticos e reutilizá-los; nunca criar duplicata. Consulta que
+falha não conta como "não existe".
+
 ## Permissões mínimas
 
 `bitwarden_* = deny`; liberar apenas `unlock`, `status`, `sync`, `create_folder`.
@@ -48,8 +52,10 @@ Nunca imprimir o JSON nem a resposta do `bw`.
 
 ## dry-run
 
-`bitwarden-vault.ps1 -DryRun` não chama `bw create`; apenas informa a ação
-pretendida. O padrão é `dry-run`; `-DryRun:$false` exige aprovação explícita.
+Sem `-Commit`, `bitwarden-vault.ps1` devolve `dry-run: nenhum item criado` e não
+chama `bw create`. `-Commit` exige aprovação explícita do proprietário com pasta,
+título e rollback conhecidos. A senha gerada vai para `bw create` por **stdin**,
+nunca por argv, log ou stdout.
 
 ## Evidência
 

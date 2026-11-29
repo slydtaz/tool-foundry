@@ -1,6 +1,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 
 const root = resolve('dist');
 const results = [];
@@ -504,14 +505,13 @@ registryRef15e.includes('bitwarden')
   ? pass('adapter-registry.md includes bitwarden adapter')
   : fail('adapter-registry.md includes bitwarden adapter');
 
-const skillDir = join(root, 'skills/site-setup-orchestrator');
-const servedFiles = readdirSync(skillDir, { recursive: true })
-  .filter((f) => /\.(?:md|json|mjs|ps1)$/.test(f))
-  .map((f) => readFileSync(join(skillDir, f), 'utf8'))
-  .concat([read('catalog/tools.json'), read('skills/index.json')]);
-servedFiles.every((text) => !/\bBW_SESSION\s*=/.test(text))
-  ? pass('no served file assigns BW_SESSION')
-  : fail('no served file assigns BW_SESSION');
+const servedTree = readdirSync(root, { recursive: true })
+  .filter((f) => /\.(?:md|json|mjs|ps1|html)$/.test(f))
+  .map((f) => readFileSync(join(root, f), 'utf8'));
+servedTree.length > 0 && servedTree.every((text) =>
+  !/\bBW_SESSION\s*=/.test(text) && !/process\.env\.BW_SESSION/.test(text))
+  ? pass('no served file assigns or reads BW_SESSION from process.env')
+  : fail('no served file assigns or reads BW_SESSION from process.env');
 
 !/\$Password\b|\bpasswordArg\b/i.test(vaultScript) &&
   vaultScript.includes('[System.Security.Cryptography.RandomNumberGenerator]') &&
@@ -519,9 +519,123 @@ servedFiles.every((text) => !/\bBW_SESSION\s*=/.test(text))
   ? pass('bitwarden-vault.ps1 generates locally and has no password parameter')
   : fail('bitwarden-vault.ps1 generates locally and has no password parameter');
 
-vaultScript.includes('-DryRun') && vaultScript.indexOf('-DryRun') < vaultScript.indexOf('bw create item')
-  ? pass('bitwarden-vault.ps1 checks dry-run before creating the item')
-  : fail('bitwarden-vault.ps1 checks dry-run before creating the item');
+const catalogStatic = JSON.stringify(tools.tools?.find((t) => t.id === 'site-setup-orchestrator')?.tests?.static);
+!/(\d+)\/\1 PASS/.test(catalogStatic)
+  ? pass('catalog does not advertise a stale static check count')
+  : fail('catalog does not advertise a stale static check count');
+
+const firstCreateVercel = vercelRef15e.indexOf('create_');
+vercelRef15e.indexOf('reuse-before-create') > -1 &&
+  firstCreateVercel > -1 && vercelRef15e.indexOf('reuse-before-create') < firstCreateVercel
+  ? pass('vercel.md states reuse-before-create before the first create_ call')
+  : fail('vercel.md states reuse-before-create before the first create_ call');
+
+/reuse-before-create[^\n]*create_project|create_project[^\n]*reuse-before-create|reutilizar se o mesmo repo já existir/i
+  .test(vercelRef15e)
+  ? pass('vercel.md applies reuse-before-create to create_project')
+  : fail('vercel.md applies reuse-before-create to create_project');
+
+const firstCreateBitwarden = bitwardenRef.indexOf('create_');
+bitwardenRef.indexOf('reuse-before-create') > -1 &&
+  firstCreateBitwarden > -1 && bitwardenRef.indexOf('reuse-before-create') < firstCreateBitwarden
+  ? pass('bitwarden.md states reuse-before-create before the first create_ call')
+  : fail('bitwarden.md states reuse-before-create before the first create_ call');
+
+// Comportamento real do script: bw é substituído por uma função local que nunca
+// imprime o segredo. Node recebe apenas booleanos e contadores, nunca o valor.
+const vaultPath = join(root, 'skills/site-setup-orchestrator/scripts/bitwarden-vault.ps1')
+  .replace(/'/g, "''");
+
+function runVaultProbe({ folderJson, itemJson, listFail = false, commit = false }) {
+  const invocation = `Set-SiteSetupBitwardenCredential -Title 'Probe' -Username 'probe@example.com' -Url 'https://example.com' -Folder 'ProbeFolder' -Generate${commit ? ' -Commit' : ''}`;
+  const script = [
+    '$ErrorActionPreference = \'Stop\'',
+    `$script:listFail = $${listFail}`,
+    `$script:folderPayload = '${folderJson}'`,
+    `$script:itemPayload = '${itemJson}'`,
+    '$script:createCalls = 0',
+    '$script:createArgs = @()',
+    '$script:createStdin = \'\'',
+    'function bw {',
+    '  $stdinText = ($input | Out-String).Trim()',
+    '  $BwArgs = $args',
+    '  $global:LASTEXITCODE = 0',
+    '  if ($BwArgs.Count -gt 0 -and $BwArgs[0] -eq \'list\') {',
+    '    if ($script:listFail) { $global:LASTEXITCODE = 1; return }',
+    '    if ($BwArgs.Count -gt 1 -and $BwArgs[1] -eq \'folders\') { $script:folderPayload; return }',
+    '    if ($BwArgs.Count -gt 1 -and $BwArgs[1] -eq \'items\') { $script:itemPayload; return }',
+    '  }',
+    '  if ($BwArgs.Count -gt 1 -and $BwArgs[0] -eq \'create\' -and $BwArgs[1] -eq \'item\') {',
+    '    $script:createCalls++',
+    '    $script:createArgs = $BwArgs',
+    '    $script:createStdin = $stdinText',
+    '    \'{"id":"new-item"}\'',
+    '    return',
+    '  }',
+    '  if ($BwArgs.Count -gt 1 -and $BwArgs[0] -eq \'create\' -and $BwArgs[1] -eq \'folder\') {',
+    '    $script:createCalls++',
+    '    \'{"id":"new-folder"}\'',
+    '    return',
+    '  }',
+    '}',
+    '$env:BW_SESSION = \'local-probe-session\'',
+    `. '${vaultPath}'`,
+    `$captured = try { (& { ${invocation} } 2>&1 | Out-String).Trim() } catch { 'THROW: ' + $_.Exception.Message }`,
+    '$script:plainLeak = $false',
+    '$script:encodedLeak = $false',
+    'if ($script:createStdin.Length -gt 0) {',
+    '  try {',
+    '    $decoded = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($script:createStdin)) | ConvertFrom-Json',
+    '    $script:plainLeak = $captured.Contains($decoded.login.password)',
+    '    $script:encodedLeak = $captured.Contains($script:createStdin)',
+    '  } catch { $script:plainLeak = $true }',
+    '}',
+    'Write-Output "CALLS=$($script:createCalls)"',
+    'Write-Output "ARGC=$($script:createArgs.Count)"',
+    'Write-Output "STDIN=$($script:createStdin.Length)"',
+    `Write-Output "LEAK=$($script:plainLeak -or $script:encodedLeak)"`,
+    'Write-Output "RESULT=$($captured.Replace(\"`r\", \' \').Replace(\"`n\", \' \'))"',
+  ].join('\n');
+  const proc = spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-Command', script], {
+    encoding: 'utf8',
+    timeout: 120000,
+  });
+  const probe = {};
+  for (const line of (proc.stdout || '').split(/\r?\n/)) {
+    const at = line.indexOf('=');
+    if (at > 0 && /^[A-Z]+=/.test(line)) probe[line.slice(0, at)] = line.slice(at + 1);
+  }
+  probe.EXIT = String(proc.status);
+  return probe;
+}
+
+const empty = { folderJson: '[]', itemJson: '[]' };
+const dryRunProbe = runVaultProbe(empty);
+dryRunProbe.EXIT === '0' && dryRunProbe.CALLS === '0' && /dry-run/i.test(dryRunProbe.RESULT || '')
+  ? pass('no bw write when -Commit is omitted')
+  : fail('no bw write when -Commit is omitted');
+
+const commitProbe = runVaultProbe({ ...empty, commit: true });
+commitProbe.EXIT === '0' && commitProbe.CALLS === '2' && commitProbe.ARGC === '2' &&
+  Number(commitProbe.STDIN) > 0 && /^false$/i.test(commitProbe.LEAK || '') &&
+  /presente/i.test(commitProbe.RESULT || '')
+  ? pass('commit sends the payload through stdin, never argv or stdout')
+  : fail('commit sends the payload through stdin, never argv or stdout', `CALLS=${commitProbe.CALLS} ARGC=${commitProbe.ARGC} STDIN=${commitProbe.STDIN} LEAK=${commitProbe.LEAK}`);
+
+const listFailProbe = runVaultProbe({ ...empty, listFail: true, commit: true });
+listFailProbe.EXIT === '0' && listFailProbe.CALLS === '0' &&
+  /THROW:.*Falha ao consultar/i.test(listFailProbe.RESULT || '')
+  ? pass('failed vault query fails closed before any create')
+  : fail('failed vault query fails closed before any create');
+
+const reuseProbe = runVaultProbe({
+  folderJson: '[{"id":"folder-probe","name":"ProbeFolder"}]',
+  itemJson: '[{"id":"item-probe","name":"Probe","folderId":"folder-probe"}]',
+  commit: true,
+});
+reuseProbe.EXIT === '0' && reuseProbe.CALLS === '0' && /existia/i.test(reuseProbe.RESULT || '')
+  ? pass('existing folder and item are reused on commit')
+  : fail('existing folder and item are reused on commit');
 
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);

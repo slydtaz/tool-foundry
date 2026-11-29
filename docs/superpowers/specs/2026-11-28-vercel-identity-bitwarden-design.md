@@ -60,7 +60,7 @@ Na prática, quem gera e grava a senha deve ser um **script local na máquina do
 | Conexão | `opencode mcp list` → `✓ bitwarden connected` | conectado |
 | Cofre | `bitwarden.status()` → `status: unauthenticated`, `lastSync: null` | sem sessão, sem segredo carregado |
 | Vercel MCP | catálogo expõe `get_project`, `create_project`, `create_git_project`, `create_project_env`, `accept_project_transfer_request`, `create_or_transfer_domain`, `request_promote` | disponível no catálogo |
-| Vercel MCP — escopo | `list_projects` → `403 Not authorized: Trying to access resource under scope "slydtx"`, com `teamId=team_b8OiST9UypHiXEzGpCG9MQPT`; `vercel project list` via CLI local funcionou e mostrou `laudo-rapido` | MCP precisa de `authorize_team_access` neste time; usar CLI local como fallback documentado |
+| Vercel MCP — escopo | `list_projects` → `403 Not authorized: Trying to access resource under scope "<team-slug>"`, com `teamId=<redacted>` (valor real omitido conforme §3); `vercel project list` via CLI local funcionou e mostrou `laudo-rapido` | MCP precisa de `authorize_team_access` neste time; usar CLI local como fallback documentado |
 | Projeto alvo | `vercel project list` → `laudo-rapido  https://laudo-rapido.vercel.app` | identificado, sem mutação |
 | Transferência Vercel | docs oficiais: exige **owner na origem e member no destino**; `accept_project_transfer_request` aceita código; o pedido de transferência não apareceu como tool no MCP catalog | início via dashboard/REST, aceite via MCP |
 | Conta Vercel | criação de conta exige verificação de e-mail no navegador | `handoff` obrigatório |

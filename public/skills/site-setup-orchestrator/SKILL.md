@@ -86,7 +86,7 @@ Estar listado no catálogo não significa funcional. O preflight classifica cada
 
 - O adaptador `bitwarden` é local-only e roda com permissões mínimas (`unlock`, `status`, `sync`, `create_folder`). Nunca hospedar em nuvem, nunca expor leitura/escrita de cofre ao modelo.
 - **senha nunca no modelo**: e-mail, URL, título e notas não-secretas podem ir ao cofre; a senha é gerada e gravada na máquina do usuário por `scripts/bitwarden-vault.ps1`. Se um plano pedir valor de senha como argumento de ferramenta, parar e marcar `blocked`.
-- `dry-run` é o padrão; executar de fato exige aprovação explícita. `BW_SESSION` é lido do ambiente local, nunca escrito em arquivo servido, log ou chat.
+- `dry-run` é o padrão: sem `-Commit` o script não chama `bw`. Executar de fato exige `-Commit` com aprovação explícita; a senha vai por stdin, nunca por argv. `BW_SESSION` é lido do ambiente local, nunca escrito em arquivo servido, log ou chat.
 - `done` exige estado textual (`presente`/`já existia`) e leitura posterior sem valor; cofre bloqueado ou sessão ausente é `blocked`.
 
 ## Fluxo de 10 etapas

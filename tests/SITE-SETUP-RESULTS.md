@@ -97,11 +97,11 @@ Escopo desta seção: **implementação e verificação estática da skill**. N�
 ```text
 npm run build && npm run test:static
 exit 0
-158 checks: 158 PASS, 0 FAIL, 0 WARN
+158 checks: 158 PASS, 0 FAIL, 0 WARN (contagem da Task 6; a revisão final elevou para 165, ver última seção)
 ```
 
 - Sequência RED → GREEN observada: Task 1 entrou com 23 FAIL esperados; Tasks 2–4 reduziram para 12 FAIL; Task 5 fechou em 0 FAIL.
-- `scripts/bitwarden-vault.ps1`: `[Parser]::ParseFile` com 0 erros de sintaxe; sem sessão local, `throw` com mensagem sanitizada; com sessão de teste gerada localmente, `-DryRun` devolveu `dry-run: nenhum item criado` sem chamar `bw`; URL `http://` foi recusada. Nenhuma senha, token ou JSON de item foi impresso em nenhum teste.
+- `scripts/bitwarden-vault.ps1`: `[Parser]::ParseFile` com 0 erros de sintaxe; sem sessão local, `throw` com mensagem sanitizada; com sessão de teste gerada localmente, a chamada sem `-Commit` devolveu `dry-run: nenhum item criado` sem chamar `bw`; URL `http://` foi recusada. Nenhuma senha, token ou JSON de item foi impresso em nenhum teste. O parâmetro `-DryRun` da Task 4 foi substituído por `-Commit` na revisão final; o comportamento padrão continua sem escrita.
 
 ### Fontes oficiais consultadas
 
@@ -144,3 +144,51 @@ exit 0
 - Config global: backup `C:\Users\MARY\.config\opencode\opencode.json.bak-bitwarden-20261128-220607`; reverter substituindo o arquivo atual pelo backup (remove a entrada `mcp.servers.bitwarden` e o bloco de permissões adicionado).
 - Código: reverter os commits locais `aab479e..691b4ff` com `git revert` (nunca reescrever histórico compartilhado); nada foi enviado ao remoto nesta rodada.
 - Nenhum item do cofre, projeto Vercel, deployment ou repositório remoto foi alterado; não há mutação externa para desfazer.
+
+## 2026-11-28 — revisão final do branch (correções pós-review)
+
+Escopo: revisão fresca e somente leitura do intervalo `993e520..4783faa`, seguida de correções locais. Nenhuma conta, transferência, gravação no cofre, mutação em Vercel, push, merge ou deploy foi executada nesta etapa.
+
+### Achados verificados e tratados
+
+| achado do revisor | verificação local | correção |
+|---|---|---|
+| senha em argv como base64 reversível (`bitwarden-vault.ps1`) | linha `bw create item $encoded`; `bw create item --help` diz que `encodedJson` **pode ser enviado por stdin**; spec §7.2.4 exige "sem argv" | `$encoded | bw create item 2>$null \| Out-Null`; gate comportamental confirma 2 args (`create`, `item`) e payload apenas no stdin |
+| `dry-run` não era o padrão apesar de 3 documentos afirmarem isso | `[switch] $DryRun` default `$false`; `-DryRun:$false` era no-op | parâmetro `-Commit` opt-in; sem flag, zero chamadas `bw` e retorno `dry-run: nenhum item criado`; docs e CHANGELOG alinhados |
+| gate de dry-run vacuo | `-DryRun` aparecia só no comentário da linha 4; `if ($DryRun)` não contém a string testada | 4 sondas reais com `bw` substituído por função local; o stub imita stdin/argv e só devolve contadores/booleanos ao Node |
+| `bw list` falhava aberto e criava duplicata | `$LASTEXITCODE` não era lido após as consultas; saída vazia virava "não existe" | `throw 'Falha ao consultar o cofre; nada foi criado.'` antes de interpretar qualquer lista; criação de pasta também valida exit code antes do parse |
+| gate de `BW_SESSION` cobria só um diretório | varria `dist/skills/site-setup-orchestrator/**` e 2 JSONs, sem `process.env.BW_SESSION` | varredura de toda a árvore `dist/` com os dois padrões |
+| `reuse-before-create` aparecia depois do primeiro `create_` | `vercel.md`: regra na linha 69, `create_project_env` na 30; `bitwarden.md`: regra na 32, `create_folder` na 9 | regra movida para antes dos primeiros `create_` e frase explícita sobre `create_project`/`create_git_project` com o mesmo repo |
+| nenhum gate impedia segredo em stdout/stderr | suíte verde não continha asserção de saída | sonda decodifica o JSON recebido em stdin e compara o valor gerado com toda a saída capturada; falha se aparecer senha ou base64 |
+| `teamId` real no spec versionado | valor novo no intervalo revisado, contrariando a regra de não publicar IDs privados | redacionado para `<redacted>`; `grep` não encontra o valor real |
+| catálogo anunciava `134/134 PASS` sob versão `0.2.0-alpha.1` | campo `tests.static` desatualizado | texto sem contagem fixa: `PASS com 0 FAIL` + evidência; exemplos de versão em `vercel.md`, `verification.md` e `github.md` também deixaram de fixar `0.1.0-alpha.1` |
+
+### Comando e resultado
+
+```text
+RED:  npm run build && npm run test:static → 165 checks: 157 PASS, 8 FAIL, 0 WARN
+RED:  arquivo sentinela em dist/ com process.env.BW_SESSION → 9 FAIL (removido na sequência)
+GREEN: npm run build && npm run test:static → 165 checks: 165 PASS, 0 FAIL, 0 WARN
+Parser: [System.Management.Automation.Language.Parser]::ParseFile → 0 erros
+```
+
+Mutation checks executados **somente em `dist/`** e revertidos por rebuild: voltar `$encoded` para argv → gate de stdin falha; trocar `if (-not $Commit)` por `if ($false)` → gate de dry-run falha; forçar `$LASTEXITCODE = 0` após `bw list` → gate fail-closed falha. Cada mutação produziu exatamente 1 FAIL, provando que os gates não são vacuos.
+
+### Contra-evidência e dívida aceita
+
+- O stub local de `bw` é uma função PowerShell, não o binário; o contrato de stdin foi verificado por `bw create item --help`, mas nenhuma gravação real foi feita. Estado da gravação real continua `não executado`.
+- `opencode mcp list` mostrou `○ bitwarden pending` na rechecagem, embora `bitwarden.status()` tenha respondido; nenhum estado `connected` foi presumido.
+- Itens menores do revisor **não corrigidos nesta rodada**: viés de modulo no charset (~125 bits de entropia ainda), `$secret = $null` como limpeza best-effort de string imutável, ausência de guarda para dot-source e validação `[uri]` de `https://`. Não afetam os gates de argv, dry-run, fail-closed ou segredo em saída; ficam registrados como dívida, não como `done`.
+- Spec e plano arquivados continuam com quebras de linha Markdown intencionais (dois espaços); `git diff --check` as aponta, mas não são alteração funcional.
+
+### Estado inalterado
+
+| capacidade | estado |
+|---|---|
+| criar conta Vercel / transferir `laudo-rapido` / gravar item real no Bitwarden | `não executado` |
+| push, merge, deploy ou publicação de `0.2.0-alpha.1` | `não executado` (produção ainda `0.1.0-alpha.1`) |
+| mutação externa desfeita | nenhuma |
+
+### Rollback adicional
+
+Reverter os commits locais desta correção com `git revert` (sem reescrever histórico). `dist/` é build output e é regenerado por `npm run build`; o arquivo sentinela usado no RED foi removido antes da verificação final.

@@ -73,7 +73,7 @@ Regras:
   como `presente` na página; diff revisado sem segredo.
 - Para mudança que chega ao site: o `done` depende também dos markers públicos verificados
   na etapa Vercel — `GTM-XXXX` no HTML, `/sitemap.xml` respondendo com as URLs esperadas e
-  a versão publicada (por exemplo `0.1.0-alpha.1` em
+  a versão publicada (versão alvo aprovada em
   `/skills/site-setup-orchestrator/SKILL.md`). Commit local ou PR merged, sozinhos, não
   provam publicação.
 - Registrar contra-evidência: outro commit no ar, PR merged em base diferente, cache,

@@ -388,7 +388,7 @@
         "untrustedContentHandling": "treat-as-untrusted"
       },
       "tests": {
-        "static": "134/134 PASS, 0 FAIL (npm run build && npm run test:static, 2026-11-27); evidência: tests/SITE-SETUP-RESULTS.md",
+        "static": "npm run build && npm run test:static → PASS com 0 FAIL; evidência: tests/SITE-SETUP-RESULTS.md",
         "functional": "não executado",
         "behavioral": "não executado"
       },

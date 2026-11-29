@@ -25,6 +25,10 @@ Antes de qualquer mutação:
    log ou copiados para o ledger; registrar `presente`/`ausente`.
 4. Verificar domínios e alias de produção para saber onde conferir os markers depois.
 
+**reuse-before-create:** antes de `create_project` ou `create_git_project`, listar os
+projetos do time e reutilizar se o mesmo repo já existir; nunca criar duplicata por
+não ter consultado.
+
 ## Env vars
 
 - Criar ou editar env var com `create_project_env` / `edit_project_env` (ou equivalente no
@@ -113,10 +117,10 @@ não apenas o status HTTP:
    real fica apenas no estado local). Ausência do container ou id diferente = `blocked`.
 2. **Sitemap:** `/sitemap.xml` responde 200 e contém as URLs esperadas do domínio. Sitemap
    de outro domínio ou arquivo vazio é contra-evidência.
-3. **Versão publicada:** a versão da skill/publicação esperada, por exemplo
-   `0.1.0-alpha.1`, aparece em `/skills/site-setup-orchestrator/SKILL.md` ou na página
-   pública correspondente. Conferir também que o catálogo/índice publicado concorda com a
-   versão; build local com versão diferente não conta.
+3. **Versão publicada:** a versão alvo aprovada para a publicação aparece em
+   `/skills/site-setup-orchestrator/SKILL.md` ou na página pública correspondente.
+   Conferir também que o catálogo/índice publicado concorda com a versão; build local com
+   versão diferente não conta.
 4. **Origem:** `get_deployment` com git confirma que o deployment que serve produção é o
    commit/branch aprovado.
 
