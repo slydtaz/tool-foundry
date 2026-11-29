@@ -72,7 +72,9 @@ function checkPublic() {
   const tool = catalog.tools?.find((entry) => entry.id === SKILL_NAME);
   const skill = index.skills?.find((entry) => entry.name === SKILL_NAME);
   const skillDir = join(publicDir, 'skills', SKILL_NAME);
-  const skillDoc = readFileSync(join(skillDir, 'SKILL.md'), 'utf8');
+  const skillPath = join(skillDir, 'SKILL.md');
+  if (!existsSync(skillPath) || !statSync(skillPath).isFile()) throw new Error('manifest_file_missing');
+  const skillDoc = readFileSync(skillPath, 'utf8');
   checks += 4;
   const versions = [tool?.version, skill?.version, frontmatterVersion(skillDoc)];
   if (!tool || !skill || versions.some((version) => typeof version !== 'string')) {
@@ -85,7 +87,9 @@ function checkPublic() {
   if (versions[0] !== EXPECTED_VERSION) throw new Error('unexpected_version');
   checks += 1;
 
-  const changelog = readFileSync(join(skillDir, 'CHANGELOG.md'), 'utf8');
+  const changelogPath = join(skillDir, 'CHANGELOG.md');
+  if (!existsSync(changelogPath) || !statSync(changelogPath).isFile()) throw new Error('manifest_file_missing');
+  const changelog = readFileSync(changelogPath, 'utf8');
   checks += 1;
   if (!changelog.includes(RELEASE_MARKER)) throw new Error('changelog_missing');
 
@@ -112,20 +116,25 @@ function checkDist(skillDir, safeFiles, checks) {
     const from = join(skillDir, file);
     const to = join(target, 'skills', SKILL_NAME, file);
     checks += 1;
-    if (!existsSync(to) || !statSync(to).isFile()) throw new Error('dist_mismatch');
+    if (!existsSync(to) || !statSync(to).isFile()) throw new Error('manifest_file_missing');
     checks += 1;
-    if (!statSync(from).isFile() || readFileSync(from).equals(readFileSync(to)) === false) {
-      throw new Error('dist_mismatch');
-    }
+    if (!existsSync(from) || !statSync(from).isFile()) throw new Error('manifest_file_missing');
+    if (!readFileSync(from).equals(readFileSync(to))) throw new Error('dist_mismatch');
   }
   return checks;
 }
 
-function scanSecrets(root, checks) {
-  for (const path of listTextFiles(root)) {
-    checks += 1;
-    const content = readFileSync(path, 'utf8');
-    if (SECRET_PATTERNS.some((pattern) => pattern.test(content))) throw new Error('secret_like_content');
+function scanSecrets(roots, checks) {
+  const seen = new Set();
+  for (const root of roots) {
+    for (const path of listTextFiles(root)) {
+      const key = resolve(path);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      checks += 1;
+      const content = readFileSync(path, 'utf8');
+      if (SECRET_PATTERNS.some((pattern) => pattern.test(content))) throw new Error('secret_like_content');
+    }
   }
   return checks;
 }
@@ -137,7 +146,9 @@ function main() {
     if (!existsSync(publicDir) || !statSync(publicDir).isDirectory()) throw new Error('public_missing');
     const { checks, skillDir, safeFiles } = checkPublic();
     const withDist = checkDist(skillDir, safeFiles, checks);
-    const total = scanSecrets(publicDir, withDist);
+    const scanRoots = [publicDir];
+    if (!probeMode || distDir) scanRoots.push(distDir ?? join(repoRoot, 'dist'));
+    const total = scanSecrets(scanRoots, withDist);
     process.stdout.write(`RELEASE_OK version=${EXPECTED_VERSION} checks=${total}\n`);
     return 0;
   } catch (error) {
