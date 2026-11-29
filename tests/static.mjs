@@ -50,6 +50,8 @@ for (const file of [
   'skills/site-setup-orchestrator/scripts/mcp-preflight.mjs',
   'skills/site-setup-orchestrator/scripts/webhook-verify.mjs',
   'skills/site-setup-orchestrator/scripts/credential-store.ps1',
+  'skills/site-setup-orchestrator/references/bitwarden.md',
+  'skills/site-setup-orchestrator/scripts/bitwarden-vault.ps1',
 ]) {
   existsSync(join(root, file)) ? pass(`file exists: ${file}`) : fail(`file missing: ${file}`);
 }
@@ -301,12 +303,17 @@ for (const marker of [
   'untrusted',
   'reuse-before-create',
   'secondary account',
+  'Identidade de produto',
+  'conta Vercel',
+  'Bitwarden',
+  'senha nunca no modelo',
+  'Hobby gratuito',
 ]) {
   skillSetup.includes(marker)
     ? pass(`site-setup SKILL.md contains: ${marker}`)
     : fail(`site-setup SKILL.md missing: ${marker}`);
 }
-const SETUP_TARGET = '0.1.0-alpha.1';
+const SETUP_TARGET = '0.2.0-alpha.1';
 const setupTool = tools.tools?.find((t) => t.id === 'site-setup-orchestrator');
 const setupEntry = index.skills?.find((s) => s.name === 'site-setup-orchestrator');
 setupTool?.version === SETUP_TARGET &&
@@ -361,7 +368,7 @@ credentialScript.includes('Read-Host -AsSecureString')
   : fail('credential-store.ps1 has no Password parameter');
 
 // 15d. Durable invariants from the Task 7 review findings.
-const setupRef = (name) => read(`skills/site-setup-orchestrator/references/${name}`);
+const setupRef = (name) => readScript(`skills/site-setup-orchestrator/references/${name}`);
 const approvalDoc = setupRef('approval-and-evidence.md');
 const verificationDoc = setupRef('verification.md');
 const webhookRef = setupRef('webhook-contract.md');
@@ -455,6 +462,66 @@ vercelRows.length === 2 && vercelRows.every((line) => {
   /\\d\{9,\}/.test(staticSource) && /gmail\|outlook/.test(staticSource)
   ? pass('test source uses structural identifier patterns only')
   : fail('test source uses structural identifier patterns only');
+
+// 15e. Product identity, Vercel transfer gates and Bitwarden secret boundary
+const bitwardenRef = setupRef('bitwarden.md');
+const vercelRef15e = setupRef('vercel.md');
+const supportRef15e = setupRef('support-email.md');
+const registryRef15e = setupRef('adapter-registry.md');
+const vaultScript = readScript('skills/site-setup-orchestrator/scripts/bitwarden-vault.ps1');
+
+for (const marker of [
+  'BW_SESSION',
+  'create_item',
+  'unlock',
+  'senha nunca no modelo',
+  'reuse-before-create',
+  'dry-run',
+]) {
+  bitwardenRef.includes(marker)
+    ? pass(`references/bitwarden.md contains: ${marker}`)
+    : fail(`references/bitwarden.md missing: ${marker}`);
+}
+
+for (const marker of [
+  'Identidade de produto',
+  'Hobby gratuito',
+  'reuse-before-create',
+  'authorize_team_access',
+  'accept_project_transfer_request',
+  'blocked',
+]) {
+  vercelRef15e.includes(marker)
+    ? pass(`references/vercel.md contains: ${marker}`)
+    : fail(`references/vercel.md missing: ${marker}`);
+}
+
+supportRef15e.includes('conta Vercel') && supportRef15e.includes('reuse-before-create')
+  ? pass('support-email.md reuses the identity for Vercel')
+  : fail('support-email.md reuses the identity for Vercel');
+
+registryRef15e.includes('bitwarden')
+  ? pass('adapter-registry.md includes bitwarden adapter')
+  : fail('adapter-registry.md includes bitwarden adapter');
+
+const skillDir = join(root, 'skills/site-setup-orchestrator');
+const servedFiles = readdirSync(skillDir, { recursive: true })
+  .filter((f) => /\.(?:md|json|mjs|ps1)$/.test(f))
+  .map((f) => readFileSync(join(skillDir, f), 'utf8'))
+  .concat([read('catalog/tools.json'), read('skills/index.json')]);
+servedFiles.every((text) => !/\bBW_SESSION\s*=/.test(text))
+  ? pass('no served file assigns BW_SESSION')
+  : fail('no served file assigns BW_SESSION');
+
+!/\$Password\b|\bpasswordArg\b/i.test(vaultScript) &&
+  vaultScript.includes('[System.Security.Cryptography.RandomNumberGenerator]') &&
+  vaultScript.includes('$env:BW_SESSION')
+  ? pass('bitwarden-vault.ps1 generates locally and has no password parameter')
+  : fail('bitwarden-vault.ps1 generates locally and has no password parameter');
+
+vaultScript.includes('-DryRun') && vaultScript.indexOf('-DryRun') < vaultScript.indexOf('bw create item')
+  ? pass('bitwarden-vault.ps1 checks dry-run before creating the item')
+  : fail('bitwarden-vault.ps1 checks dry-run before creating the item');
 
 for (const result of results) {
   console.log(`${result.status.padEnd(4)} ${result.name}${result.detail ? ` — ${result.detail}` : ''}`);
