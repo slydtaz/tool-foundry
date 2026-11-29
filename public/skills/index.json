@@ -104,7 +104,7 @@
     },
     {
       "name": "site-setup-orchestrator",
-      "version": "0.1.0-alpha.1",
+      "version": "0.2.0-alpha.1",
       "files": [
         "SKILL.md",
         "CHANGELOG.md",
@@ -121,7 +121,9 @@
         "references/verification.md",
         "scripts/mcp-preflight.mjs",
         "scripts/webhook-verify.mjs",
-        "scripts/credential-store.ps1"
+        "scripts/credential-store.ps1",
+        "references/bitwarden.md",
+        "scripts/bitwarden-vault.ps1"
       ]
     }
   ]

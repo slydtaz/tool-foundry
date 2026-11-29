@@ -2,6 +2,20 @@
 
 Distribuição oficial: `https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md`.
 
+## 0.2.0-alpha.1 — 2026-11-28
+
+### Adicionado
+- Fluxo de **Identidade de produto**: a conta Vercel pode ser criada com o e-mail de suporte do produto, por `handoff`, quando o proprietário pedir explicitamente. `reuse-before-create` antes de criar outra conta.
+- Gate de **Hobby gratuito**: plano pago, payment method ou cobrança na transferência viram `blocked` até nova aprovação.
+- Transferência de projeto com requisito de owner/membro, `accept_project_transfer_request` com código real e verificação de `teamId`; `authorize_team_access` ou CLI local quando o MCP responder `403`.
+- Adaptador `Bitwarden` com MCP local `@bitwarden/mcp-server@2026.7.0`, permissões mínimas (`unlock`, `status`, `sync`, `create_folder`) e regra **senha nunca no modelo**.
+- Script `scripts/bitwarden-vault.ps1` para gravar item no cofre sem passar senha ao modelo: senha gerada localmente, `BW_SESSION` lido do ambiente, `dry-run` por padrão.
+- Invariantes estáticos para versão nas três superfícies, ausência de atribuição de `BW_SESSION` em arquivos servidos e ausência de parâmetro de senha no script.
+
+### Limites desta versão
+- Criação real de conta Vercel, transferência real e gravação real de item no cofre continuam `não executado` até execução com evidência.
+- O MCP Bitwarden não deve ser hospedado em nuvem, rede compartilhada ou exposto a modelo local/pago; a senha mestre entra apenas no diálogo nativo do Windows.
+
 ## 0.1.0-alpha.1 — 2026-11-27
 
 Primeira versão alpha do orquestrador de configuração de site/app.

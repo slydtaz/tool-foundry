@@ -5,12 +5,12 @@ license: MIT
 compatibility: Portable Agent Skills format (OpenCode, Claude Code, Cursor, Codex, GitHub Copilot). OpenCode 2.x for `/mcps` diagnostics and MCP servers; Node.js 20+ for the optional scripts; PowerShell 7+ on Windows only for the DPAPI credential store.
 metadata:
   opencode/autoinvoke: true
-  version: 0.1.0-alpha.1
+  version: 0.2.0-alpha.1
 ---
 
 # Site Setup Orchestrator
 
-**Versão:** 0.1.0-alpha.1 — distribuição: https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md
+**Versão:** 0.2.0-alpha.1 — distribuição: https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md
 
 Configure um site/app de ponta a ponta com **MCP first with browser/handoff fallback**: use MCP como método principal e o navegador/handoff humano apenas para o que MCP não faz — login OAuth, captcha, 2FA, criação de conta, consentimento, pagamento e digitação de senha. Cada etapa termina com saída verificável, estado explícito e rollback conhecido.
 
