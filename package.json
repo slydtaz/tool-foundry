@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "node --check tests/static.mjs",
-    "test:static": "node tests/static.mjs"
+    "test:static": "node tests/static.mjs",
+    "release:check": "npm run build && npm run test:static && node scripts/release-check.mjs"
   },
   "dependencies": {},
   "devDependencies": {

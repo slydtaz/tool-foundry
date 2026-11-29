@@ -52,6 +52,13 @@ Ordem de decisão:
 3. Ação exige login/captcha/2FA/pagamento/senha → `handoff` para o usuário; aguardar.
 4. Ação irreversível ou externa → pedir aprovação explícita antes de executar.
 
+Regra adicional para Make e identidades (pedido do proprietário em 2026-11-27):
+
+- **`reuse-before-create`:** antes de qualquer `connection_create`, o agente deve inventariar conexões já autorizadas no Make (`environment_get`, `custom_app_connection_list`, `scenario_list`/`scenario_get`) e reutilizar o `connectionId` existente. Nunca criar conexão duplicada por preguiça de consultar.
+- **Inventário de contas:** manter uma lista por `appName`/team com `connectionId`, rótulo, e-mail visível (quando houver), escopos concedidos, estado e origem da descoberta. Senhas e tokens nunca entram nessa lista.
+- **`secondary account`:** para MCPs críticos (identidade, e-mail, webhooks, deploy ou permissão de escrita), exigir duas contas: a conta principal do usuário e uma conta personalizada de serviço/supporto criada via handoff (ex.: `Suporte@Exemplo.com`). A secundária é o fallback documentado; a primária continua sendo a identidade auditável.
+- Quando o serviço não tiver app no Make, o inventário registra a secondary account como identidade de fallback e o MCP correspondente é conectado com handoff separado; a skill não inventa capacidade que o Make não tem.
+
 ### 3.2 MCPs disponíveis no PC do proprietário (medido em 2026-11-27)
 
 Conectados no catálogo: `github`, `search-console`, `vercel`, `make`, `gcp-iam`, `gcp-apikeys`, `gcp-resourcemanager`, `browse`, `cloudflare-api`, `supabase`, `context7`, `firecrawl`, entre outros.
@@ -104,8 +111,8 @@ Responsabilidades:
 5. **GitHub** — verificar repo/branch/PR/secrets via MCP; criar ou ajustar somente após aprovação. Nunca assumir push autorizado em outro projeto.
 6. **Vercel** — verificar projeto e deploy atual; enviar env vars, deploy e-promover somente com aprovação. Confirmar HTTP 200 e markers esperados no ar.
 7. **Search Console / AdSense** — leitura primeiro: propriedade, sitemap, cobertura. AdSense só verifica status; anúncios continuam desligados até aprovação real.
-8. **Make/webhooks** — criar/rodar cenário via MCP quando possível; validar com evento real assinado e evidência do cenário. Um 2xx sozinho não marca “pronto”.
-9. **E-mail de suporte** — handoff para criação do Gmail; credential store local; teste de envio e recebimento; atualizar contato do site após aprovação.
+8. **Make/webhooks** — inventariar conexões existentes (`reuse-before-create`), reutilizar `connectionId` autorizado; só chamar `connection_create` se não houver conexão adequada; confirmar com `connection_get`. Para serviços críticos, registrar `secondary account` além da principal. Criar/rodar cenário via MCP quando possível; validar com evento real assinado e evidência do cenário. Um 2xx sozinho não marca “pronto”.
+9. **E-mail de suporte** — handoff para criação do Gmail; credential store local; teste de envio e recebimento; adicionar a conta ao inventário do Make como `secondary account` dos MCPs críticos; atualizar contato do site após aprovação.
 10. **Fechamento** — ledger com fonte/URL/data/método/limitação/contra-evidência; estado `done`, `blocked` ou `não executado`; rollback conhecido.
 
 ## 5. Critérios de aceitação
@@ -117,6 +124,8 @@ Responsabilidades:
 - Nenhum identificador real do proprietário (GA4, AdSense, GTM, e-mail pessoal) aparece em arquivos públicos.
 - `scripts/webhook-verify.mjs --dry-run` não faz requisição de rede.
 - `scripts/credential-store.ps1` nunca aceita senha como parâmetro de linha de comando.
+- `references/make.md` descreve `reuse-before-create`, o inventário de contas e o requisito de `secondary account` para MCPs críticos, com os nomes reais das ferramentas Make MCP.
+- Nenhuma instrução da skill pede ao usuário para digitar credencial de e-mail no chat; a autorização acontece na página do Make.
 - Após deploy, `https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md` responde 200 e contém a versão alvo.
 
 ## 6. Publicação
@@ -137,3 +146,5 @@ Responsabilidades:
 | Deploy automático sobrescreve config manual | Verificar branch/repo do deploy e comparar markers no ar |
 | AdSense ativado por inferência | Gate rígido: somente status real da conta |
 | Skill virar promessa de “configura tudo” | Ledger explicita `não executado`, `blocked` e `n/d` |
+| Conexões duplicadas no Make ou conta única em MCP crítico | `reuse-before-create` + inventário + `secondary account`; duplicata vira achado de revisão, não sucesso |
+| Inventário de contas vazar segredo | Somente rótulo/e-mail visível/connectionId/escopo/estado; senha fica no Make ou DPAPI local |

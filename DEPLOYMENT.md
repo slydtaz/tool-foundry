@@ -1,7 +1,7 @@
 # Deployment — Tool Foundry
 
-Fluxo permanente de build, validação e publicação do catálogo e da skill
-`autonomous-product-founder`.
+Fluxo permanente de build, validação e publicação do catálogo e das skills
+`autonomous-product-founder` e `site-setup-orchestrator`.
 
 ## Ambiente oficial
 
@@ -13,6 +13,7 @@ Fluxo permanente de build, validação e publicação do catálogo e da skill
 | Produção | `https://tool-foundry-seven.vercel.app/` |
 | Catálogo de skills | `https://tool-foundry-seven.vercel.app/skills/` |
 | Skill | `https://tool-foundry-seven.vercel.app/skills/autonomous-product-founder/SKILL.md` |
+| Skill | `https://tool-foundry-seven.vercel.app/skills/site-setup-orchestrator/SKILL.md` |
 | Metadados | `https://tool-foundry-seven.vercel.app/catalog/tools.json` |
 | Framework | Vite |
 | Build | `npm run build` |
@@ -31,6 +32,7 @@ public/                     # copiado verbatim para dist/
 ├── catalog/tools.json      # registro canônico de ferramentas
 ├── skills/index.json       # índice do catálogo HTTP do OpenCode
 ├── skills/autonomous-product-founder/SKILL.md
+├── skills/site-setup-orchestrator/SKILL.md
 ├── prompts/                # prompt universal de build
 ├── schemas/                # JSON Schema do registro
 └── templates/              # templates de repositório e integração
@@ -44,14 +46,16 @@ Os arquivos em `dist/` são gerados. Nunca editar `dist/` manualmente.
 
 1. **Inspecionar** — `git status`, `git log --oneline -5`.
 2. **Editar a fonte** — `index.html`, `install.html` ou arquivos em `public/`.
-3. **Versionar a skill** — se `SKILL.md` mudou, incrementar a versão em:
+3. **Versionar as skills** — se um `SKILL.md` mudou, incrementar a versão da
+   skill afetada em:
    - `public/skills/index.json`
    - `public/catalog/tools.json`
-   - card da homepage (`index.html`)
-   - `public/README.md` e `autonomous-product-founder/CHANGELOG.md`
+   - superfícies públicas (`index.html` e `public/README.md`)
+   - `CHANGELOG.md` da skill (`autonomous-product-founder/CHANGELOG.md` ou
+     `site-setup-orchestrator/CHANGELOG.md`)
 4. **Instalar dependências** — `npm install` (somente quando necessário).
 5. **Buildar** — `npm run build`.
-6. **Validar estático** — `node tests/static.mjs` (24 checks; exige 0 FAIL).
+6. **Validar estático** — `node tests/static.mjs` (todos os checks; exige 0 FAIL).
 7. **Preview local** — `npm run preview -- --port 4173` e testar no navegador.
 8. **Preview Vercel** — `vercel deploy --yes` e guardar a URL retornada.
 9. **Testar o preview** — HTTP 200 em todas as rotas, console sem erros,
@@ -79,7 +83,8 @@ vercel inspect https://tool-foundry-seven.vercel.app
 - [ ] `dist/index.html` e `dist/install.html` existem.
 - [ ] `dist/skills/index.json`, `dist/catalog/tools.json` e o schema são JSON válido.
 - [ ] `SKILL.md` começa com `---` e declara `name` e `description`.
-- [ ] A versão em `index.json`, `tools.json`, homepage e `SKILL.md` coincide.
+- [ ] A versão de cada skill em `index.json`, `tools.json`, homepage,
+      `README.md` e `SKILL.md` coincide.
 - [ ] Nenhuma URL `appdeploy.ai` permanece em `dist/`.
 - [ ] Todos os links locais resolvem.
 - [ ] `/skills/` serve o `index.json` com `application/json`.
@@ -117,8 +122,11 @@ A configuração global `~/.config/opencode/opencode.json` usa:
 ```
 
 O catálogo HTTP é resolvido como `<base>/index.json` e os arquivos como
-`<base>/<nome-da-skill>/<arquivo>`. A entrada local `./skills` tem precedência
-no workspace de desenvolvimento; em outras sessões vale o catálogo da Vercel.
+`<base>/<nome-da-skill>/<arquivo>`. A entrada local `./skills` tem precedência apenas para
+skills efetivamente presentes nesse diretório. Este worktree não contém
+`skills/site-setup-orchestrator`: a fonte está em `public/skills/site-setup-orchestrator` e se
+torna `dist/skills/site-setup-orchestrator` no build. Para esta skill, portanto, vale o catálogo
+da Vercel/após o build; não implicar uma cópia local ausente.
 
 ## Segurança
 

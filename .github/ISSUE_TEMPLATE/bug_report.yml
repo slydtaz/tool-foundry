@@ -1,0 +1,28 @@
+name: Relatar bug
+description: Reporte um comportamento incorreto em tool-foundry
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o comportamento observado.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que era esperado?
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL afetada
+      placeholder: https://tool-foundry-3s14ednfk-slydtx.vercel.app
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs relevantes
+      render: shell

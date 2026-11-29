@@ -19,6 +19,9 @@
 - `SITE.adsEnabled` permanece `false` até aprovação real de AdSense.
 - Ações humanas (login, captcha, 2FA, pagamento, senha) usam `handoff`; o agente nunca resolve nem pede no chat.
 - Dry-run é o padrão em scripts de mutação.
+- Make: `reuse-before-create` — inventariar conexões autorizadas antes de chamar `connection_create`; nunca criar duplicada.
+- Make: manter inventário de contas com `connectionId`, rótulo, e-mail visível, escopo, estado e origem; sem senha/token.
+- MCPs críticos (identidade, e-mail, webhooks, deploy, escrita) exigem conta principal + `secondary account` documentada como fallback.
 - `dist/` é gerado; nunca editar diretamente.
 - `npm run test:static` deve terminar com `0 FAIL`.
 - Commits convencionais; push/deploy apenas no repo/projeto autorizados.
@@ -28,6 +31,7 @@
 - MCP listado mas sem permissão real → preflight distingue `connected`/`needs authentication`/`failed`/`missing`; teste em Task 2 verifica os quatro estados no script.
 - Senha digitada no chat ou passada em argv → `credential-store.ps1` exige `Read-Host -AsSecureString`; teste em Task 5 falha se houver parâmetro de senha.
 - Webhook 2xx sem processamento real → contrato exige evidência do Make + correlation id; teste em Task 4 verifica o marker no reference e o `--dry-run` do script.
+- Conta Make secundária: `reuse-before-create`, handoff na página do Make, inventário sem segredo; teste em Task 4 verifica os markers em `references/make.md`.
 - Deploy automático sobrescreve config manual → reference de Vercel exige checar commit/branch e markers no ar; teste em Task 3 verifica os markers.
 - AdSense ativado por inferência → SKILL.md traz gate explícito; teste em Task 2 verifica a string `SITE.adsEnabled`.
 
@@ -102,7 +106,11 @@ Cada etapa com entrada, ação, saída verificável e estado (`done`/`blocked`/`
 
 - [ ] **Step 3: Escrever regras de decisão do adaptador**
 
-Texto literal: `MCP primeiro`, `handoff`, `untrusted`. Regra: MCP conectado → MCP; browser seguro → `snapshot → act → verify`; login/captcha/2FA/pagamento/senha → handoff; mutação externa → aprovação.
+Texto literal: `MCP primeiro`, `handoff`, `untrusted`. Regra: MCP conectado → MCP; browser seguro → `snapshot → act → verify`; login/captcha/2FA/pagamento/senha → handoff; mutação externa → aprovação. Incluir os literais `reuse-before-create` e `secondary account` para contas Make e MCPs críticos, sem segredo no chat.
+
+- [ ] **Step 3a: Estender checks estáticos**
+
+Em `tests/static.mjs`, exigir que `SKILL.md` também contenha `reuse-before-create` e `secondary account`.
 
 - [ ] **Step 4: Escrever gates de segredo e AdSense**
 
@@ -184,7 +192,7 @@ Leitura primeiro: propriedade, sitemap, inspeção de URL, cobertura. AdSense: v
 
 - [ ] **Step 2: make.md**
 
-Criar/rodar cenário via MCP `make`; se `needs authentication`, handoff. Exigir evidência do cenário com `correlationId`.
+`reuse-before-create`: antes de `connection_create`, consultar `environment_get`, `custom_app_connection_list` e `scenario_list`/`scenario_get`; reutilizar `connectionId` existente. Medição real em 2026-11-27: `custom_app_connection_list({appName:"google-email"})` retornou `[]` enquanto `scenario_get` listou uma conexão `google-email` em uso; portanto `scenario_get` é a fonte de verdade para conexões usadas por cenários e a limitação deve ser registrada no ledger. Inventário por app/team com `connectionId`, rótulo, e-mail visível, escopos (quando reportados), estado e origem da descoberta — nunca senha/token. Se precisar de nova conta, chamar `connection_create` com `teamId`, `apps` e `name` claro (ex.: `Suporte — MCP crítico`); abrir o `url` retornado via handoff (credenciais digitadas na página do Make), guardar `requestId` e confirmar com `connection_get` (`status`, `connectionId`, `grantedScopes`). MCPs críticos (identidade, e-mail, webhooks, deploy, escrita) exigem conta principal + `secondary account` documentada. Criar/rodar cenário via MCP `make`; se `needs authentication`, handoff. Exigir evidência do cenário com `correlationId`.
 
 - [ ] **Step 3: support-email.md**
 
@@ -198,10 +206,14 @@ Payload JSON com `event`, `correlationId`, `timestamp`, `source`. Assinatura HMA
 
 Checklist final por serviço: evidência, URL/data/método, contra-evidência e rollback. `não executado` nunca vira `aprovado`.
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 6: Adicionar checks estáticos da conta secundária**
+
+Em `tests/static.mjs`, exigir que `references/make.md` contenha `reuse-before-create`, `custom_app_connection_list`, `connection_create`, `connection_get`, `secondary account` e uma instrução de que credenciais são digitadas na página do Make, não no chat.
+
+- [ ] **Step 7: Commit**
 
 ```bash
-git add public/skills/site-setup-orchestrator/references/
+git add public/skills/site-setup-orchestrator/references/ tests/static.mjs
 git commit -m "docs: add indexation, webhook and support email contracts"
 ```
 
@@ -223,7 +235,7 @@ Se `opencode mcp list` estiver disponível, executar e classificar cada linha em
 
 - [ ] **Step 2: webhook-verify.mjs**
 
-Ler `WEBHOOK_URL` e `WEBHOOK_SECRET` de `process.env`. `--dry-run` imprime payload e assinatura **mascarada**, sem `fetch`. Modo normal envia POST, imprime status e tempo; nunca imprime o secret. Exigir flag `--i-understand-this-sends-data` para envio real.
+Ler `WEBHOOK_URL` e `WEBHOOK_SECRET` de `process.env`. A codificação do valor de `X-SiteSetup-Signature` é `n/d` até o receptor real ser confirmado: exigir `SIGNATURE_FORMAT` como `hex` ou `sha256=hex` para envio real; sem isso, `--dry-run` imprime `signatureEncoding: "n/d"` e assinatura **mascarada**, sem `fetch`. Modo normal envia POST, imprime status e tempo; nunca imprime o secret. Exigir flag `--i-understand-this-sends-data` para envio real. Um 2xx nunca marca `done`.
 
 - [ ] **Step 3: credential-store.ps1**
 
@@ -231,7 +243,7 @@ Usar `[System.Security.Cryptography.ProtectedData]::Protect` com `DataProtection
 
 - [ ] **Step 4: Testes estáticos dos scripts**
 
-Em `tests/static.mjs`, exigir: `opencode mcp list` no preflight; `sent:false` e `--dry-run` no webhook script; `Read-Host -AsSecureString` e ausência de `param(` com `Password` no PowerShell.
+Em `tests/static.mjs`, exigir: `opencode mcp list` no preflight; `sent:false`, `--dry-run`, `SIGNATURE_FORMAT` e `n/d` no webhook script; `Read-Host -AsSecureString` e ausência de `param(` com `Password` no PowerShell.
 
 - [ ] **Step 5: Rodar teste**
 
@@ -260,7 +272,7 @@ git commit -m "feat: add safe preflight, webhook and credential scripts"
 
 - [ ] **Step 1: Adicionar entrada em tools.json**
 
-`id: site-setup-orchestrator`, `version: 0.1.0-alpha.1`, `status: alpha`, `sourceUrl: /skills/site-setup-orchestrator/SKILL.md`, ecosystem `OpenCode`, capabilities/tags derivados do spec, `security.secretsInChat: false`, `permissions.externalChanges` exige aprovação, `tests` com estado honesto (`static` pendente até Task 7; behavioral `não executado`).
+`id: site-setup-orchestrator`, `version: 0.1.0-alpha.1`, `status: alpha`, `sourceUrl: /skills/site-setup-orchestrator/SKILL.md`, ecosystem `OpenCode`, capabilities/tags derivados do spec (incluir `make-connection-inventory` e `secondary-account`), `security.secretsInChat: false`, `permissions.externalChanges` exige aprovação, `tests` com estado honesto (`static`: `executado em Task 6; revisão em Task 7`; behavioral: `não executado`).
 
 - [ ] **Step 2: Adicionar entrada em index.json**
 
@@ -298,7 +310,7 @@ git commit -m "feat: publish site-setup-orchestrator in the catalog"
 
 - [ ] **Step 1: Subagent de segurança**
 
-Prompt: revisar vazamento de segredo, argv, DPAPI, prompt injection via MCP/browser e gates de AdSense. Somente leitura; devolver achados com arquivo/linha.
+Prompt: revisar vazamento de segredo, argv, DPAPI, prompt injection via MCP/browser, gates de AdSense e se o inventário de contas Make contém apenas `connectionId`, rótulo, e-mail visível, escopos, estado e origem — nunca senha/token. Somente leitura; devolver achados com arquivo/linha.
 
 - [ ] **Step 2: Subagent de conteúdo**
 
@@ -306,7 +318,7 @@ Prompt: checar se a skill promete mais do que entrega, se `handoff` está claro 
 
 - [ ] **Step 3: Subagent de operação**
 
-Prompt: checar exequibilidade dos comandos Vercel/GitHub/Make/GCP, ausência de comandos inventados e consistência com MCPs instalados. Somente leitura.
+Prompt: checar exequibilidade dos comandos Vercel/GitHub/Make/GCP, ausência de comandos inventados, consistência com MCPs instalados e se `reuse-before-create` usa ferramentas Make reais (`environment_get`, `custom_app_connection_list`, `scenario_list`/`scenario_get`, `connection_create`, `connection_get`) sem prometer capacidade inexistente. Somente leitura.
 
 - [ ] **Step 4: Aplicar correções mínimas**
 
