@@ -87,3 +87,60 @@ Estado inalterado: envio real de webhook, teste interativo de DPAPI e `SITE.adsE
 ### Pós-push
 
 Após o push para `main`, a integração Git da Vercel criou e promoveu automaticamente um deployment de produção adicional. O alias `https://tool-foundry-seven.vercel.app` foi reverificado com cache-buster: catálogo e índice em `0.1.0-alpha.1`, catálogo `134/134 PASS`, scripts da skill no índice e gates presentes no SKILL.md. O ID do deployment pode mudar a cada push, por isso não é fixado nesta evidência; o conteúdo publicado permanece o mesmo.
+
+## 2026-11-28 — 0.2.0-alpha.1 (identidade → Vercel → Bitwarden)
+
+Escopo desta seção: **implementação e verificação estática da skill**. Não houve criação de conta, transferência de projeto, deploy, push, publicação nem gravação real de item no cofre.
+
+### Comando e resultado
+
+```text
+npm run build && npm run test:static
+exit 0
+158 checks: 158 PASS, 0 FAIL, 0 WARN
+```
+
+- Sequência RED → GREEN observada: Task 1 entrou com 23 FAIL esperados; Tasks 2–4 reduziram para 12 FAIL; Task 5 fechou em 0 FAIL.
+- `scripts/bitwarden-vault.ps1`: `[Parser]::ParseFile` com 0 erros de sintaxe; sem sessão local, `throw` com mensagem sanitizada; com sessão de teste gerada localmente, `-DryRun` devolveu `dry-run: nenhum item criado` sem chamar `bw`; URL `http://` foi recusada. Nenhuma senha, token ou JSON de item foi impresso em nenhum teste.
+
+### Fontes oficiais consultadas
+
+| fonte | URL | data | método | dado usado |
+|---|---|---|---|---|
+| README do Bitwarden MCP Server | `https://github.com/bitwarden/mcp-server` | 2026-11-28 | `webfetch` | servidor **local-only**, nunca hospedar/expor em rede; `unlock` abre diálogo nativo e a senha mestre não passa pelo MCP/LLM; tools `create_item`, `list`, `get`, `generate` e administração existem e por isso ficam `deny` na nossa allowlist |
+| Transferir projeto | `https://vercel.com/docs/projects/transferring-projects` | 2026-11-28 | `webfetch` | exige **owner** no time de origem e **membro** no destino; nome duplicado exige novo nome; domínios/aliases/env vars são transferidos, mas integrações e vars de `vercel.json` não |
+| Criar pedido de transferência (REST) | `https://vercel.com/docs/rest-api/projects/create-project-transfer-request` | 2026-11-28 | `webfetch` | `POST /projects/{idOrName}/transfer-request` devolve `code` válido por 24 h; `403` é resposta documentada de permissão |
+| Tool de aceite do MCP Vercel | `https://vercel.com/docs/agent-resources/vercel-mcp/tools/projects/accept_project_transfer_request` | 2026-11-28 | `websearch` | aceite exige `code` e `teamId` reais |
+
+### Observações locais
+
+| item | evidência | data | método | estado |
+|---|---|---|---|---|
+| MCP Bitwarden | `opencode mcp list` → `✓ bitwarden connected` (medição anterior) | 2026-11-28 | CLI local | observado |
+| MCP Bitwarden — recheck | `opencode mcp list` → `○ bitwarden pending`; apesar disso, `bitwarden.status()` respondeu | 2026-11-28 | CLI local + MCP | contra-evidência: não presumir `connected` sem nova checagem |
+| Cofre | `bitwarden.status()` → `status: unauthenticated`, `lastSync: null` | 2026-11-28 | MCP (`status`) | bloqueado para escrita |
+| Permissões | `bitwarden_* = deny`; `unlock`, `status`, `sync`, `create_folder = allow` | 2026-11-28 | config global inspecionada | 4 ferramentas expostas |
+| Projeto alvo | `vercel project list` → `laudo-rapido  https://laudo-rapido.vercel.app` | 2026-11-28 | CLI local | identificado, sem mutação |
+| MCP Vercel | `list_projects` → `403`, `scope: slydtx`, com recomendação de `authorize_team_access` | 2026-11-28 | MCP (`list_projects`) | `blocked` para leitura por MCP; CLI local é fallback documentado |
+
+### Contra-evidência registrada
+
+- `403` do MCP Vercel no escopo `slydtx`: **não** é "sem projetos"; a CLI local listou o projeto. Nenhum `done` foi atribuído a leitura por MCP.
+- `bitwarden` aparece agora como `pending` no `opencode mcp list`, embora `status` tenha respondido. Estado de conexão não foi promovido a `connected` sem verificação.
+- Documentação oficial da Vercel exige meio de pagamento válido no time destino em alguns fluxos de transferência e novo nome quando já existe projeto com o mesmo nome. Ambos os casos permanecem `blocked` até decisão do proprietário; nenhum payment method foi registrado.
+- Integrações, vars definidas em `vercel.json` e dados de monitoramento/logs **não** acompanham a transferência. Uma transferência futura precisa de etapa explícita de conferência; não basta mover o projeto.
+
+### Estado honesto das ações reais
+
+| capacidade | estado | motivo |
+|---|---|---|
+| criar conta Vercel com identidade de suporte | `não executado` | exige `handoff` do proprietário; sem verificação de e-mail observada |
+| transferir `laudo-rapido` | `não executado` | depende da conta destino, membro/owner e aprovação; `403` do MCP não resolvido |
+| gravar item/pasta no Bitwarden | `não executado` | cofre `unauthenticated`; nenhuma senha foi gerada ou gravada neste ciclo |
+| deploy/push/publicação `0.2.0-alpha.1` | `não executado` | plano cobre somente implementação local; versão publicada continua `0.1.0-alpha.1` |
+
+### Rollback deste ciclo
+
+- Config global: backup `C:\Users\MARY\.config\opencode\opencode.json.bak-bitwarden-20261128-220607`; reverter substituindo o arquivo atual pelo backup (remove a entrada `mcp.servers.bitwarden` e o bloco de permissões adicionado).
+- Código: reverter os commits locais `aab479e..691b4ff` com `git revert` (nunca reescrever histórico compartilhado); nada foi enviado ao remoto nesta rodada.
+- Nenhum item do cofre, projeto Vercel, deployment ou repositório remoto foi alterado; não há mutação externa para desfazer.
